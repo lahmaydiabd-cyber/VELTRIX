@@ -135,9 +135,9 @@ export const de: Dictionary = {
         detail: 'Smart TV, Fire TV, Apple & Desktop',
       },
       {
-        value: '4',
+        value: '6',
         label: 'Supportsprachen',
-        detail: 'Deutsch, English, Français, Español',
+        detail: 'DE, EN, FR, ES, IT, SV',
       },
       {
         value: '24H – 12M',
@@ -323,7 +323,7 @@ export const de: Dictionary = {
         id: 'assistance',
         title: 'Persönliche Kundenbetreuung',
         description:
-          'Direkte Beratung per WhatsApp auf Deutsch, Englisch, Französisch und Spanisch bei der Player-Wahl und Einrichtung.',
+          'Direkte Beratung per WhatsApp auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Schwedisch bei der Player-Wahl und Einrichtung.',
       },
     ],
   },
@@ -337,21 +337,25 @@ export const de: Dictionary = {
     imageAlt: 'Moderner dunkler Support-Arbeitsplatz mit Tablet und Bildschirm',
     bulletPoints: [
       'Individuelle Player-Empfehlungen passend zu Ihrem Endgerät',
-      'Mehrsprachiger Service auf Deutsch, Englisch, Französisch & Spanisch',
+      'Mehrsprachiger Service auf Deutsch, Englisch, Französisch, Spanisch, Italienisch & Schwedisch',
       'Transparente Abstimmung zu Bestellung und Zahlung direkt im Chat',
     ],
     hoursLabel: 'Servicezeiten',
-    languagesValue: 'DE · EN · FR · ES',
+    languagesValue: 'DE · EN · FR · ES · IT · SV',
   },
   plans: {
     kicker: 'IPTV Abonnement Tarife',
     title: 'Flexible IPTV Abonnement Tarife ohne versteckte Gebühren',
     subtitle:
       'Vergleichen Sie Laufzeiten vom 24-Stunden-Test bis zu 12 Monaten. Wählen Sie einen Tarif, geben Sie Gerät und Player an und bestellen Sie per WhatsApp.',
-    currencyLabel: 'Marktwährung',
+    currencyLabel: 'Anzeigewährung',
     eurOption: 'Europa · EUR (€)',
     usdOption: 'USA · USD ($)',
     noAutoConvertNote: 'Feste regionale Preise ohne automatische Währungsumrechnung.',
+    currencySourceNote: 'Feste länderspezifische Preise — ohne Wechselkursumrechnung.',
+    basePriceLabel: 'Basispreis: {price}',
+    autoDetectedHint: 'Erkannte Region: {country}',
+    rateFallbackNote: 'Kein fester Lokalpreis für einzelne Laufzeiten hinterlegt — es gelten die bestehenden EUR-Preise.',
     recommendedLabel: 'Beste Wahl',
     testPlanBadge: '24H TEST',
     testPlanLabel: 'TEST-TARIF',
@@ -550,6 +554,7 @@ export const de: Dictionary = {
         email: 'E-Mail-Adresse',
         notProvided: 'Nicht angegeben',
         language: 'Ausgewählte Sprache',
+        currency: 'Ausgewählte Währung',
         totalPrice: 'Gesamtpreis',
       },
       editButton: 'Angaben bearbeiten',
@@ -690,7 +695,7 @@ export const de: Dictionary = {
       {
         question: 'Wie funktionieren die Tarife und regionalen Preise?',
         answer:
-          'Alle Pakete haben feste Laufzeiten ohne automatische Verlängerung: 24-Stunden-Test (3 € / 3 $), 1 Monat (15 € / 15 $), 3 Monate (35 € / 35 $), 6 Monate (55 € / 55 $) und 12 Monate (89 € / 89 $), fest in EUR für Europa und USD für die USA.',
+          'Alle Pakete haben feste Laufzeiten ohne automatische Verlängerung und feste länderspezifische Preise ohne Wechselkursumrechnung: 24-Stunden-Test (3 € / 3 $ / 3 £ / 33,63 kr), 1 Monat (15 € / 15 $ / 15 £ / 168,13 kr), 3 Monate (35 € / 35 $ / 35 £ / 392,30 kr), 6 Monate (55 € / 55 $ / 55 £ / 616,47 kr) und 12 Monate (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Wo kein fester Lokalpreis hinterlegt ist (CAD oder AUD), werden die bestehenden EUR-Preise angezeigt.',
       },
       {
         question: 'Welche IPTV-Player werden unterstützt?',
@@ -705,7 +710,7 @@ export const de: Dictionary = {
       {
         question: 'Wie erreiche ich den Kundenservice?',
         answer:
-          'Klicken Sie auf den WhatsApp-Button auf der Startseite, im Footer oder auf der Kontaktseite. Unser Support ist täglich von 09:00 bis 22:00 CET / EST auf Deutsch, Englisch, Französisch und Spanisch erreichbar.',
+          'Klicken Sie auf den WhatsApp-Button auf der Startseite, im Footer oder auf der Kontaktseite. Unser Support ist täglich von 09:00 bis 22:00 CET / EST auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Schwedisch erreichbar.',
       },
       {
         question: 'Was soll ich bei einem technischen Problem tun?',
@@ -726,7 +731,7 @@ export const de: Dictionary = {
       'Haben Sie Fragen zur Gerätekompatibilität oder zu unseren IPTV Abo Paketen? Schreiben Sie uns direkt auf WhatsApp oder nutzen Sie das Anfrageformular.',
     directWhatsappTitle: 'Direkter WhatsApp-Support',
     directWhatsappBody:
-      'Unser mehrsprachiges Team unterstützt Sie auf Deutsch, Englisch, Französisch und Spanisch direkt über WhatsApp.',
+      'Unser mehrsprachiges Team unterstützt Sie auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Schwedisch direkt über WhatsApp.',
     directWhatsappButton: 'Per WhatsApp schreiben',
     hoursLabel: 'Servicezeiten',
     emailLabel: 'Support-E-Mail',
@@ -826,6 +831,6 @@ export const de: Dictionary = {
     whatsappLabel: 'WhatsApp',
     privacyPolicy: 'Datenschutzerklärung',
     termsConditions: 'AGB',
-    marketsServed: 'Verfügbar in Deutschland, Österreich, der Schweiz, Frankreich, Belgien, Spanien, Großbritannien, den USA und Kanada.',
+    marketsServed: 'Verfügbar in Deutschland, Österreich, der Schweiz, Frankreich, Belgien, Spanien, Italien, Schweden, Großbritannien, den USA und Kanada.',
   },
 };

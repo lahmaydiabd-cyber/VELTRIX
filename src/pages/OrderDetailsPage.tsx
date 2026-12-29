@@ -6,7 +6,6 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { OrderProgressIndicator } from '../components/OrderProgressIndicator';
 import {
   buildLocalizedPath,
-  formatPlanPrice,
   SUBSCRIPTION_PLANS,
   TARGET_MARKETS,
   type CurrencyCode,
@@ -14,6 +13,7 @@ import {
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { formatResolvedPlanPrice } from '../utils/currency';
 import {
   getCountryDialCode,
   getSelectedPlayerDisplay,
@@ -36,7 +36,6 @@ export function OrderDetailsPage({
   locale,
   dict,
   currency,
-  onCurrencyChange,
   selectedPlanId,
   draft,
   onUpdateDraft,
@@ -59,24 +58,16 @@ export function OrderDetailsPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const formattedPrice = formatPlanPrice(selectedPlan, currency);
+  const { formattedWithCode: formattedPrice } = formatResolvedPlanPrice(
+    selectedPlan,
+    currency,
+    locale
+  );
   const deviceLabel = dict.orderForm.step1.devices[draft.deviceId];
   const playerLabel = getSelectedPlayerDisplay(draft, dict);
 
   const handleCountryChange = (countryId: string) => {
     const market = TARGET_MARKETS.find((m) => m.id === countryId);
-    if (
-      market &&
-      (market.id === 'US' ||
-        market.id === 'FR' ||
-        market.id === 'DE' ||
-        market.id === 'ES' ||
-        market.id === 'BE' ||
-        market.id === 'AT')
-    ) {
-      onCurrencyChange(market.currency);
-    }
-
     onUpdateDraft((prev) => {
       const nextDial = market && market.dialCode !== '+' ? `${market.dialCode} ` : '';
       const shouldPrefill =

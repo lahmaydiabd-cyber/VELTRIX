@@ -91,7 +91,7 @@ export function ContactPage({ locale, dict }: ContactPageProps) {
               {dict.contactPage.directWhatsappBody}
             </p>
             <div>
-              <WhatsAppCtaButton />
+              <WhatsAppCtaButton label={dict.contactPage.directWhatsappButton} />
             </div>
           </div>
 
@@ -117,7 +117,9 @@ export function ContactPage({ locale, dict }: ContactPageProps) {
               <div>
                 <p className="text-xs text-zinc-400">{dict.contactPage.languagesLabel}</p>
                 <p className="mt-0.5 font-medium text-zinc-200">
-                  English · Français · Deutsch · Español
+                  {SITE_CONFIG.supportedLocales
+                    .map((loc) => SITE_CONFIG.localeMeta[loc].nativeName)
+                    .join(' · ')}
                 </p>
               </div>
             </div>

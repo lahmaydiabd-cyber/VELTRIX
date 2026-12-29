@@ -8,6 +8,7 @@ import {
   type PageSlug,
 } from '../config/site';
 import type { Dictionary, FaqItem } from '../i18n/types';
+import { resolvePlanPrice } from './currency';
 
 export function isNoIndexPage(page: PageSlug): boolean {
   return (NO_INDEX_PAGES as readonly PageSlug[]).includes(page);
@@ -128,15 +129,18 @@ export function buildStructuredData({
   // No invented ratings, reviews, customer counts, certifications, or uptime claims.
   if (page === 'home' || page === 'plans') {
     const plansUrl = buildAbsoluteUrl(origin, buildLocalizedPath(locale, 'plans'));
-    const offers = SUBSCRIPTION_PLANS.map((plan) => ({
-      '@type': 'Offer',
-      name: dict.plans.planDetails[plan.id].name,
-      description: dict.plans.planDetails[plan.id].summary,
-      price: String(plan.prices[currency]),
-      priceCurrency: currency,
-      availability: 'https://schema.org/InStock',
-      ...(plansUrl ? { url: plansUrl } : {}),
-    }));
+    const offers = SUBSCRIPTION_PLANS.map((plan) => {
+      const resolved = resolvePlanPrice(plan, currency);
+      return {
+        '@type': 'Offer',
+        name: dict.plans.planDetails[plan.id].name,
+        description: dict.plans.planDetails[plan.id].summary,
+        price: String(resolved.amount),
+        priceCurrency: resolved.currency,
+        availability: 'https://schema.org/InStock',
+        ...(plansUrl ? { url: plansUrl } : {}),
+      };
+    });
 
     graph.push({
       '@type': 'Service',

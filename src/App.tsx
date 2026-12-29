@@ -26,9 +26,14 @@ import { OrderDetailsPage } from './pages/OrderDetailsPage';
 import { OrderDevicePlayerPage } from './pages/OrderDevicePlayerPage';
 import { OrderPaymentPage } from './pages/OrderPaymentPage';
 import { PlansPage } from './pages/PlansPage';
+import {
+  detectVisitorCountry,
+  isSupportedCurrency,
+} from './utils/currency';
 import { INITIAL_ORDER_DRAFT, type OrderDraft } from './utils/orderFormatting';
 
 const ORDER_STORAGE_KEY = 'veltrix_order_state';
+const CURRENCY_PREF_STORAGE_KEY = 'veltrix_currency_pref_v1';
 
 const VALID_PLAYER_IDS: ReadonlySet<PlayerOptionId> = new Set<PlayerOptionId>([
   'ibo_player',
@@ -49,15 +54,43 @@ const VALID_PLAYER_IDS: ReadonlySet<PlayerOptionId> = new Set<PlayerOptionId>([
   'need_assistance',
 ]);
 
+export type CurrencySource = 'manual' | 'auto' | 'default';
+
 interface PersistedOrderState {
-  currency: CurrencyCode;
   selectedPlanId: PlanId | null;
   draft: OrderDraft;
 }
 
+interface StoredCurrencyPreference {
+  currency: CurrencyCode;
+  source: 'manual';
+}
+
+function loadManualCurrencyPreference(): CurrencyCode | null {
+  try {
+    const raw = window.localStorage.getItem(CURRENCY_PREF_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredCurrencyPreference> | null;
+    if (parsed?.source === 'manual' && isSupportedCurrency(parsed.currency)) {
+      return parsed.currency;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function saveManualCurrencyPreference(currency: CurrencyCode): void {
+  try {
+    const payload: StoredCurrencyPreference = { currency, source: 'manual' };
+    window.localStorage.setItem(CURRENCY_PREF_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // localStorage may be unavailable in strict privacy contexts
+  }
+}
+
 function getDefaultOrderState(): PersistedOrderState {
   return {
-    currency: 'EUR',
     selectedPlanId: null,
     draft: { ...INITIAL_ORDER_DRAFT },
   };
@@ -70,9 +103,6 @@ function loadPersistedOrderState(): PersistedOrderState {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<PersistedOrderState> | null;
     if (!parsed || typeof parsed !== 'object') return fallback;
-
-    const currency: CurrencyCode =
-      parsed.currency === 'USD' || parsed.currency === 'EUR' ? parsed.currency : 'EUR';
 
     const selectedPlanId: PlanId | null =
       typeof parsed.selectedPlanId === 'string' &&
@@ -109,7 +139,6 @@ function loadPersistedOrderState(): PersistedOrderState {
         : null;
 
     return {
-      currency,
       selectedPlanId,
       draft: {
         deviceId,
@@ -135,6 +164,8 @@ function loadPersistedOrderState(): PersistedOrderState {
 interface LocalizedRouteShellProps {
   page: PageSlug;
   currency: CurrencyCode;
+  currencySource: CurrencySource;
+  detectedCountryCode: string | null;
   onCurrencyChange: (next: CurrencyCode) => void;
   selectedPlanId: PlanId | null;
   onSelectPlan: (id: PlanId) => void;
@@ -145,6 +176,8 @@ interface LocalizedRouteShellProps {
 function LocalizedRouteShell({
   page,
   currency,
+  currencySource,
+  detectedCountryCode,
   onCurrencyChange,
   selectedPlanId,
   onSelectPlan,
@@ -161,12 +194,20 @@ function LocalizedRouteShell({
   const dict = getDictionary(locale);
 
   return (
-    <Layout locale={locale} currentPage={page} dict={dict} currency={currency}>
+    <Layout
+      locale={locale}
+      currentPage={page}
+      dict={dict}
+      currency={currency}
+      onCurrencyChange={onCurrencyChange}
+    >
       {page === 'home' && (
         <HomePage
           locale={locale}
           dict={dict}
           currency={currency}
+          currencySource={currencySource}
+          detectedCountryCode={detectedCountryCode}
           onCurrencyChange={onCurrencyChange}
           selectedPlanId={selectedPlanId}
           onSelectPlan={onSelectPlan}
@@ -177,6 +218,8 @@ function LocalizedRouteShell({
           locale={locale}
           dict={dict}
           currency={currency}
+          currencySource={currencySource}
+          detectedCountryCode={detectedCountryCode}
           onCurrencyChange={onCurrencyChange}
           selectedPlanId={selectedPlanId}
           onSelectPlan={onSelectPlan}
@@ -218,6 +261,7 @@ function LocalizedRouteShell({
           locale={locale}
           dict={dict}
           currency={currency}
+          onCurrencyChange={onCurrencyChange}
           selectedPlanId={selectedPlanId}
           draft={draft}
           onUpdateDraft={onUpdateDraft}
@@ -238,6 +282,22 @@ export default function App() {
     loadPersistedOrderState()
   );
 
+  const [currencyState, setCurrencyState] = useState<{
+    currency: CurrencyCode;
+    source: CurrencySource;
+    detectedCountryCode: string | null;
+  }>(() => {
+    const manual = loadManualCurrencyPreference();
+    if (manual) {
+      return { currency: manual, source: 'manual', detectedCountryCode: null };
+    }
+    return {
+      currency: SITE_CONFIG.currency.defaultCurrency,
+      source: 'default',
+      detectedCountryCode: null,
+    };
+  });
+
   useEffect(() => {
     try {
       window.sessionStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderState));
@@ -246,8 +306,37 @@ export default function App() {
     }
   }, [orderState]);
 
+  useEffect(() => {
+    let active = true;
+
+    detectVisitorCountry().then((geo) => {
+      if (!active) return;
+      setCurrencyState((prev) => {
+        // Never overwrite an explicit manual currency selection.
+        if (prev.source === 'manual') {
+          return { ...prev, detectedCountryCode: geo.countryCode };
+        }
+        return {
+          currency: geo.currency,
+          source: geo.source === 'ip_api' ? 'auto' : 'default',
+          detectedCountryCode: geo.countryCode,
+        };
+      });
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleCurrencyChange = (next: CurrencyCode) => {
-    setOrderState((prev) => ({ ...prev, currency: next }));
+    if (!isSupportedCurrency(next)) return;
+    saveManualCurrencyPreference(next);
+    setCurrencyState((prev) => ({
+      ...prev,
+      currency: next,
+      source: 'manual',
+    }));
   };
 
   const handleSelectPlan = (id: PlanId) => {
@@ -261,7 +350,9 @@ export default function App() {
   const renderShell = (page: PageSlug) => (
     <LocalizedRouteShell
       page={page}
-      currency={orderState.currency}
+      currency={currencyState.currency}
+      currencySource={currencyState.source}
+      detectedCountryCode={currencyState.detectedCountryCode}
       onCurrencyChange={handleCurrencyChange}
       selectedPlanId={orderState.selectedPlanId}
       onSelectPlan={handleSelectPlan}

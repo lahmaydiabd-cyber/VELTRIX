@@ -1,5 +1,5 @@
 import {
-  formatPlanPrice,
+  CURRENCIES,
   SITE_CONFIG,
   TARGET_MARKETS,
   type CurrencyCode,
@@ -10,6 +10,7 @@ import {
   type SubscriptionPlanConfig,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { formatResolvedPlanPrice } from './currency';
 
 export interface OrderDraft {
   deviceId: DeviceOptionId | null;
@@ -96,7 +97,12 @@ export function generateWhatsAppOrderMessage(params: {
   const languageName = dict.languageNameEnglish;
   const planName = dict.plans.planDetails[plan.id].name;
   const planDuration = dict.plans.planDetails[plan.id].durationLabel;
-  const formattedPrice = formatPlanPrice(plan, currency);
+  const { resolved, formattedWithCode } = formatResolvedPlanPrice(
+    plan,
+    currency,
+    dict.locale
+  );
+  const currencyMeta = CURRENCIES[resolved.currency];
   const deviceLabel = draft.deviceId ? dict.orderForm.step1.devices[draft.deviceId] : '';
   const deviceModel = sanitizeField(draft.deviceModel);
   const playerLabel = getSelectedPlayerDisplay(draft, dict);
@@ -113,7 +119,8 @@ export function generateWhatsAppOrderMessage(params: {
     '',
     `Subscription: ${planName}`,
     `Duration: ${planDuration}`,
-    `Price: ${formattedPrice}`,
+    `Currency: ${currencyMeta.label}`,
+    `Price: ${formattedWithCode}`,
     '',
     `Device: ${deviceLabel}`,
   ];

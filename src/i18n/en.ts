@@ -66,7 +66,7 @@ export const en: Dictionary = {
     contact: {
       title: 'IPTV Customer Support via WhatsApp | VELTRIX',
       description:
-        'Contact VELTRIX IPTV customer support directly on WhatsApp in English, French, German, or Spanish for plan advice, player setup, and assistance.',
+        'Contact VELTRIX IPTV customer support directly on WhatsApp in English, French, German, Spanish, Italian, or Swedish for setup and plan help.',
       keywords:
         'IPTV customer support, contact VELTRIX, WhatsApp IPTV support, IPTV help',
       breadcrumbLabel: 'Contact Support',
@@ -135,9 +135,9 @@ export const en: Dictionary = {
         detail: 'Smart TV, Fire TV, Apple & Desktop',
       },
       {
-        value: '4',
+        value: '6',
         label: 'Support Languages',
-        detail: 'English, Français, Deutsch, Español',
+        detail: 'EN, FR, DE, ES, IT, SV',
       },
       {
         value: '24H – 12M',
@@ -323,7 +323,7 @@ export const en: Dictionary = {
         id: 'assistance',
         title: 'Dedicated IPTV Customer Support',
         description:
-          'Personal guidance via WhatsApp in English, French, German, and Spanish for player selection, ordering, and setup questions.',
+          'Personal guidance via WhatsApp in English, French, German, Spanish, Italian, and Swedish for player selection, ordering, and setup questions.',
       },
     ],
   },
@@ -337,21 +337,25 @@ export const en: Dictionary = {
     imageAlt: 'Modern dark support studio workspace with tablet and display',
     bulletPoints: [
       'Guided player recommendations tailored to your device',
-      'Multilingual support in English, French, German & Spanish',
+      'Multilingual support in English, French, German, Spanish, Italian & Swedish',
       'Clear onboarding & payment coordination directly in chat',
     ],
     hoursLabel: 'Support Hours',
-    languagesValue: 'EN · FR · DE · ES',
+    languagesValue: 'EN · FR · DE · ES · IT · SV',
   },
   plans: {
     kicker: 'IPTV Subscription Plans',
     title: 'IPTV Subscription Plans Tailored to Your Schedule',
     subtitle:
       'Compare durations from a 24-hour test to 12 months. Select a plan below to specify your device and IPTV player before ordering via WhatsApp.',
-    currencyLabel: 'Market Currency',
+    currencyLabel: 'Display Currency',
     eurOption: 'Europe · EUR (€)',
     usdOption: 'United States · USD ($)',
     noAutoConvertNote: 'Fixed regional pricing without currency conversion markups.',
+    currencySourceNote: 'Fixed country-based pricing — no exchange-rate conversion.',
+    basePriceLabel: 'Base price: {price}',
+    autoDetectedHint: 'Detected region: {country}',
+    rateFallbackNote: 'No fixed local price set for some durations — showing existing EUR pricing.',
     recommendedLabel: 'Best Value',
     testPlanBadge: '24H TEST',
     testPlanLabel: 'TEST PLAN',
@@ -381,7 +385,7 @@ export const en: Dictionary = {
         highlights: [
           'Fixed 90-day subscription access',
           'Lower monthly cost than 1-month renewals',
-          'Dedicated support in 4 languages',
+          'Dedicated support in 6 languages',
         ],
       },
       '6m': {
@@ -550,6 +554,7 @@ export const en: Dictionary = {
         email: 'Email Address',
         notProvided: 'Not provided',
         language: 'Selected Language',
+        currency: 'Selected Currency',
         totalPrice: 'Total Price',
       },
       editButton: 'Edit Information',
@@ -690,7 +695,7 @@ export const en: Dictionary = {
       {
         question: 'How do subscription plans and regional pricing work?',
         answer:
-          'VELTRIX offers fixed-duration plans with no automatic renewal: 24-Hour Test (€3 / $3), 1 Month (€15 / $15), 3 Months (€35 / $35), 6 Months (€55 / $55), and 12 Months (€89 / $89). Prices stay fixed in EUR for European markets and USD for the United States without currency conversion markups.',
+          'VELTRIX offers fixed-duration plans with no automatic renewal and fixed country-based pricing without exchange-rate conversion: 24-Hour Test (€3 / $3 / £3 / 33,63 kr), 1 Month (€15 / $15 / £15 / 168,13 kr), 3 Months (€35 / $35 / £35 / 392,30 kr), 6 Months (€55 / $55 / £55 / 616,47 kr), and 12 Months (€89 EUR / $89 USD / £89 GBP / 1 000 kr SEK). Where a fixed local price is not set (such as CAD or AUD), existing EUR prices are shown.',
       },
       {
         question: 'Which IPTV players are supported?',
@@ -705,7 +710,7 @@ export const en: Dictionary = {
       {
         question: 'How can customers contact IPTV customer support?',
         answer:
-          'You can reach VELTRIX support directly using the Contact Us on WhatsApp button on our homepage, footer, or Contact page. Support is available daily from 09:00 to 22:00 CET / EST in English, French, German, and Spanish.',
+          'You can reach VELTRIX support directly using the Contact Us on WhatsApp button on our homepage, footer, or Contact page. Support is available daily from 09:00 to 22:00 CET / EST in English, French, German, Spanish, Italian, and Swedish.',
       },
       {
         question: 'What should I do if I experience a technical issue?',
@@ -726,7 +731,7 @@ export const en: Dictionary = {
       'Have a question about device compatibility, regional pricing, or an existing subscription? Message us directly on WhatsApp or prepare an inquiry below.',
     directWhatsappTitle: 'Direct WhatsApp Concierge',
     directWhatsappBody:
-      'Our multilingual support specialists assist customers in English, French, German, and Spanish via WhatsApp.',
+      'Our multilingual support specialists assist customers in English, French, German, Spanish, Italian, and Swedish via WhatsApp.',
     directWhatsappButton: 'Contact Us on WhatsApp',
     hoursLabel: 'Support Hours',
     emailLabel: 'Support Email',
@@ -826,6 +831,6 @@ export const en: Dictionary = {
     whatsappLabel: 'WhatsApp',
     privacyPolicy: 'Privacy Policy',
     termsConditions: 'Terms and Conditions',
-    marketsServed: 'Serving France, Belgium, Switzerland, Germany, Austria, Spain, UK, USA & Canada.',
+    marketsServed: 'Serving France, Belgium, Switzerland, Germany, Austria, Spain, Italy, Sweden, UK, USA & Canada.',
   },
 };

@@ -13,7 +13,6 @@ import { OrderProgressIndicator } from '../components/OrderProgressIndicator';
 import { PaymentBrandLogos } from '../components/PaymentBrandLogos';
 import {
   buildLocalizedPath,
-  formatPlanPrice,
   PAYMENT_METHOD_IDS,
   SUBSCRIPTION_PLANS,
   type CurrencyCode,
@@ -22,6 +21,7 @@ import {
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { formatResolvedPlanPrice } from '../utils/currency';
 import {
   getSelectedPlayerDisplay,
   isValidOptionalEmail,
@@ -74,7 +74,11 @@ export function OrderPaymentPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const formattedPrice = formatPlanPrice(selectedPlan, currency);
+  const { formattedWithCode: formattedPrice } = formatResolvedPlanPrice(
+    selectedPlan,
+    currency,
+    locale
+  );
   const deviceLabel = dict.orderForm.step1.devices[draft.deviceId];
   const playerLabel = getSelectedPlayerDisplay(draft, dict);
 

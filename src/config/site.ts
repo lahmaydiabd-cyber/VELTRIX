@@ -1,11 +1,11 @@
-export type Locale = 'en' | 'fr' | 'de' | 'es';
+export type Locale = 'en' | 'fr' | 'de' | 'es' | 'it' | 'sv';
 
 /**
  * Planned locales reserved for future expansion.
- * Do NOT add these to SUPPORTED_LOCALES, routes, sitemap, or hreflang
- * until every page and dictionary key has been translated and verified.
+ * Add future codes here until every page, FAQ, legal notice, and SEO block
+ * has been translated and verified.
  */
-export type PlannedLocale = 'it' | 'sv';
+export type PlannedLocale = string;
 
 export interface LocaleMetadata {
   code: Locale;
@@ -28,7 +28,60 @@ export interface PlannedLocaleMetadata {
   status: 'planned';
 }
 
-export type CurrencyCode = 'EUR' | 'USD';
+export type CurrencyCode = 'EUR' | 'GBP' | 'SEK' | 'USD' | 'CAD' | 'AUD';
+
+export const SUPPORTED_CURRENCIES: readonly CurrencyCode[] = [
+  'EUR',
+  'GBP',
+  'SEK',
+  'USD',
+  'CAD',
+  'AUD',
+] as const;
+
+/** Official Eurozone ISO 3166-1 alpha-2 country codes. */
+export const EUROZONE_COUNTRY_CODES: ReadonlySet<string> = new Set([
+  'AT', // Austria
+  'BE', // Belgium
+  'HR', // Croatia
+  'CY', // Cyprus
+  'EE', // Estonia
+  'FI', // Finland
+  'FR', // France
+  'DE', // Germany
+  'GR', // Greece
+  'IE', // Ireland
+  'IT', // Italy
+  'LV', // Latvia
+  'LT', // Lithuania
+  'LU', // Luxembourg
+  'MT', // Malta
+  'NL', // Netherlands
+  'PT', // Portugal
+  'SK', // Slovakia
+  'SI', // Slovenia
+  'ES', // Spain
+]);
+
+/**
+ * Maps an ISO 3166-1 alpha-2 visitor country code to its default display currency.
+ * Eurozone and all other countries default to EUR.
+ */
+export function getDefaultCurrencyForCountry(
+  countryCode: string | null | undefined
+): CurrencyCode {
+  if (!countryCode) return 'EUR';
+  const code = countryCode.trim().toUpperCase();
+  if (code === 'GB' || code === 'UK' || code === 'GG' || code === 'JE' || code === 'IM') {
+    return 'GBP';
+  }
+  if (code === 'SE') return 'SEK';
+  if (code === 'US') return 'USD';
+  if (code === 'CA') return 'CAD';
+  if (code === 'AU') return 'AUD';
+  if (EUROZONE_COUNTRY_CODES.has(code)) return 'EUR';
+  return 'EUR';
+}
 
 export type PlanId = '1m' | '3m' | '6m' | '12m' | '24h';
 
@@ -46,30 +99,9 @@ export type PageSlug =
   | 'privacy'
   | 'terms';
 
-export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'fr', 'de', 'es'] as const;
+export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'fr', 'de', 'es', 'it', 'sv'] as const;
 
-export const PLANNED_LOCALES: Record<PlannedLocale, PlannedLocaleMetadata> = {
-  it: {
-    code: 'it',
-    nativeName: 'Italiano',
-    englishName: 'Italian',
-    shortCode: 'IT',
-    hreflang: 'it',
-    ogLocale: 'it_IT',
-    defaultCurrency: 'EUR',
-    status: 'planned',
-  },
-  sv: {
-    code: 'sv',
-    nativeName: 'Svenska',
-    englishName: 'Swedish',
-    shortCode: 'SV',
-    hreflang: 'sv',
-    ogLocale: 'sv_SE',
-    defaultCurrency: 'EUR',
-    status: 'planned',
-  },
-};
+export const PLANNED_LOCALES: Record<PlannedLocale, PlannedLocaleMetadata> = {};
 
 export const PUBLIC_INDEXABLE_PAGES: readonly PageSlug[] = [
   'home',
@@ -134,6 +166,7 @@ export interface CurrencyConfig {
   code: CurrencyCode;
   symbol: string;
   label: string;
+  formatLocale: string;
   markets: string[];
 }
 
@@ -142,7 +175,13 @@ export interface SubscriptionPlanConfig {
   months: number;
   recommended?: boolean;
   isTestPlan?: boolean;
-  prices: Record<CurrencyCode, number>;
+  /** Immutable original price in EUR (default/fallback source of truth). */
+  basePriceEur: number;
+  /**
+   * Explicit fixed regional prices by currency (no exchange-rate conversion).
+   * Omit a currency key to fall back to the existing EUR price until explicitly configured.
+   */
+  prices: Partial<Record<CurrencyCode, number>> & { EUR: number };
 }
 
 export interface MarketConfig {
@@ -190,6 +229,7 @@ export function normalizeSiteUrl(raw: string): string {
 
 const configuredSiteUrl = normalizeSiteUrl(readPublicEnv('VITE_SITE_URL'));
 const configuredSupportEmail = readPublicEnv('VITE_SUPPORT_EMAIL');
+const configuredCountryDetectionUrl = readPublicEnv('VITE_COUNTRY_DETECTION_URL');
 
 export const SITE_CONFIG = {
   brandName: 'VELTRIX',
@@ -232,6 +272,24 @@ export const SITE_CONFIG = {
       ogLocale: 'es_ES',
       defaultCurrency: 'EUR',
     },
+    it: {
+      code: 'it',
+      nativeName: 'Italiano',
+      englishName: 'Italian',
+      shortCode: 'IT',
+      hreflang: 'it',
+      ogLocale: 'it_IT',
+      defaultCurrency: 'EUR',
+    },
+    sv: {
+      code: 'sv',
+      nativeName: 'Svenska',
+      englishName: 'Swedish',
+      shortCode: 'SV',
+      hreflang: 'sv',
+      ogLocale: 'sv_SE',
+      defaultCurrency: 'EUR',
+    },
   } as Record<Locale, LocaleMetadata>,
   seo: {
     /**
@@ -252,6 +310,11 @@ export const SITE_CONFIG = {
   contact: {
     supportEmail: configuredSupportEmail,
     businessHours: '09:00 – 22:00 CET / EST',
+  },
+  currency: {
+    defaultCurrency: 'EUR' as CurrencyCode,
+    supportedCurrencies: [...SUPPORTED_CURRENCIES] as CurrencyCode[],
+    countryDetectionUrl: configuredCountryDetectionUrl,
   },
   assets: {
     heroVisual: '/images/cinema-backdrop.jpg',
@@ -278,13 +341,43 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     code: 'EUR',
     symbol: '€',
     label: 'EUR (€)',
-    markets: ['FR', 'BE', 'CH', 'DE', 'AT', 'ES', 'UK', 'OTHER_EU'],
+    formatLocale: 'en-IE',
+    markets: ['FR', 'BE', 'CH', 'DE', 'AT', 'ES', 'IT', 'OTHER_EU'],
+  },
+  GBP: {
+    code: 'GBP',
+    symbol: '£',
+    label: 'GBP (£)',
+    formatLocale: 'en-GB',
+    markets: ['UK'],
+  },
+  SEK: {
+    code: 'SEK',
+    symbol: 'kr',
+    label: 'SEK (kr)',
+    formatLocale: 'sv-SE',
+    markets: ['SE'],
   },
   USD: {
     code: 'USD',
     symbol: '$',
     label: 'USD ($)',
-    markets: ['US', 'CA'],
+    formatLocale: 'en-US',
+    markets: ['US'],
+  },
+  CAD: {
+    code: 'CAD',
+    symbol: '$',
+    label: 'CAD ($)',
+    formatLocale: 'en-CA',
+    markets: ['CA'],
+  },
+  AUD: {
+    code: 'AUD',
+    symbol: '$',
+    label: 'AUD ($)',
+    formatLocale: 'en-AU',
+    markets: ['AU'],
   },
 };
 
@@ -293,28 +386,33 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlanConfig[] = [
     id: '24h',
     months: 0,
     isTestPlan: true,
-    prices: { EUR: 3, USD: 3 },
+    basePriceEur: 3,
+    prices: { EUR: 3, USD: 3, GBP: 3, SEK: 33.63 },
   },
   {
     id: '1m',
     months: 1,
-    prices: { EUR: 15, USD: 15 },
+    basePriceEur: 15,
+    prices: { EUR: 15, USD: 15, GBP: 15, SEK: 168.13 },
   },
   {
     id: '3m',
     months: 3,
-    prices: { EUR: 35, USD: 35 },
+    basePriceEur: 35,
+    prices: { EUR: 35, USD: 35, GBP: 35, SEK: 392.30 },
   },
   {
     id: '6m',
     months: 6,
-    prices: { EUR: 55, USD: 55 },
+    basePriceEur: 55,
+    prices: { EUR: 55, USD: 55, GBP: 55, SEK: 616.47 },
   },
   {
     id: '12m',
     months: 12,
     recommended: true,
-    prices: { EUR: 89, USD: 89 },
+    basePriceEur: 89,
+    prices: { EUR: 89, USD: 89, GBP: 89, SEK: 1000 },
   },
 ];
 
@@ -323,61 +421,170 @@ export const TARGET_MARKETS: MarketConfig[] = [
     id: 'FR',
     dialCode: '+33',
     currency: 'EUR',
-    names: { en: 'France', fr: 'France', de: 'Frankreich', es: 'Francia' },
+    names: {
+      en: 'France',
+      fr: 'France',
+      de: 'Frankreich',
+      es: 'Francia',
+      it: 'Francia',
+      sv: 'Frankrike',
+    },
   },
   {
     id: 'BE',
     dialCode: '+32',
     currency: 'EUR',
-    names: { en: 'Belgium', fr: 'Belgique', de: 'Belgien', es: 'Bélgica' },
+    names: {
+      en: 'Belgium',
+      fr: 'Belgique',
+      de: 'Belgien',
+      es: 'Bélgica',
+      it: 'Belgio',
+      sv: 'Belgien',
+    },
   },
   {
     id: 'CH',
     dialCode: '+41',
     currency: 'EUR',
-    names: { en: 'Switzerland', fr: 'Suisse', de: 'Schweiz', es: 'Suiza' },
+    names: {
+      en: 'Switzerland',
+      fr: 'Suisse',
+      de: 'Schweiz',
+      es: 'Suiza',
+      it: 'Svizzera',
+      sv: 'Schweiz',
+    },
   },
   {
     id: 'DE',
     dialCode: '+49',
     currency: 'EUR',
-    names: { en: 'Germany', fr: 'Allemagne', de: 'Deutschland', es: 'Alemania' },
+    names: {
+      en: 'Germany',
+      fr: 'Allemagne',
+      de: 'Deutschland',
+      es: 'Alemania',
+      it: 'Germania',
+      sv: 'Tyskland',
+    },
   },
   {
     id: 'AT',
     dialCode: '+43',
     currency: 'EUR',
-    names: { en: 'Austria', fr: 'Autriche', de: 'Österreich', es: 'Austria' },
+    names: {
+      en: 'Austria',
+      fr: 'Autriche',
+      de: 'Österreich',
+      es: 'Austria',
+      it: 'Austria',
+      sv: 'Österrike',
+    },
   },
   {
     id: 'ES',
     dialCode: '+34',
     currency: 'EUR',
-    names: { en: 'Spain', fr: 'Espagne', de: 'Spanien', es: 'España' },
+    names: {
+      en: 'Spain',
+      fr: 'Espagne',
+      de: 'Spanien',
+      es: 'España',
+      it: 'Spagna',
+      sv: 'Spanien',
+    },
+  },
+  {
+    id: 'IT',
+    dialCode: '+39',
+    currency: 'EUR',
+    names: {
+      en: 'Italy',
+      fr: 'Italie',
+      de: 'Italien',
+      es: 'Italia',
+      it: 'Italia',
+      sv: 'Italien',
+    },
+  },
+  {
+    id: 'SE',
+    dialCode: '+46',
+    currency: 'SEK',
+    names: {
+      en: 'Sweden',
+      fr: 'Suède',
+      de: 'Schweden',
+      es: 'Suecia',
+      it: 'Svezia',
+      sv: 'Sverige',
+    },
   },
   {
     id: 'US',
     dialCode: '+1',
     currency: 'USD',
-    names: { en: 'United States', fr: 'États-Unis', de: 'Vereinigte Staaten', es: 'Estados Unidos' },
+    names: {
+      en: 'United States',
+      fr: 'États-Unis',
+      de: 'Vereinigte Staaten',
+      es: 'Estados Unidos',
+      it: 'Stati Uniti',
+      sv: 'USA',
+    },
   },
   {
     id: 'UK',
     dialCode: '+44',
-    currency: 'EUR',
-    names: { en: 'United Kingdom', fr: 'Royaume-Uni', de: 'Vereinigtes Königreich', es: 'Reino Unido' },
+    currency: 'GBP',
+    names: {
+      en: 'United Kingdom',
+      fr: 'Royaume-Uni',
+      de: 'Vereinigtes Königreich',
+      es: 'Reino Unido',
+      it: 'Regno Unito',
+      sv: 'Storbritannien',
+    },
   },
   {
     id: 'CA',
     dialCode: '+1',
-    currency: 'USD',
-    names: { en: 'Canada', fr: 'Canada', de: 'Kanada', es: 'Canadá' },
+    currency: 'CAD',
+    names: {
+      en: 'Canada',
+      fr: 'Canada',
+      de: 'Kanada',
+      es: 'Canadá',
+      it: 'Canada',
+      sv: 'Kanada',
+    },
+  },
+  {
+    id: 'AU',
+    dialCode: '+61',
+    currency: 'AUD',
+    names: {
+      en: 'Australia',
+      fr: 'Australie',
+      de: 'Australien',
+      es: 'Australia',
+      it: 'Australia',
+      sv: 'Australien',
+    },
   },
   {
     id: 'OTHER',
     dialCode: '+',
     currency: 'EUR',
-    names: { en: 'Other Country', fr: 'Autre pays', de: 'Anderes Land', es: 'Otro país' },
+    names: {
+      en: 'Other Country',
+      fr: 'Autre pays',
+      de: 'Anderes Land',
+      es: 'Otro país',
+      it: 'Altro paese',
+      sv: 'Annat land',
+    },
   },
 ];
 
@@ -448,9 +655,30 @@ export function getPlayersForDevice(deviceId: DeviceOptionId | null): DevicePlay
   return DEVICE_PLAYER_MAP[deviceId] ?? OTHER_DEVICE_PLAYERS;
 }
 
-export function formatPlanPrice(plan: SubscriptionPlanConfig, currency: CurrencyCode): string {
-  const cfg = CURRENCIES[currency];
-  return `${cfg.symbol}${plan.prices[currency]}`;
+export function formatPlanPrice(plan: SubscriptionPlanConfig, currency: CurrencyCode = 'EUR'): string {
+  const explicitPrice = plan.prices[currency];
+  if (typeof explicitPrice === 'number' && Number.isFinite(explicitPrice) && explicitPrice > 0) {
+    const cfg = CURRENCIES[currency];
+    if (currency === 'SEK') {
+      const isWholeNumber = Math.abs(explicitPrice - Math.round(explicitPrice)) < 0.005;
+      try {
+        return new Intl.NumberFormat('sv-SE', {
+          style: 'currency',
+          currency: 'SEK',
+          currencyDisplay: 'narrowSymbol',
+          minimumFractionDigits: isWholeNumber ? 0 : 2,
+          maximumFractionDigits: isWholeNumber ? 0 : 2,
+        }).format(explicitPrice);
+      } catch {
+        const formatted = isWholeNumber
+          ? String(Math.round(explicitPrice)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+          : explicitPrice.toFixed(2).replace('.', ',');
+        return `${formatted} ${cfg.symbol}`;
+      }
+    }
+    return `${cfg.symbol}${explicitPrice}`;
+  }
+  return `${CURRENCIES.EUR.symbol}${plan.basePriceEur}`;
 }
 
 export function buildLocalizedPath(locale: Locale, page: PageSlug): string {

@@ -17,7 +17,6 @@ import { OrderProgressIndicator } from '../components/OrderProgressIndicator';
 import {
   buildLocalizedPath,
   DEVICE_OPTION_IDS,
-  formatPlanPrice,
   getPlayersForDevice,
   SUBSCRIPTION_PLANS,
   type CurrencyCode,
@@ -27,6 +26,7 @@ import {
   type PlayerOptionId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { formatResolvedPlanPrice } from '../utils/currency';
 import type { OrderDraft } from '../utils/orderFormatting';
 
 interface OrderDevicePlayerPageProps {
@@ -72,7 +72,11 @@ export function OrderDevicePlayerPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const formattedPrice = formatPlanPrice(selectedPlan, currency);
+  const { formattedWithCode: formattedPrice } = formatResolvedPlanPrice(
+    selectedPlan,
+    currency,
+    locale
+  );
   const devicePlayers = getPlayersForDevice(draft.deviceId);
   const selectedDeviceLabel = draft.deviceId ? dict.orderForm.step1.devices[draft.deviceId] : '';
 

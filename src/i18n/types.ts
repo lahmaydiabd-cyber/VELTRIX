@@ -154,6 +154,10 @@ export interface Dictionary {
     eurOption: string;
     usdOption: string;
     noAutoConvertNote: string;
+    currencySourceNote: string;
+    basePriceLabel: string;
+    autoDetectedHint: string;
+    rateFallbackNote: string;
     recommendedLabel: string;
     testPlanBadge: string;
     testPlanLabel: string;
@@ -265,6 +269,7 @@ export interface Dictionary {
         email: string;
         notProvided: string;
         language: string;
+        currency: string;
         totalPrice: string;
       };
       editButton: string;

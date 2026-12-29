@@ -135,9 +135,9 @@ export const es: Dictionary = {
         detail: 'Smart TV, Fire TV, Apple y Ordenador',
       },
       {
-        value: '4',
+        value: '6',
         label: 'Idiomas de soporte',
-        detail: 'Español, English, Français, Deutsch',
+        detail: 'ES, EN, FR, DE, IT, SV',
       },
       {
         value: '24H – 12M',
@@ -323,7 +323,7 @@ export const es: Dictionary = {
         id: 'assistance',
         title: 'Atención al cliente directa',
         description:
-          'Orientación personalizada por WhatsApp en español, inglés, francés y alemán sobre reproductores y configuración.',
+          'Orientación personalizada por WhatsApp en español, inglés, francés, alemán, italiano y sueco sobre reproductores y configuración.',
       },
     ],
   },
@@ -337,21 +337,25 @@ export const es: Dictionary = {
     imageAlt: 'Estudio oscuro de soporte digital con tableta y monitor profesional',
     bulletPoints: [
       'Recomendación de reproductor IPTV adaptada a tu televisor o dispositivo',
-      'Asistencia multilingüe en español, inglés, francés y alemán',
+      'Asistencia multilingüe en español, inglés, francés, alemán, italiano y sueco',
       'Coordinación clara de pedido y pago directamente en el chat',
     ],
     hoursLabel: 'Horario de atención',
-    languagesValue: 'ES · EN · FR · DE',
+    languagesValue: 'ES · EN · FR · DE · IT · SV',
   },
   plans: {
     kicker: 'Planes IPTV',
     title: 'Planes de Suscripción IPTV Premium adaptados a tu ritmo',
     subtitle:
       'Compara duraciones desde prueba 24h hasta 12 meses. Elige tu plan para indicar dispositivo y reproductor antes de enviar tu pedido por WhatsApp.',
-    currencyLabel: 'Moneda regional',
+    currencyLabel: 'Moneda de visualización',
     eurOption: 'Europa · EUR (€)',
     usdOption: 'Estados Unidos · USD ($)',
     noAutoConvertNote: 'Precios regionales fijos sin conversión automática de divisas.',
+    currencySourceNote: 'Precios fijos por país — sin conversión de divisas.',
+    basePriceLabel: 'Precio base: {price}',
+    autoDetectedHint: 'Región detectada: {country}',
+    rateFallbackNote: 'No hay precio local fijo para algunas duraciones — se muestran los precios existentes en EUR.',
     recommendedLabel: 'Mejor valor',
     testPlanBadge: 'TEST 24H',
     testPlanLabel: 'PLAN DE PRUEBA',
@@ -550,6 +554,7 @@ export const es: Dictionary = {
         email: 'Correo electrónico',
         notProvided: 'No indicado',
         language: 'Idioma seleccionado',
+        currency: 'Moneda seleccionada',
         totalPrice: 'Precio total',
       },
       editButton: 'Editar información',
@@ -690,7 +695,7 @@ export const es: Dictionary = {
       {
         question: '¿Cómo funcionan los planes y los precios regionales?',
         answer:
-          'Todos los planes son de duración fija sin renovación automática: Prueba 24h (3 € / 3 $), 1 Mes (15 € / 15 $), 3 Meses (35 € / 35 $), 6 Meses (55 € / 55 $) y 12 Meses (89 € / 89 $), fijos en EUR para Europa y USD para Estados Unidos.',
+          'Todos los planes son de duración fija sin renovación automática y con precios fijos por país, sin conversión de tipo de cambio: Prueba 24h (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mes (15 € / 15 $ / 15 £ / 168,13 kr), 3 Meses (35 € / 35 $ / 35 £ / 392,30 kr), 6 Meses (55 € / 55 $ / 55 £ / 616,47 kr) y 12 Meses (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Donde no hay un precio local fijo (CAD o AUD), se muestran los precios existentes en EUR.',
       },
       {
         question: '¿Qué reproductores IPTV son compatibles?',
@@ -705,7 +710,7 @@ export const es: Dictionary = {
       {
         question: '¿Cómo puedo contactar con soporte?',
         answer:
-          'Usa el botón de WhatsApp disponible en la página principal, pie de página o página de Contacto. Atendemos todos los días de 09:00 a 22:00 CET / EST en español, inglés, francés y alemán.',
+          'Usa el botón de WhatsApp disponible en la página principal, pie de página o página de Contacto. Atendemos todos los días de 09:00 a 22:00 CET / EST en español, inglés, francés, alemán, italiano y sueco.',
       },
       {
         question: '¿Qué debo hacer si tengo un problema técnico?',
@@ -726,7 +731,7 @@ export const es: Dictionary = {
       '¿Tienes dudas sobre compatibilidad en España, precios o tu suscripción? Escríbenos por WhatsApp o prepara tu consulta aquí.',
     directWhatsappTitle: 'Asistencia Directa por WhatsApp',
     directWhatsappBody:
-      'Nuestro equipo atiende en español, inglés, francés y alemán directamente mediante WhatsApp.',
+      'Nuestro equipo atiende en español, inglés, francés, alemán, italiano y sueco directamente mediante WhatsApp.',
     directWhatsappButton: 'Chatear en WhatsApp',
     hoursLabel: 'Horario de atención',
     emailLabel: 'Correo de soporte',
@@ -826,6 +831,6 @@ export const es: Dictionary = {
     whatsappLabel: 'WhatsApp',
     privacyPolicy: 'Política de privacidad',
     termsConditions: 'Términos y condiciones',
-    marketsServed: 'Servicio disponible para España, Francia, Bélgica, Suiza, Alemania, Austria, Reino Unido, EE. UU. y Canadá.',
+    marketsServed: 'Servicio disponible para España, Italia, Suecia, Francia, Bélgica, Suiza, Alemania, Austria, Reino Unido, EE. UU. y Canadá.',
   },
 };

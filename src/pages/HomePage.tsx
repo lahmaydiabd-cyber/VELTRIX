@@ -6,6 +6,7 @@ import { HowItWorksSection } from '../components/HowItWorksSection';
 import { MoviesSeriesShowcaseSection } from '../components/MoviesSeriesShowcaseSection';
 import { PlansAndOrderSection } from '../components/PlansAndOrderSection';
 import { SupportSection } from '../components/SupportSection';
+import type { CurrencySource } from '../App';
 import type { CurrencyCode, Locale, PlanId } from '../config/site';
 import type { Dictionary } from '../i18n';
 
@@ -13,6 +14,8 @@ interface HomePageProps {
   locale: Locale;
   dict: Dictionary;
   currency: CurrencyCode;
+  currencySource: CurrencySource;
+  detectedCountryCode: string | null;
   onCurrencyChange: (next: CurrencyCode) => void;
   selectedPlanId: PlanId | null;
   onSelectPlan: (id: PlanId) => void;
@@ -22,6 +25,8 @@ export function HomePage({
   locale,
   dict,
   currency,
+  currencySource,
+  detectedCountryCode,
   onCurrencyChange,
   selectedPlanId,
   onSelectPlan,
@@ -48,6 +53,8 @@ export function HomePage({
         locale={locale}
         dict={dict}
         currency={currency}
+        currencySource={currencySource}
+        detectedCountryCode={detectedCountryCode}
         onCurrencyChange={onCurrencyChange}
         selectedPlanId={selectedPlanId}
         onSelectPlan={onSelectPlan}

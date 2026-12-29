@@ -10,10 +10,18 @@ interface LayoutProps {
   currentPage: PageSlug;
   dict: Dictionary;
   currency: CurrencyCode;
+  onCurrencyChange: (next: CurrencyCode) => void;
   children: ReactNode;
 }
 
-export function Layout({ locale, currentPage, dict, currency, children }: LayoutProps) {
+export function Layout({
+  locale,
+  currentPage,
+  dict,
+  currency,
+  onCurrencyChange,
+  children,
+}: LayoutProps) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [currentPage, locale]);
@@ -36,7 +44,13 @@ export function Layout({ locale, currentPage, dict, currency, children }: Layout
       />
       <Navbar locale={locale} currentPage={currentPage} dict={dict} />
       <main className="flex-1">{children}</main>
-      <Footer locale={locale} currentPage={currentPage} dict={dict} />
+      <Footer
+        locale={locale}
+        currentPage={currentPage}
+        dict={dict}
+        currency={currency}
+        onCurrencyChange={onCurrencyChange}
+      />
     </div>
   );
 }

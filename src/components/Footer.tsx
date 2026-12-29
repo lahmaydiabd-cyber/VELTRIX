@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom';
-import { buildLocalizedPath, SITE_CONFIG, type Locale, type PageSlug } from '../config/site';
+import {
+  buildLocalizedPath,
+  SITE_CONFIG,
+  type CurrencyCode,
+  type Locale,
+  type PageSlug,
+} from '../config/site';
 import type { Dictionary } from '../i18n';
+import { CurrencySelector } from './CurrencySelector';
 import { VeltrixLogo } from './VeltrixLogo';
 import { WhatsAppCtaButton } from './WhatsAppCtaButton';
 
@@ -8,9 +15,11 @@ interface FooterProps {
   locale: Locale;
   currentPage: PageSlug;
   dict: Dictionary;
+  currency: CurrencyCode;
+  onCurrencyChange: (next: CurrencyCode) => void;
 }
 
-export function Footer({ locale, currentPage, dict }: FooterProps) {
+export function Footer({ locale, currentPage, dict, currency, onCurrencyChange }: FooterProps) {
   const navLinks: { slug: PageSlug; label: string }[] = [
     { slug: 'home', label: dict.nav.home },
     { slug: 'plans', label: dict.nav.plans },
@@ -114,7 +123,7 @@ export function Footer({ locale, currentPage, dict }: FooterProps) {
               <h3 className="text-xs font-semibold tracking-wide text-[#8B5CF6]">
                 {dict.footer.contactHeading}
               </h3>
-              <WhatsAppCtaButton size="sm" />
+              <WhatsAppCtaButton label={dict.supportSection.ctaButton} size="sm" />
               {SITE_CONFIG.contact.supportEmail && (
                 <p className="text-xs text-[#8B93AB]">{SITE_CONFIG.contact.supportEmail}</p>
               )}
@@ -122,9 +131,18 @@ export function Footer({ locale, currentPage, dict }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#F8FAFC]/[0.08] pt-6 text-xs text-[#8B93AB] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-[#F8FAFC]/[0.08] pt-6 text-xs text-[#8B93AB] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {dict.brand.copyright}</p>
-          <p>{dict.brand.tagline}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <CurrencySelector
+              id="footer-currency-select"
+              currency={currency}
+              onCurrencyChange={onCurrencyChange}
+              label={dict.plans.currencyLabel}
+              compact
+            />
+            <span className="hidden sm:inline">{dict.brand.tagline}</span>
+          </div>
         </div>
       </div>
     </footer>

@@ -60,7 +60,13 @@ function removeManagedAlternateLinks() {
   document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
 }
 
-export function SeoHead({ locale, page, dict, currency, visibleFaqCount }: SeoHeadProps) {
+export function SeoHead({
+  locale,
+  page,
+  dict,
+  currency,
+  visibleFaqCount,
+}: SeoHeadProps) {
   const pageSeo = dict.seo[page];
 
   useEffect(() => {

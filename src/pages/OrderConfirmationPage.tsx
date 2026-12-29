@@ -10,17 +10,19 @@ import {
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { CurrencySelector } from '../components/CurrencySelector';
 import { OrderProgressIndicator } from '../components/OrderProgressIndicator';
 import { PaymentBrandLogos } from '../components/PaymentBrandLogos';
 import {
   buildLocalizedPath,
-  formatPlanPrice,
+  CURRENCIES,
   SUBSCRIPTION_PLANS,
   type CurrencyCode,
   type Locale,
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { formatResolvedPlanPrice } from '../utils/currency';
 import {
   buildWhatsAppUrl,
   generateWhatsAppOrderMessage,
@@ -37,6 +39,7 @@ interface OrderConfirmationPageProps {
   locale: Locale;
   dict: Dictionary;
   currency: CurrencyCode;
+  onCurrencyChange: (next: CurrencyCode) => void;
   selectedPlanId: PlanId | null;
   draft: OrderDraft;
   onUpdateDraft: (updater: (prev: OrderDraft) => OrderDraft) => void;
@@ -46,6 +49,7 @@ export function OrderConfirmationPage({
   locale,
   dict,
   currency,
+  onCurrencyChange,
   selectedPlanId,
   draft,
   onUpdateDraft,
@@ -83,7 +87,11 @@ export function OrderConfirmationPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const formattedPrice = formatPlanPrice(selectedPlan, currency);
+  const {
+    resolved: resolvedPrice,
+    formattedWithCode: formattedPrice,
+  } = formatResolvedPlanPrice(selectedPlan, currency, locale);
+  const currencyMeta = CURRENCIES[resolvedPrice.currency];
 
   const handleWhatsAppSubmit = () => {
     setError(null);
@@ -213,12 +221,27 @@ export function OrderConfirmationPage({
             <dt className="text-xs text-zinc-400">{dict.orderForm.step4.labels.language}</dt>
             <dd className="text-sm text-zinc-200">{dict.languageNameNative}</dd>
           </div>
+          <div className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <dt className="text-xs text-zinc-400">{dict.orderForm.step4.labels.currency}</dt>
+            <dd className="flex items-center gap-3">
+              <span className="font-mono text-xs text-zinc-300">{currencyMeta.label}</span>
+              <CurrencySelector
+                id="confirmation-currency-select"
+                currency={currency}
+                onCurrencyChange={onCurrencyChange}
+                label={dict.plans.currencyLabel}
+                compact
+              />
+            </dd>
+          </div>
           <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
             <dt className="text-sm font-medium text-zinc-200">
               {dict.orderForm.step4.labels.totalPrice}
             </dt>
-            <dd className="font-mono text-xl font-bold text-[#C084FC] tabular-nums">
-              {formattedPrice}
+            <dd className="sm:text-right">
+              <span className="block font-mono text-xl font-bold text-[#C084FC] tabular-nums">
+                {formattedPrice}
+              </span>
             </dd>
           </div>
         </dl>

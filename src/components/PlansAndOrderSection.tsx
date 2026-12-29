@@ -2,9 +2,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { Check } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import type { CurrencySource } from '../App';
 import {
   buildLocalizedPath,
-  formatPlanPrice,
   SITE_CONFIG,
   SUBSCRIPTION_PLANS,
   type CurrencyCode,
@@ -12,12 +12,19 @@ import {
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import {
+  formatResolvedPlanPrice,
+  resolvePlanPrice,
+} from '../utils/currency';
+import { CurrencySelector } from './CurrencySelector';
 import { OrderProgressIndicator } from './OrderProgressIndicator';
 
 interface PlansAndOrderSectionProps {
   locale: Locale;
   dict: Dictionary;
   currency: CurrencyCode;
+  currencySource: CurrencySource;
+  detectedCountryCode: string | null;
   onCurrencyChange: (next: CurrencyCode) => void;
   selectedPlanId: PlanId | null;
   onSelectPlan: (id: PlanId) => void;
@@ -29,6 +36,8 @@ export function PlansAndOrderSection({
   locale,
   dict,
   currency,
+  currencySource,
+  detectedCountryCode,
   onCurrencyChange,
   selectedPlanId,
   onSelectPlan,
@@ -37,6 +46,9 @@ export function PlansAndOrderSection({
 }: PlansAndOrderSectionProps) {
   const HeadingTag = headingTag;
   const navigate = useNavigate();
+  const hasFallbackToEur = SUBSCRIPTION_PLANS.some(
+    (plan) => resolvePlanPrice(plan, currency).isFallbackToEur
+  );
   const [backdropError, setBackdropError] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -96,40 +108,24 @@ export function PlansAndOrderSection({
             <p className="mt-3 text-base leading-relaxed text-[#B8C0D4]">{dict.plans.subtitle}</p>
           </div>
 
-          {/* Market Currency Segmented Control */}
-          <div className="shrink-0 space-y-1.5">
-            <p className="text-xs font-medium text-[#8B93AB]">{dict.plans.currencyLabel}</p>
-            <div
-              role="group"
-              aria-label={dict.plans.currencyLabel}
-              className="inline-flex rounded-lg border border-[#F8FAFC]/12 bg-[#111124] p-1"
-            >
-              <button
-                type="button"
-                onClick={() => onCurrencyChange('EUR')}
-                aria-pressed={currency === 'EUR'}
-                className={`min-h-[38px] rounded-md px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  currency === 'EUR'
-                    ? 'bg-[#7C3AED] text-white'
-                    : 'text-[#B8C0D4] hover:text-[#F8FAFC]'
-                }`}
-              >
-                {dict.plans.eurOption}
-              </button>
-              <button
-                type="button"
-                onClick={() => onCurrencyChange('USD')}
-                aria-pressed={currency === 'USD'}
-                className={`min-h-[38px] rounded-md px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  currency === 'USD'
-                    ? 'bg-[#7C3AED] text-white'
-                    : 'text-[#B8C0D4] hover:text-[#F8FAFC]'
-                }`}
-              >
-                {dict.plans.usdOption}
-              </button>
-            </div>
-            <p className="text-[11px] text-[#8B93AB]">{dict.plans.noAutoConvertNote}</p>
+          {/* Independent Currency Selector (fixed country-based pricing) */}
+          <div className="shrink-0 space-y-1.5 md:text-right">
+            <CurrencySelector
+              id="plans-currency-select"
+              currency={currency}
+              onCurrencyChange={onCurrencyChange}
+              label={dict.plans.currencyLabel}
+            />
+            {currencySource === 'auto' && detectedCountryCode && (
+              <p className="text-[11px] text-[#C084FC]">
+                {dict.plans.autoDetectedHint.replace('{country}', detectedCountryCode)}
+              </p>
+            )}
+            <p className="max-w-xs text-[11px] leading-snug text-[#8B93AB] md:ml-auto">
+              {hasFallbackToEur
+                ? dict.plans.rateFallbackNote
+                : dict.plans.currencySourceNote}
+            </p>
           </div>
         </div>
 
@@ -139,7 +135,11 @@ export function PlansAndOrderSection({
             const details = dict.plans.planDetails[plan.id];
             const isSelected = selectedPlanId === plan.id;
             const isTest = Boolean(plan.isTestPlan);
-            const priceDisplay = formatPlanPrice(plan, currency);
+            const { resolved, formatted } = formatResolvedPlanPrice(
+              plan,
+              currency,
+              locale
+            );
 
             return (
               <motion.div
@@ -192,12 +192,21 @@ export function PlansAndOrderSection({
                     {details.name}
                   </h3>
 
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="font-mono text-4xl font-semibold tracking-tight text-[#F8FAFC] tabular-nums">
-                      {priceDisplay}
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                    <span
+                      className={`font-mono font-semibold tracking-tight text-[#F8FAFC] tabular-nums whitespace-nowrap ${
+                        formatted.length >= 8
+                          ? 'text-2xl xl:text-[21px]'
+                          : 'text-3xl xl:text-[28px]'
+                      }`}
+                    >
+                      {formatted}
+                    </span>
+                    <span className="font-mono text-[11px] font-medium text-[#C084FC]">
+                      {resolved.currency}
                     </span>
                     {isTest && (
-                      <span className="text-xs font-medium text-[#B8C0D4]">
+                      <span className="w-full text-xs font-medium text-[#B8C0D4]">
                         / {details.durationLabel}
                       </span>
                     )}
