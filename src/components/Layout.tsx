@@ -1,0 +1,29 @@
+import { useEffect, type ReactNode } from 'react';
+import { type CurrencyCode, type Locale, type PageSlug } from '../config/site';
+import type { Dictionary } from '../i18n';
+import { Footer } from './Footer';
+import { Navbar } from './Navbar';
+import { SeoHead } from './SeoHead';
+
+interface LayoutProps {
+  locale: Locale;
+  currentPage: PageSlug;
+  dict: Dictionary;
+  currency: CurrencyCode;
+  children: ReactNode;
+}
+
+export function Layout({ locale, currentPage, dict, currency, children }: LayoutProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [currentPage, locale]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#05050C] text-[#F8FAFC]">
+      <SeoHead locale={locale} page={currentPage} dict={dict} currency={currency} />
+      <Navbar locale={locale} currentPage={currentPage} dict={dict} />
+      <main className="flex-1">{children}</main>
+      <Footer locale={locale} currentPage={currentPage} dict={dict} />
+    </div>
+  );
+}

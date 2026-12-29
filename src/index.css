@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-violet-electric: #7C3AED;
+  --color-violet-accent: #8B5CF6;
+  --color-violet-light: #C084FC;
+  --color-violet-deep: #6D28D9;
+  --color-midnight: #05050C;
+  --color-midnight-deep: #04040A;
+  --color-midnight-soft: #090916;
+  --color-midnight-surface: #0F0F20;
+  --color-midnight-elevated: #131328;
+  --color-mist-white: #F8FAFC;
+  --color-mist-secondary: #B8C0D4;
+  --color-mist-muted: #8B93AB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #05050C;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  body {
+    background-color: #05050C;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-surface {
+  background: rgba(15, 15, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(248, 250, 252, 0.1);
+}
+
+.glass-surface-elevated {
+  background: linear-gradient(180deg, rgba(19, 19, 40, 0.96) 0%, rgba(12, 12, 26, 0.98) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(139, 92, 246, 0.06);
+}
+
+.brand-gradient-text {
+  color: #F8FAFC;
+}
+
+.brand-gradient-bg {
+  background-color: #7C3AED;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px -10px rgba(124, 58, 237, 0.65);
+}
+
+.brand-gradient-bg:hover {
+  background-color: #8B5CF6;
+  color: #FFFFFF;
+}
+
+.cinema-glow-ring {
+  border: 1px solid rgba(139, 92, 246, 0.6);
+  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.92), 0 0 36px -14px rgba(124, 58, 237, 0.4);
+}
+
+.violet-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth GPU-composited infinite poster marquee */
+@keyframes veltrix-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes veltrix-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.veltrix-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.veltrix-marquee-left {
+  animation: veltrix-marquee-left 48s linear infinite;
+}
+
+.veltrix-marquee-right {
+  animation: veltrix-marquee-right 54s linear infinite;
+}
+
+.veltrix-marquee-container:hover .veltrix-marquee-track,
+.veltrix-marquee-container:focus-within .veltrix-marquee-track {
+  animation-play-state: paused;
+}
+
+.veltrix-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+/* Subtle natural floating motion for Hero TV, tablet & smartphone showcase */
+@keyframes veltrix-float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--float-amp, -6px), 0);
+  }
+}
+
+.veltrix-float-tv {
+  --float-amp: -4px;
+  animation: veltrix-float-gentle 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.veltrix-float-tablet {
+  --float-amp: -5px;
+  animation: veltrix-float-gentle 7.2s ease-in-out -1.8s infinite;
+  will-change: transform;
+}
+
+.veltrix-float-phone {
+  --float-amp: -6px;
+  animation: veltrix-float-gentle 6.4s ease-in-out -3.4s infinite;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .veltrix-float-tv {
+    --float-amp: -6px;
+  }
+  .veltrix-float-tablet {
+    --float-amp: -9px;
+  }
+  .veltrix-float-phone {
+    --float-amp: -11px;
+  }
+}
+
+.veltrix-float-tv:hover,
+.veltrix-float-tablet:hover,
+.veltrix-float-phone:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .veltrix-marquee-container {
+    overflow-x: auto;
+  }
+  .veltrix-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .veltrix-marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .veltrix-float-tv,
+  .veltrix-float-tablet,
+  .veltrix-float-phone {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

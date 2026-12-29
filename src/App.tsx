@@ -1,0 +1,294 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import {
+  DEVICE_OPTION_IDS,
+  PAYMENT_METHOD_IDS,
+  SITE_CONFIG,
+  SUBSCRIPTION_PLANS,
+  type CurrencyCode,
+  type DeviceOptionId,
+  type Locale,
+  type PageSlug,
+  type PaymentMethodId,
+  type PlanId,
+  type PlayerOptionId,
+} from './config/site';
+import { getDictionary, isSupportedLocale } from './i18n';
+import { ContactPage } from './pages/ContactPage';
+import { DevicesPage } from './pages/DevicesPage';
+import { FaqPage } from './pages/FaqPage';
+import { HomePage } from './pages/HomePage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
+import { LegalPage } from './pages/LegalPage';
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
+import { OrderDetailsPage } from './pages/OrderDetailsPage';
+import { OrderDevicePlayerPage } from './pages/OrderDevicePlayerPage';
+import { OrderPaymentPage } from './pages/OrderPaymentPage';
+import { PlansPage } from './pages/PlansPage';
+import { INITIAL_ORDER_DRAFT, type OrderDraft } from './utils/orderFormatting';
+
+const ORDER_STORAGE_KEY = 'veltrix_order_state';
+
+const VALID_PLAYER_IDS: ReadonlySet<PlayerOptionId> = new Set<PlayerOptionId>([
+  'ibo_player',
+  'hot_player',
+  'smart_iptv',
+  'smartone_iptv',
+  'set_iptv',
+  'tivimate',
+  'iptv_smarters_pro',
+  'xciptv',
+  'ott_navigator',
+  'smarters_player_lite',
+  'gse_smart_iptv',
+  'iptvx',
+  'vlc_media_player',
+  'kodi',
+  'other',
+  'need_assistance',
+]);
+
+interface PersistedOrderState {
+  currency: CurrencyCode;
+  selectedPlanId: PlanId | null;
+  draft: OrderDraft;
+}
+
+function getDefaultOrderState(): PersistedOrderState {
+  return {
+    currency: 'EUR',
+    selectedPlanId: null,
+    draft: { ...INITIAL_ORDER_DRAFT },
+  };
+}
+
+function loadPersistedOrderState(): PersistedOrderState {
+  const fallback = getDefaultOrderState();
+  try {
+    const raw = window.sessionStorage.getItem(ORDER_STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<PersistedOrderState> | null;
+    if (!parsed || typeof parsed !== 'object') return fallback;
+
+    const currency: CurrencyCode =
+      parsed.currency === 'USD' || parsed.currency === 'EUR' ? parsed.currency : 'EUR';
+
+    const selectedPlanId: PlanId | null =
+      typeof parsed.selectedPlanId === 'string' &&
+      SUBSCRIPTION_PLANS.some((p) => p.id === parsed.selectedPlanId)
+        ? (parsed.selectedPlanId as PlanId)
+        : null;
+
+    const rawDraft =
+      parsed.draft && typeof parsed.draft === 'object'
+        ? (parsed.draft as Partial<OrderDraft>)
+        : {};
+
+    const deviceId: DeviceOptionId | null =
+      typeof rawDraft.deviceId === 'string' &&
+      DEVICE_OPTION_IDS.includes(rawDraft.deviceId as DeviceOptionId)
+        ? (rawDraft.deviceId as DeviceOptionId)
+        : null;
+
+    const playerMode: OrderDraft['playerMode'] =
+      rawDraft.playerMode === 'has_player' || rawDraft.playerMode === 'need_assistance'
+        ? rawDraft.playerMode
+        : null;
+
+    const playerOptionId: PlayerOptionId | null =
+      typeof rawDraft.playerOptionId === 'string' &&
+      VALID_PLAYER_IDS.has(rawDraft.playerOptionId as PlayerOptionId)
+        ? (rawDraft.playerOptionId as PlayerOptionId)
+        : null;
+
+    const paymentMethod: PaymentMethodId | null =
+      typeof rawDraft.paymentMethod === 'string' &&
+      PAYMENT_METHOD_IDS.includes(rawDraft.paymentMethod as PaymentMethodId)
+        ? (rawDraft.paymentMethod as PaymentMethodId)
+        : null;
+
+    return {
+      currency,
+      selectedPlanId,
+      draft: {
+        deviceId,
+        deviceModel: typeof rawDraft.deviceModel === 'string' ? rawDraft.deviceModel : '',
+        playerMode,
+        playerOptionId,
+        customPlayerName:
+          typeof rawDraft.customPlayerName === 'string' ? rawDraft.customPlayerName : '',
+        fullName: typeof rawDraft.fullName === 'string' ? rawDraft.fullName : '',
+        countryId: typeof rawDraft.countryId === 'string' ? rawDraft.countryId : '',
+        whatsappNumber:
+          typeof rawDraft.whatsappNumber === 'string' ? rawDraft.whatsappNumber : '',
+        email: typeof rawDraft.email === 'string' ? rawDraft.email : '',
+        paymentMethod,
+        consentAccepted: Boolean(rawDraft.consentAccepted),
+      },
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+interface LocalizedRouteShellProps {
+  page: PageSlug;
+  currency: CurrencyCode;
+  onCurrencyChange: (next: CurrencyCode) => void;
+  selectedPlanId: PlanId | null;
+  onSelectPlan: (id: PlanId) => void;
+  draft: OrderDraft;
+  onUpdateDraft: (updater: (prev: OrderDraft) => OrderDraft) => void;
+}
+
+function LocalizedRouteShell({
+  page,
+  currency,
+  onCurrencyChange,
+  selectedPlanId,
+  onSelectPlan,
+  draft,
+  onUpdateDraft,
+}: LocalizedRouteShellProps) {
+  const { lang } = useParams<{ lang: string }>();
+
+  if (!isSupportedLocale(lang)) {
+    return <Navigate to={`/${SITE_CONFIG.defaultLocale}/`} replace />;
+  }
+
+  const locale: Locale = lang;
+  const dict = getDictionary(locale);
+
+  return (
+    <Layout locale={locale} currentPage={page} dict={dict} currency={currency}>
+      {page === 'home' && (
+        <HomePage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          onCurrencyChange={onCurrencyChange}
+          selectedPlanId={selectedPlanId}
+          onSelectPlan={onSelectPlan}
+        />
+      )}
+      {page === 'plans' && (
+        <PlansPage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          onCurrencyChange={onCurrencyChange}
+          selectedPlanId={selectedPlanId}
+          onSelectPlan={onSelectPlan}
+        />
+      )}
+      {page === 'order/device-player' && (
+        <OrderDevicePlayerPage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          selectedPlanId={selectedPlanId}
+          draft={draft}
+          onUpdateDraft={onUpdateDraft}
+        />
+      )}
+      {page === 'order/details' && (
+        <OrderDetailsPage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          onCurrencyChange={onCurrencyChange}
+          selectedPlanId={selectedPlanId}
+          draft={draft}
+          onUpdateDraft={onUpdateDraft}
+        />
+      )}
+      {page === 'order/payment' && (
+        <OrderPaymentPage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          selectedPlanId={selectedPlanId}
+          draft={draft}
+          onUpdateDraft={onUpdateDraft}
+        />
+      )}
+      {page === 'order/confirmation' && (
+        <OrderConfirmationPage
+          locale={locale}
+          dict={dict}
+          currency={currency}
+          selectedPlanId={selectedPlanId}
+          draft={draft}
+          onUpdateDraft={onUpdateDraft}
+        />
+      )}
+      {page === 'devices' && <DevicesPage locale={locale} dict={dict} />}
+      {page === 'how-it-works' && <HowItWorksPage locale={locale} dict={dict} />}
+      {page === 'faq' && <FaqPage locale={locale} dict={dict} />}
+      {page === 'contact' && <ContactPage locale={locale} dict={dict} />}
+      {page === 'privacy' && <LegalPage locale={locale} dict={dict} type="privacy" />}
+      {page === 'terms' && <LegalPage locale={locale} dict={dict} type="terms" />}
+    </Layout>
+  );
+}
+
+export default function App() {
+  const [orderState, setOrderState] = useState<PersistedOrderState>(() =>
+    loadPersistedOrderState()
+  );
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderState));
+    } catch {
+      // sessionStorage may be unavailable in strict privacy contexts
+    }
+  }, [orderState]);
+
+  const handleCurrencyChange = (next: CurrencyCode) => {
+    setOrderState((prev) => ({ ...prev, currency: next }));
+  };
+
+  const handleSelectPlan = (id: PlanId) => {
+    setOrderState((prev) => ({ ...prev, selectedPlanId: id }));
+  };
+
+  const handleUpdateDraft = (updater: (prev: OrderDraft) => OrderDraft) => {
+    setOrderState((prev) => ({ ...prev, draft: updater(prev.draft) }));
+  };
+
+  const renderShell = (page: PageSlug) => (
+    <LocalizedRouteShell
+      page={page}
+      currency={orderState.currency}
+      onCurrencyChange={handleCurrencyChange}
+      selectedPlanId={orderState.selectedPlanId}
+      onSelectPlan={handleSelectPlan}
+      draft={orderState.draft}
+      onUpdateDraft={handleUpdateDraft}
+    />
+  );
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to={`/${SITE_CONFIG.defaultLocale}/`} replace />} />
+        <Route path="/:lang" element={renderShell('home')} />
+        <Route path="/:lang/" element={renderShell('home')} />
+        <Route path="/:lang/plans" element={renderShell('plans')} />
+        <Route path="/:lang/order/device-player" element={renderShell('order/device-player')} />
+        <Route path="/:lang/order/details" element={renderShell('order/details')} />
+        <Route path="/:lang/order/payment" element={renderShell('order/payment')} />
+        <Route path="/:lang/order/confirmation" element={renderShell('order/confirmation')} />
+        <Route path="/:lang/devices" element={renderShell('devices')} />
+        <Route path="/:lang/how-it-works" element={renderShell('how-it-works')} />
+        <Route path="/:lang/faq" element={renderShell('faq')} />
+        <Route path="/:lang/contact" element={renderShell('contact')} />
+        <Route path="/:lang/privacy" element={renderShell('privacy')} />
+        <Route path="/:lang/terms" element={renderShell('terms')} />
+        <Route path="*" element={<Navigate to={`/${SITE_CONFIG.defaultLocale}/`} replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

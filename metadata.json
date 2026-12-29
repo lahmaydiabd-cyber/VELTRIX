@@ -1,0 +1,8 @@
+{
+  "name": "VELTRIX",
+  "description": "VELTRIX — Your Entertainment. Your Way. Licensed IPTV and digital entertainment subscriptions across France, Germany, Spain, UK, US, and Canada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
