@@ -30,13 +30,15 @@ export interface PlannedLocaleMetadata {
 
 export type CurrencyCode = 'EUR' | 'GBP' | 'SEK' | 'USD' | 'CAD' | 'AUD';
 
+/**
+ * Currencies with explicitly configured fixed prices (no exchange-rate conversion).
+ * CAD and AUD remain omitted until fixed local prices are explicitly configured.
+ */
 export const SUPPORTED_CURRENCIES: readonly CurrencyCode[] = [
   'EUR',
   'GBP',
   'SEK',
   'USD',
-  'CAD',
-  'AUD',
 ] as const;
 
 /** Official Eurozone ISO 3166-1 alpha-2 country codes. */
@@ -77,8 +79,7 @@ export function getDefaultCurrencyForCountry(
   }
   if (code === 'SE') return 'SEK';
   if (code === 'US') return 'USD';
-  if (code === 'CA') return 'CAD';
-  if (code === 'AU') return 'AUD';
+  // Eurozone, CA, AU (until fixed local prices are configured), and all other countries default to EUR.
   if (EUROZONE_COUNTRY_CODES.has(code)) return 'EUR';
   return 'EUR';
 }
@@ -95,6 +96,7 @@ export type PageSlug =
   | 'devices'
   | 'how-it-works'
   | 'faq'
+  | 'guides'
   | 'contact'
   | 'privacy'
   | 'terms';
@@ -109,6 +111,7 @@ export const PUBLIC_INDEXABLE_PAGES: readonly PageSlug[] = [
   'devices',
   'how-it-works',
   'faq',
+  'guides',
   'contact',
   'privacy',
   'terms',
@@ -211,6 +214,15 @@ function readPublicEnv(key: string): string {
   return '';
 }
 
+const PLACEHOLDER_HOST_PATTERNS: readonly RegExp[] = [
+  /^(www\.)?example\.(com|org|net)$/i,
+  /\.example$/i,
+  /^your-final-domain(\..+)?$/i,
+  /^(www\.)?yourdomain\.(com|net|org|tv)$/i,
+  /^(www\.)?localhost$/i,
+  /^127\.0\.0\.1$/,
+];
+
 export function normalizeSiteUrl(raw: string): string {
   const trimmed = raw.trim().replace(/\/+$/, '');
   if (!trimmed) {
@@ -219,6 +231,9 @@ export function normalizeSiteUrl(raw: string): string {
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    if (PLACEHOLDER_HOST_PATTERNS.some((pattern) => pattern.test(parsed.hostname))) {
       return '';
     }
     return parsed.origin;
@@ -550,7 +565,7 @@ export const TARGET_MARKETS: MarketConfig[] = [
   {
     id: 'CA',
     dialCode: '+1',
-    currency: 'CAD',
+    currency: 'EUR',
     names: {
       en: 'Canada',
       fr: 'Canada',
@@ -563,7 +578,7 @@ export const TARGET_MARKETS: MarketConfig[] = [
   {
     id: 'AU',
     dialCode: '+61',
-    currency: 'AUD',
+    currency: 'EUR',
     names: {
       en: 'Australia',
       fr: 'Australie',
@@ -685,5 +700,13 @@ export function buildLocalizedPath(locale: Locale, page: PageSlug): string {
   if (page === 'home') {
     return `/${locale}/`;
   }
+  if (page === 'guides') {
+    return `/${locale}/guides/`;
+  }
   return `/${locale}/${page}`;
+}
+
+export function buildGuidePath(locale: Locale, slug: string): string {
+  const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
+  return `/${locale}/guides/${cleanSlug}`;
 }

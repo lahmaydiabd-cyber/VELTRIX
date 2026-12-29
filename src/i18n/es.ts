@@ -16,6 +16,7 @@ export const es: Dictionary = {
     devices: 'Dispositivos',
     howItWorks: 'Cómo funciona',
     faq: 'FAQ',
+    guides: 'Guías',
     contact: 'Contacto',
     getStarted: 'Empezar',
     languageLabel: 'Idioma',
@@ -34,7 +35,7 @@ export const es: Dictionary = {
     plans: {
       title: 'Planes y Precios IPTV — 24h a 12 Meses | VELTRIX',
       description:
-        'Compara planes de suscripción IPTV de 3 € (prueba 24h) a 89 € (12 meses) en EUR o USD. Periodos fijos sin renovación automática y soporte WhatsApp.',
+        'Compara planes de suscripción IPTV: prueba 24h, 1, 3, 6 y 12 meses en EUR, USD, GBP o SEK. Periodos fijos sin renovación automática ni cargos ocultos.',
       keywords:
         'suscripción IPTV, planes IPTV España, IPTV Premium, prueba IPTV 24h, precios IPTV, VELTRIX',
       breadcrumbLabel: 'Planes IPTV',
@@ -63,6 +64,14 @@ export const es: Dictionary = {
         'FAQ IPTV, qué es suscripción IPTV, reproductores IPTV compatibles, soporte IPTV España, VELTRIX',
       breadcrumbLabel: 'Preguntas frecuentes',
     },
+    guides: {
+      title: 'Guías IPTV: Configuración y Dispositivos | VELTRIX',
+      description:
+        'Guías prácticas de IPTV para configurar reproductores compatibles en Smart TV Samsung, LG, Fire TV Stick y otros dispositivos compatibles.',
+      keywords:
+        'guías IPTV, tutorial IPTV, configurar Fire TV Stick IPTV, IPTV Samsung Smart TV, IPTV LG webOS, VELTRIX',
+      breadcrumbLabel: 'Guías',
+    },
     contact: {
       title: 'Soporte IPTV por WhatsApp en Español | VELTRIX',
       description:
@@ -81,7 +90,7 @@ export const es: Dictionary = {
     terms: {
       title: 'Términos y condiciones — IPTV | VELTRIX',
       description:
-        'Consulta los términos y condiciones de las solicitudes de suscripción IPTV VELTRIX con duración fija, precios EUR/USD y atención al cliente.',
+        'Consulta los términos de las solicitudes de suscripción IPTV VELTRIX con duración fija, precios en EUR, USD, GBP y SEK y soporte al cliente.',
       keywords: 'términos y condiciones VELTRIX, condiciones IPTV',
       breadcrumbLabel: 'Términos y condiciones',
     },
@@ -142,7 +151,7 @@ export const es: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Periodos fijos',
-        detail: 'EUR / USD fijos · Sin renovación auto',
+        detail: 'EUR / USD / GBP / SEK fijos · Sin renovación auto',
       },
       {
         value: '09:00 – 22:00',
@@ -153,7 +162,7 @@ export const es: Dictionary = {
   },
   features: {
     kicker: 'Base del servicio',
-    title: 'Diseñado para ofrecer claridad, compatibilidad y trato directo',
+    title: 'Una suscripción IPTV pensada para claridad, compatibilidad y trato directo',
     subtitle:
       'Nuestra suscripción IPTV combina precios transparentes, compatibilidad real con tus pantallas y acompañamiento humano en cada paso.',
     items: [
@@ -161,7 +170,7 @@ export const es: Dictionary = {
         number: '01',
         title: 'Planes cerrados sin sorpresas',
         description:
-          'Elige entre prueba de 24 horas, 1, 3, 6 o 12 meses con tarifa fija en EUR o USD, sin renovaciones automáticas.',
+          'Elige entre prueba de 24 horas, 1, 3, 6 o 12 meses con tarifa fija en EUR, USD, GBP o SEK, sin renovaciones automáticas.',
       },
       {
         number: '02',
@@ -317,7 +326,7 @@ export const es: Dictionary = {
         id: 'plans',
         title: 'Planes de suscripción IPTV flexibles',
         description:
-          'Empieza con una prueba 24h o elige 1, 3, 6 o 12 meses con precios fijos en EUR o USD y cero cargos automáticos.',
+          'Empieza con una prueba 24h o elige 1, 3, 6 o 12 meses con precios fijos en EUR, USD, GBP o SEK y cero cargos automáticos.',
       },
       {
         id: 'assistance',
@@ -591,7 +600,7 @@ export const es: Dictionary = {
       'Utiliza tu suscripción IPTV VELTRIX con reproductores IPTV compatibles en televisores, Fire TV Stick, tabletas, smartphones y ordenadores.',
     ctaLabel: 'Explorar dispositivos',
     howItWorksLinkLabel: 'Ver la guía de configuración en 5 pasos',
-    imageAlt: 'Salón moderno en basalto oscuro con Smart TV OLED en la pared e iluminación ambiental violeta eléctrica',
+    imageAlt: 'Televisor Smart TV OLED en la pared mostrando una interfaz de reproductor IPTV compatible en un salón oscuro',
     items: [
       {
         id: 'samsung',
@@ -647,7 +656,7 @@ export const es: Dictionary = {
       {
         number: '01',
         title: 'Elige un plan IPTV',
-        description: 'Selecciona prueba 24h, 1, 3, 6 o 12 meses en EUR o USD según tu región.',
+        description: 'Selecciona prueba 24h, 1, 3, 6 o 12 meses con precios fijos en EUR, USD, GBP o SEK.',
       },
       {
         number: '02',
@@ -695,7 +704,7 @@ export const es: Dictionary = {
       {
         question: '¿Cómo funcionan los planes y los precios regionales?',
         answer:
-          'Todos los planes son de duración fija sin renovación automática y con precios fijos por país, sin conversión de tipo de cambio: Prueba 24h (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mes (15 € / 15 $ / 15 £ / 168,13 kr), 3 Meses (35 € / 35 $ / 35 £ / 392,30 kr), 6 Meses (55 € / 55 $ / 55 £ / 616,47 kr) y 12 Meses (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Donde no hay un precio local fijo (CAD o AUD), se muestran los precios existentes en EUR.',
+          'Todos los planes son de duración fija sin renovación automática y con precios fijos por país, sin conversión de tipo de cambio: Prueba 24h (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mes (15 € / 15 $ / 15 £ / 168,13 kr), 3 Meses (35 € / 35 $ / 35 £ / 392,30 kr), 6 Meses (55 € / 55 $ / 55 £ / 616,47 kr) y 12 Meses (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Para otros países se aplican los precios existentes en EUR.',
       },
       {
         question: '¿Qué reproductores IPTV son compatibles?',
@@ -744,7 +753,7 @@ export const es: Dictionary = {
     topicOptions: [
       'Información sobre planes de suscripción',
       'Compatibilidad de dispositivo y reproductor',
-      'Tarifas regionales EUR / USD',
+      'Tarifas regionales EUR / USD / GBP / SEK',
       'Soporte sobre suscripción activa',
     ],
     messageLabel: 'Tu mensaje',
@@ -822,6 +831,44 @@ export const es: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'Guías de configuración y dispositivos',
+    title: 'Guías prácticas de IPTV',
+    subtitle:
+      'Instrucciones claras para dispositivos compatibles y aplicaciones de reproducción IPTV, sin tecnicismos innecesarios.',
+    allCategoriesLabel: 'Todas las guías',
+    categories: {
+      setup: 'Configuración',
+      devices: 'Dispositivos compatibles',
+      basics: 'Conceptos básicos',
+      players: 'Reproductores',
+      troubleshooting: 'Solución de problemas',
+      plans: 'Planes',
+    },
+    readGuideCta: 'Leer guía',
+    minReadSuffix: 'min de lectura',
+    publishedLabel: 'Publicado',
+    updatedLabel: 'Actualizado',
+    tocHeading: 'En esta guía',
+    keyTakeawaysHeading: 'Puntos clave',
+    faqHeading: 'Preguntas frecuentes',
+    helpfulLinksHeading: 'Páginas útiles',
+    relatedGuidesHeading: 'Guías relacionadas',
+    backToGuidesLabel: 'Todas las guías',
+    ctaHeading: '¿Necesitas ayuda con tu dispositivo o plan?',
+    ctaBody:
+      'Explora planes IPTV de duración fija sin renovación automática o habla directamente con nuestro soporte en WhatsApp.',
+    ctaButton: 'Ver planes',
+    emptyTitle: 'Las guías en español están en preparación',
+    emptyBody:
+      'Publicamos cada guía en un idioma solo cuando está completa y revisada. Mientras tanto, puedes consultar las guías en inglés o visitar nuestras páginas de dispositivos y FAQ.',
+    englishAvailableLabel: 'Ver guías en inglés',
+    loadingLabel: 'Cargando guía...',
+    notFoundTitle: 'Guía no encontrada',
+    notFoundBody: 'La guía solicitada no está disponible en este idioma.',
+    playerDisclaimer:
+      'Las aplicaciones de reproducción IPTV son software de terceros independiente. VELTRIX no vende reproductores ni está afiliado a sus desarrolladores.',
   },
   footer: {
     navigationHeading: 'Navegación',

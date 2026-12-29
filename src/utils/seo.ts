@@ -2,13 +2,10 @@ import {
   buildLocalizedPath,
   NO_INDEX_PAGES,
   SITE_CONFIG,
-  SUBSCRIPTION_PLANS,
-  type CurrencyCode,
   type Locale,
   type PageSlug,
 } from '../config/site';
 import type { Dictionary, FaqItem } from '../i18n/types';
-import { resolvePlanPrice } from './currency';
 
 export function isNoIndexPage(page: PageSlug): boolean {
   return (NO_INDEX_PAGES as readonly PageSlug[]).includes(page);
@@ -19,13 +16,8 @@ export function getRobotsDirective(page: PageSlug): string {
 }
 
 export function resolveRuntimeOrigin(): string {
-  if (SITE_CONFIG.seo.siteUrl) {
-    return SITE_CONFIG.seo.siteUrl;
-  }
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin;
-  }
-  return '';
+  // Only emit canonical/hreflang/absolute URLs when a real production domain is configured via VITE_SITE_URL.
+  return SITE_CONFIG.seo.siteUrl || '';
 }
 
 export function buildAbsoluteUrl(origin: string, path: string): string {
@@ -37,28 +29,43 @@ export function buildAbsoluteUrl(origin: string, path: string): string {
   return `${normalizedOrigin}${normalizedPath}`;
 }
 
+export interface ArticleSeoInput {
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalPath: string;
+  breadcrumbLabel: string;
+  publishedAt: string;
+  updatedAt: string;
+  alternatePaths: Partial<Record<Locale, string>>;
+  visibleFaqItems?: FaqItem[];
+}
+
 export interface StructuredDataInput {
   locale: Locale;
   page: PageSlug;
   dict: Dictionary;
-  currency: CurrencyCode;
   origin: string;
   /** Pass the exact FAQ items rendered visibly on the current page. */
   visibleFaqItems?: FaqItem[];
+  /** Present when rendering an individual published guide article. */
+  article?: ArticleSeoInput;
 }
 
 export function buildStructuredData({
   locale,
   page,
   dict,
-  currency,
   origin,
   visibleFaqItems,
+  article,
 }: StructuredDataInput): Record<string, unknown> {
   const pageSeo = dict.seo[page];
-  const canonicalPath = buildLocalizedPath(locale, page);
+  const canonicalPath = article ? article.canonicalPath : buildLocalizedPath(locale, page);
   const canonicalUrl = buildAbsoluteUrl(origin, canonicalPath);
   const homeUrl = buildAbsoluteUrl(origin, buildLocalizedPath(locale, 'home'));
+  const guidesIndexUrl = buildAbsoluteUrl(origin, buildLocalizedPath(locale, 'guides'));
+  const ogImageUrl = buildAbsoluteUrl(origin, SITE_CONFIG.seo.defaultOgImagePath);
   const availableLanguages = SITE_CONFIG.supportedLocales.map(
     (loc) => SITE_CONFIG.localeMeta[loc].englishName
   );
@@ -84,7 +91,7 @@ export function buildStructuredData({
   };
   if (origin) {
     organization.url = origin;
-    organization.logo = buildAbsoluteUrl(origin, SITE_CONFIG.seo.defaultOgImagePath);
+    organization.logo = ogImageUrl;
   }
 
   const website: Record<string, unknown> = {
@@ -107,7 +114,20 @@ export function buildStructuredData({
       ...(homeUrl ? { item: homeUrl } : {}),
     },
   ];
-  if (page !== 'home') {
+  if (article) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: dict.seo.guides.breadcrumbLabel,
+      ...(guidesIndexUrl ? { item: guidesIndexUrl } : {}),
+    });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: article.breadcrumbLabel,
+      ...(canonicalUrl ? { item: canonicalUrl } : {}),
+    });
+  } else if (page !== 'home') {
     breadcrumbItems.push({
       '@type': 'ListItem',
       position: 2,
@@ -125,73 +145,63 @@ export function buildStructuredData({
     },
   ];
 
-  // Accurate Service & Product offers matching SUBSCRIPTION_PLANS prices and currency.
-  // No invented ratings, reviews, customer counts, certifications, or uptime claims.
-  if (page === 'home' || page === 'plans') {
-    const plansUrl = buildAbsoluteUrl(origin, buildLocalizedPath(locale, 'plans'));
-    const offers = SUBSCRIPTION_PLANS.map((plan) => {
-      const resolved = resolvePlanPrice(plan, currency);
-      return {
-        '@type': 'Offer',
-        name: dict.plans.planDetails[plan.id].name,
-        description: dict.plans.planDetails[plan.id].summary,
-        price: String(resolved.amount),
-        priceCurrency: resolved.currency,
-        availability: 'https://schema.org/InStock',
-        ...(plansUrl ? { url: plansUrl } : {}),
-      };
-    });
-
-    graph.push({
-      '@type': 'Service',
-      name: `${SITE_CONFIG.brandName} IPTV Subscription Service`,
-      serviceType: 'IPTV Subscription',
-      description: pageSeo.description,
-      provider: { '@id': orgId },
+  if (article) {
+    const blogPosting: Record<string, unknown> = {
+      '@type': 'BlogPosting',
+      headline: article.title,
+      description: article.description,
       inLanguage: SITE_CONFIG.localeMeta[locale].hreflang,
-      availableChannel: {
-        '@type': 'ServiceChannel',
-        serviceLocation: {
-          '@type': 'Place',
-          name: dict.footer.marketsServed,
-        },
-      },
-      offers,
-    });
-
-    graph.push({
-      '@type': 'Product',
-      name: `${SITE_CONFIG.brandName} IPTV Subscription`,
-      description: pageSeo.description,
-      category: 'Digital Entertainment Subscription',
-      brand: {
-        '@type': 'Brand',
-        name: SITE_CONFIG.brandName,
-      },
-      offers,
-    });
-  }
-
-  if (page === 'devices' || page === 'how-it-works') {
+      datePublished: article.publishedAt,
+      dateModified: article.updatedAt,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': websiteId },
+    };
+    if (canonicalUrl) {
+      blogPosting.mainEntityOfPage = canonicalUrl;
+      blogPosting.url = canonicalUrl;
+    }
+    if (ogImageUrl) {
+      blogPosting.image = ogImageUrl;
+    }
+    graph.push(blogPosting);
+  } else if (page === 'home' || page === 'plans' || page === 'devices' || page === 'how-it-works') {
+    // Keep valid Service structured data without single-currency static Offer/Product pricing,
+    // because actual pricing is country-dependent (EUR, USD, GBP, SEK) with no exchange-rate conversion.
+    // No invented ratings, reviews, customer counts, certifications, or uptime claims.
     graph.push({
       '@type': 'Service',
       name:
-        page === 'devices'
-          ? `${SITE_CONFIG.brandName} — ${dict.seo.devices.breadcrumbLabel}`
-          : `${SITE_CONFIG.brandName} — ${dict.seo['how-it-works'].breadcrumbLabel}`,
+        page === 'home' || page === 'plans'
+          ? `${SITE_CONFIG.brandName} IPTV Subscription Service`
+          : `${SITE_CONFIG.brandName} — ${pageSeo.breadcrumbLabel}`,
       serviceType: 'IPTV Subscription',
       description: pageSeo.description,
       provider: { '@id': orgId },
       inLanguage: SITE_CONFIG.localeMeta[locale].hreflang,
+      ...(page === 'home' || page === 'plans'
+        ? {
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceLocation: {
+                '@type': 'Place',
+                name: dict.footer.marketsServed,
+              },
+            },
+          }
+        : {}),
     });
   }
 
   // Only emit FAQPage when FAQ items are actually visible on this page.
-  const faqList =
-    visibleFaqItems ??
-    (page === 'faq' ? dict.faqSection.items : []);
+  const faqList = article
+    ? (article.visibleFaqItems ?? [])
+    : (visibleFaqItems ?? (page === 'faq' ? dict.faqSection.items : []));
 
-  if (faqList.length > 0 && (page === 'faq' || page === 'home' || page === 'how-it-works')) {
+  if (
+    faqList.length > 0 &&
+    (article || page === 'faq' || page === 'home' || page === 'how-it-works')
+  ) {
     graph.push({
       '@type': 'FAQPage',
       inLanguage: SITE_CONFIG.localeMeta[locale].hreflang,

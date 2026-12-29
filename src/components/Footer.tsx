@@ -17,14 +17,23 @@ interface FooterProps {
   dict: Dictionary;
   currency: CurrencyCode;
   onCurrencyChange: (next: CurrencyCode) => void;
+  alternatePaths?: Partial<Record<Locale, string>>;
 }
 
-export function Footer({ locale, currentPage, dict, currency, onCurrencyChange }: FooterProps) {
+export function Footer({
+  locale,
+  currentPage,
+  dict,
+  currency,
+  onCurrencyChange,
+  alternatePaths,
+}: FooterProps) {
   const navLinks: { slug: PageSlug; label: string }[] = [
     { slug: 'home', label: dict.nav.home },
     { slug: 'plans', label: dict.nav.plans },
     { slug: 'devices', label: dict.nav.devices },
     { slug: 'how-it-works', label: dict.nav.howItWorks },
+    { slug: 'guides', label: dict.nav.guides },
     { slug: 'faq', label: dict.nav.faq },
     { slug: 'contact', label: dict.nav.contact },
   ];
@@ -80,7 +89,7 @@ export function Footer({ locale, currentPage, dict, currency, onCurrencyChange }
                 return (
                   <li key={loc}>
                     <Link
-                      to={buildLocalizedPath(loc, currentPage)}
+                      to={alternatePaths?.[loc] ?? buildLocalizedPath(loc, currentPage)}
                       className={`text-sm transition-colors ${
                         isCurrent ? 'font-medium text-[#F8FAFC]' : 'text-[#B8C0D4] hover:text-[#F8FAFC]'
                       }`}

@@ -16,6 +16,7 @@ export const de: Dictionary = {
     devices: 'Geräte',
     howItWorks: 'Ablauf',
     faq: 'FAQ',
+    guides: 'Ratgeber',
     contact: 'Kontakt',
     getStarted: 'Jetzt starten',
     languageLabel: 'Sprache',
@@ -32,11 +33,11 @@ export const de: Dictionary = {
       breadcrumbLabel: 'Startseite',
     },
     plans: {
-      title: 'IPTV Abonnement Tarife — 24h bis 12 Monate | VELTRIX',
+      title: 'IPTV-Abonnement Tarife — 24h bis 12 Monate | VELTRIX',
       description:
-        'Vergleichen Sie IPTV Abonnement Tarife von 3 € (24h-Test) bis 89 € (12 Monate) in EUR oder USD. Feste Laufzeiten ohne Abo-Falle mit WhatsApp-Support.',
+        'Vergleichen Sie IPTV-Abonnement-Tarife: 24h-Test, 1, 3, 6 und 12 Monate in EUR, USD, GBP oder SEK. Feste Laufzeiten ohne Abo-Falle per WhatsApp.',
       keywords:
-        'IPTV Abonnement, IPTV Tarife, IPTV Anbieter, 24h IPTV Test, IPTV Premium, VELTRIX',
+        'IPTV-Abonnement, IPTV-Tarife, IPTV-Anbieter, 24h IPTV Test, IPTV Premium, VELTRIX',
       breadcrumbLabel: 'Tarife',
     },
     devices: {
@@ -63,6 +64,14 @@ export const de: Dictionary = {
         'IPTV FAQ, was ist ein IPTV Abonnement, IPTV Player, IPTV Support, VELTRIX',
       breadcrumbLabel: 'FAQ',
     },
+    guides: {
+      title: 'IPTV-Ratgeber: Einrichtung & Geräte | VELTRIX',
+      description:
+        'Übersichtliche IPTV-Anleitungen für Smart TV, Fire TV Stick, kompatible Player-Apps und praktische Tipps zur Fehlersuche auf Ihrem Gerät.',
+      keywords:
+        'IPTV-Ratgeber, IPTV Anleitung, Fire TV Stick IPTV einrichten, Samsung Smart TV IPTV, LG webOS IPTV, VELTRIX',
+      breadcrumbLabel: 'Ratgeber',
+    },
     contact: {
       title: 'IPTV Kundenservice über WhatsApp | VELTRIX',
       description:
@@ -79,9 +88,9 @@ export const de: Dictionary = {
       breadcrumbLabel: 'Datenschutz',
     },
     terms: {
-      title: 'AGB — IPTV Abonnements | VELTRIX',
+      title: 'AGB — IPTV-Abonnements | VELTRIX',
       description:
-        'Lesen Sie die Allgemeinen Geschäftsbedingungen für VELTRIX IPTV Abonnements mit festen Laufzeiten, EUR/USD-Preisen und Kundenbetreuung.',
+        'Lesen Sie die AGB für VELTRIX IPTV-Abonnements mit festen Laufzeiten, EUR-, USD-, GBP- und SEK-Preisen sowie persönlichem Kundenservice.',
       keywords: 'VELTRIX AGB, IPTV Nutzungsbedingungen',
       breadcrumbLabel: 'AGB',
     },
@@ -142,7 +151,7 @@ export const de: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Feste Laufzeiten',
-        detail: 'EUR / USD fest · Keine Verlängerungsautomatik',
+        detail: 'EUR / USD / GBP / SEK fest · Keine Verlängerungsautomatik',
       },
       {
         value: '09:00 – 22:00',
@@ -153,15 +162,15 @@ export const de: Dictionary = {
   },
   features: {
     kicker: 'Leistungsprinzipien',
-    title: 'Klarheit bei Laufzeit, Geräten und persönlicher Betreuung',
+    title: 'IPTV-Abonnement mit klaren Laufzeiten, Geräten und Betreuung',
     subtitle:
-      'Als moderner IPTV Anbieter setzen wir auf nachvollziehbare Konditionen, verifizierte Gerätekompatibilität und direkten Kontakt zu unserem Support.',
+      'Als moderner IPTV-Anbieter setzen wir auf nachvollziehbare Konditionen, verifizierte Gerätekompatibilität und direkten Kontakt zu unserem Support.',
     items: [
       {
         number: '01',
         title: 'Transparente Festlaufzeiten',
         description:
-          'Wählen Sie einen 24-Stunden-Test, 1, 3, 6 oder 12 Monate zum festen EUR- oder USD-Preis – ohne automatische Verlängerung.',
+          'Wählen Sie einen 24-Stunden-Test, 1, 3, 6 oder 12 Monate zum festen EUR-, USD-, GBP- oder SEK-Preis – ohne automatische Verlängerung.',
       },
       {
         number: '02',
@@ -317,7 +326,7 @@ export const de: Dictionary = {
         id: 'plans',
         title: 'Flexible IPTV-Abonnement-Pakete',
         description:
-          'Starten Sie mit einem 24h-Test oder wählen Sie 1, 3, 6 oder 12 Monate zu festen EUR- oder USD-Preisen ohne automatische Abbuchung.',
+          'Starten Sie mit einem 24h-Test oder wählen Sie 1, 3, 6 oder 12 Monate zu festen EUR-, USD-, GBP- oder SEK-Preisen ohne automatische Abbuchung.',
       },
       {
         id: 'assistance',
@@ -344,8 +353,8 @@ export const de: Dictionary = {
     languagesValue: 'DE · EN · FR · ES · IT · SV',
   },
   plans: {
-    kicker: 'IPTV Abonnement Tarife',
-    title: 'Flexible IPTV Abonnement Tarife ohne versteckte Gebühren',
+    kicker: 'IPTV-Abonnement-Tarife',
+    title: 'Flexible IPTV-Abonnement-Tarife ohne versteckte Gebühren',
     subtitle:
       'Vergleichen Sie Laufzeiten vom 24-Stunden-Test bis zu 12 Monaten. Wählen Sie einen Tarif, geben Sie Gerät und Player an und bestellen Sie per WhatsApp.',
     currencyLabel: 'Anzeigewährung',
@@ -591,7 +600,7 @@ export const de: Dictionary = {
       'Nutzen Sie Ihr VELTRIX IPTV Abonnement mit kompatiblen IPTV-Playern auf Fernsehern, Streaming-Sticks, Tablets, Smartphones und Computern.',
     ctaLabel: 'Alle Geräte ansehen',
     howItWorksLinkLabel: 'IPTV Einrichtung in 5 Schritten ansehen',
-    imageAlt: 'Modernes dunkles Basalt-Wohnzimmer mit OLED-Smart-TV und elektrischer violetter Ambient-Beleuchtung',
+    imageAlt: 'An der Wand montierter OLED-Smart-TV mit kompatibler IPTV-Player-Oberfläche im dunklen Wohnzimmer',
     items: [
       {
         id: 'samsung',
@@ -647,7 +656,7 @@ export const de: Dictionary = {
       {
         number: '01',
         title: 'IPTV Abonnement auswählen',
-        description: 'Entscheiden Sie sich für den 24h-Test, 1, 3, 6 oder 12 Monate in EUR oder USD.',
+        description: 'Entscheiden Sie sich für den 24h-Test, 1, 3, 6 oder 12 Monate zu festen Preisen in EUR, USD, GBP oder SEK.',
       },
       {
         number: '02',
@@ -695,7 +704,7 @@ export const de: Dictionary = {
       {
         question: 'Wie funktionieren die Tarife und regionalen Preise?',
         answer:
-          'Alle Pakete haben feste Laufzeiten ohne automatische Verlängerung und feste länderspezifische Preise ohne Wechselkursumrechnung: 24-Stunden-Test (3 € / 3 $ / 3 £ / 33,63 kr), 1 Monat (15 € / 15 $ / 15 £ / 168,13 kr), 3 Monate (35 € / 35 $ / 35 £ / 392,30 kr), 6 Monate (55 € / 55 $ / 55 £ / 616,47 kr) und 12 Monate (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Wo kein fester Lokalpreis hinterlegt ist (CAD oder AUD), werden die bestehenden EUR-Preise angezeigt.',
+          'Alle Pakete haben feste Laufzeiten ohne automatische Verlängerung und feste länderspezifische Preise ohne Wechselkursumrechnung: 24-Stunden-Test (3 € / 3 $ / 3 £ / 33,63 kr), 1 Monat (15 € / 15 $ / 15 £ / 168,13 kr), 3 Monate (35 € / 35 $ / 35 £ / 392,30 kr), 6 Monate (55 € / 55 $ / 55 £ / 616,47 kr) und 12 Monate (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Für andere Länder gelten die bestehenden EUR-Preise.',
       },
       {
         question: 'Welche IPTV-Player werden unterstützt?',
@@ -744,7 +753,7 @@ export const de: Dictionary = {
     topicOptions: [
       'Beratung zu IPTV-Tarifen',
       'Geräte- & Player-Kompatibilität',
-      'Regionale Preise in EUR / USD',
+      'Regionale Preise in EUR / USD / GBP / SEK',
       'Hilfe zu bestehendem Abonnement',
     ],
     messageLabel: 'Ihre Nachricht',
@@ -822,6 +831,44 @@ export const de: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'IPTV-Anleitungen & Gerätehilfe',
+    title: 'Praxisnahe IPTV-Ratgeber',
+    subtitle:
+      'Klare Schritt-für-Schritt-Anleitungen für kompatible Geräte, IPTV-Player und typische Fragen bei der Einrichtung.',
+    allCategoriesLabel: 'Alle Ratgeber',
+    categories: {
+      setup: 'Einrichtung',
+      devices: 'Kompatible Geräte',
+      basics: 'IPTV-Grundlagen',
+      players: 'Player-Apps',
+      troubleshooting: 'Fehlersuche',
+      plans: 'Tarife',
+    },
+    readGuideCta: 'Ratgeber lesen',
+    minReadSuffix: 'Min. Lesezeit',
+    publishedLabel: 'Veröffentlicht',
+    updatedLabel: 'Aktualisiert',
+    tocHeading: 'Inhalt',
+    keyTakeawaysHeading: 'Wichtigste Punkte',
+    faqHeading: 'Häufige Fragen',
+    helpfulLinksHeading: 'Hilfreiche Seiten',
+    relatedGuidesHeading: 'Verwandte Ratgeber',
+    backToGuidesLabel: 'Alle Ratgeber',
+    ctaHeading: 'Unsicher bei Gerät oder Tarifwahl?',
+    ctaBody:
+      'Entdecken Sie unsere IPTV-Tarife mit fester Laufzeit ohne automatische Verlängerung oder kontaktieren Sie uns per WhatsApp.',
+    ctaButton: 'Tarife ansehen',
+    emptyTitle: 'Deutschsprachige Ratgeber sind in Vorbereitung',
+    emptyBody:
+      'Wir veröffentlichen Artikel in jeder Sprache erst, wenn sie vollständig erstellt und geprüft wurden. Bis dahin stehen die englischen Ratgeber sowie unsere Geräte- und FAQ-Seiten bereit.',
+    englishAvailableLabel: 'Englische Ratgeber öffnen',
+    loadingLabel: 'Ratgeber wird geladen...',
+    notFoundTitle: 'Ratgeber nicht gefunden',
+    notFoundBody: 'Dieser Ratgeber ist in der gewählten Sprache nicht verfügbar.',
+    playerDisclaimer:
+      'IPTV-Player sind unabhängige Drittanbieter-Apps. VELTRIX verkauft keine Player-Software und steht in keiner Verbindung zu den Entwicklern.',
   },
   footer: {
     navigationHeading: 'Navigation',

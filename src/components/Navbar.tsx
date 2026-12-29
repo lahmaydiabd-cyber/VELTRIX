@@ -9,9 +9,10 @@ interface NavbarProps {
   locale: Locale;
   currentPage: PageSlug;
   dict: Dictionary;
+  alternatePaths?: Partial<Record<Locale, string>>;
 }
 
-export function Navbar({ locale, currentPage, dict }: NavbarProps) {
+export function Navbar({ locale, currentPage, dict, alternatePaths }: NavbarProps) {
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -37,13 +38,15 @@ export function Navbar({ locale, currentPage, dict }: NavbarProps) {
     { slug: 'home', label: dict.nav.home },
     { slug: 'plans', label: dict.nav.plans },
     { slug: 'devices', label: dict.nav.devices },
+    { slug: 'guides', label: dict.nav.guides },
     { slug: 'faq', label: dict.nav.faq },
   ];
 
   const handleLanguageChange = (targetLocale: Locale) => {
     setLangOpen(false);
     setMobileOpen(false);
-    navigate(buildLocalizedPath(targetLocale, currentPage));
+    const explicitPath = alternatePaths?.[targetLocale];
+    navigate(explicitPath ?? buildLocalizedPath(targetLocale, currentPage));
   };
 
   return (
@@ -162,6 +165,7 @@ export function Navbar({ locale, currentPage, dict }: NavbarProps) {
                 { slug: 'plans', label: dict.nav.plans },
                 { slug: 'devices', label: dict.nav.devices },
                 { slug: 'how-it-works', label: dict.nav.howItWorks },
+                { slug: 'guides', label: dict.nav.guides },
                 { slug: 'faq', label: dict.nav.faq },
                 { slug: 'contact', label: dict.nav.contact },
               ] as { slug: PageSlug; label: string }[]

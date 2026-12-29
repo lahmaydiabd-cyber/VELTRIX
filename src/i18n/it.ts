@@ -16,6 +16,7 @@ export const it: Dictionary = {
     devices: 'Dispositivi',
     howItWorks: 'Come funziona',
     faq: 'FAQ',
+    guides: 'Guide',
     contact: 'Contatti',
     getStarted: 'Inizia ora',
     languageLabel: 'Lingua',
@@ -34,13 +35,13 @@ export const it: Dictionary = {
     plans: {
       title: 'Piani e Prezzi Abbonamento IPTV | VELTRIX',
       description:
-        'Confronta i piani IPTV VELTRIX: test 24 ore, 1, 3, 6 e 12 mesi in EUR o USD. Durata fissa senza rinnovo automatico e assistenza diretta su WhatsApp.',
+        'Confronta i piani IPTV VELTRIX: test 24 ore, 1, 3, 6 e 12 mesi in EUR, USD, GBP o SEK. Durata fissa senza rinnovo automatico e supporto WhatsApp.',
       keywords:
         'prezzi IPTV, piani abbonamento IPTV, test IPTV 24 ore, abbonamento IPTV 12 mesi, IPTV Italia, VELTRIX',
       breadcrumbLabel: 'Piani e Prezzi IPTV',
     },
     devices: {
-      title: 'Dispositivi Compatibili IPTV — Smart TV & Firestick | VELTRIX',
+      title: 'Dispositivi Compatibili IPTV & Firestick | VELTRIX',
       description:
         'Verifica i dispositivi compatibili con VELTRIX IPTV: Samsung Smart TV, LG webOS, Android TV, Amazon Firestick, Apple TV, iOS, Windows e Mac.',
       keywords:
@@ -63,6 +64,14 @@ export const it: Dictionary = {
         'FAQ IPTV, cos’è IPTV, lettori IPTV compatibili, prezzi abbonamento IPTV, assistenza IPTV, VELTRIX',
       breadcrumbLabel: 'FAQ',
     },
+    guides: {
+      title: 'Guide IPTV: Configurazione e Dispositivi | VELTRIX',
+      description:
+        'Guide pratiche IPTV per configurare lettori compatibili su Smart TV Samsung, LG, Fire TV Stick e altri dispositivi supportati con chiarezza.',
+      keywords:
+        'guide IPTV, configurazione IPTV, Fire TV Stick IPTV, IPTV Smart TV Samsung, IPTV Smart TV LG, VELTRIX',
+      breadcrumbLabel: 'Guide',
+    },
     contact: {
       title: 'Assistenza Clienti IPTV su WhatsApp | VELTRIX',
       description:
@@ -81,7 +90,7 @@ export const it: Dictionary = {
     terms: {
       title: 'Termini e Condizioni — Abbonamenti IPTV | VELTRIX',
       description:
-        'Consulta i termini che regolano le richieste di abbonamento IPTV VELTRIX a durata fissa, i prezzi regionali in EUR e USD, i dispositivi e il supporto.',
+        'Consulta i termini per le richieste di abbonamento IPTV VELTRIX a durata fissa, i prezzi in EUR, USD, GBP e SEK, i dispositivi e il supporto.',
       keywords: 'termini e condizioni VELTRIX, condizioni abbonamento IPTV',
       breadcrumbLabel: 'Termini e Condizioni',
     },
@@ -142,7 +151,7 @@ export const it: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Durate fisse',
-        detail: 'EUR / USD fissi · Nessun rinnovo auto',
+        detail: 'EUR / USD / GBP / SEK fissi · Nessun rinnovo auto',
       },
       {
         value: '09:00 – 22:00',
@@ -153,15 +162,15 @@ export const it: Dictionary = {
   },
   features: {
     kicker: 'I Nostri Principi',
-    title: 'Progettato per chiarezza, compatibilità e supporto diretto',
+    title: 'Un abbonamento IPTV pensato per chiarezza, compatibilità e supporto',
     subtitle:
       'Ogni dettaglio del nostro servizio IPTV è strutturato affinché tu sappia sempre cosa paghi, quali dispositivi funzionano e chi ti assiste dall’inizio alla fine.',
     items: [
       {
         number: '01',
-        title: 'Piani a Durata Fissa Trasparenti',
+        title: 'Piani a durata fissa trasparenti',
         description:
-          'Scegli un test di 24 ore oppure 1, 3, 6 o 12 mesi con prezzi chiari in EUR o USD e zero rinnovi automatici.',
+          'Scegli un test di 24 ore oppure 1, 3, 6 o 12 mesi con prezzi fissi in EUR, USD, GBP o SEK e zero rinnovi automatici.',
       },
       {
         number: '02',
@@ -317,7 +326,7 @@ export const it: Dictionary = {
         id: 'plans',
         title: 'Piani di Abbonamento IPTV Flessibili',
         description:
-          'Inizia con un test di 24 ore oppure scegli 1, 3, 6 o 12 mesi con prezzi fissi in EUR o USD e zero addebiti automatici.',
+          'Inizia con un test di 24 ore oppure scegli 1, 3, 6 o 12 mesi con prezzi fissi in EUR, USD, GBP o SEK e zero addebiti automatici.',
       },
       {
         id: 'assistance',
@@ -344,8 +353,8 @@ export const it: Dictionary = {
     languagesValue: 'IT · EN · FR · DE · ES · SV',
   },
   plans: {
-    kicker: 'Piani di Abbonamento IPTV',
-    title: 'Piani IPTV Adatti alle Tue Esigenze',
+    kicker: 'Piani di abbonamento IPTV',
+    title: 'Piani IPTV adatti alle tue esigenze',
     subtitle:
       'Confronta le durate dal test di 24 ore a 12 mesi. Seleziona un piano qui sotto per indicare dispositivo e lettore IPTV prima di inviare la richiesta su WhatsApp.',
     currencyLabel: 'Valuta di visualizzazione',
@@ -591,7 +600,7 @@ export const it: Dictionary = {
       'Usa il tuo abbonamento IPTV VELTRIX con le più diffuse app lettore di terze parti su TV da salotto, chiavette streaming, tablet, smartphone e computer.',
     ctaLabel: 'Scopri tutti i dispositivi',
     howItWorksLinkLabel: 'Guarda la guida alla configurazione IPTV in 5 passi',
-    imageAlt: 'Salotto scuro contemporaneo con Smart TV OLED a parete illuminata da luce ambientale viola elettrico',
+    imageAlt: 'Smart TV OLED a parete con interfaccia di lettore IPTV compatibile in un salotto moderno scuro',
     items: [
       {
         id: 'samsung',
@@ -638,8 +647,8 @@ export const it: Dictionary = {
     ],
   },
   howItWorksSection: {
-    kicker: 'Procedura di Attivazione IPTV',
-    title: 'Come Funzionano Ordine e Configurazione IPTV in Cinque Passi',
+    kicker: 'Procedura di attivazione IPTV',
+    title: 'Come funzionano ordine e configurazione IPTV in cinque passi',
     subtitle:
       'Nessun checkout complicato né addebiti automatici. Ogni richiesta di abbonamento IPTV VELTRIX viene confermata direttamente con l’assistenza clienti.',
     ctaLabel: 'Vedi i piani IPTV e inizia',
@@ -647,7 +656,7 @@ export const it: Dictionary = {
       {
         number: '01',
         title: 'Scegli un piano di abbonamento IPTV',
-        description: 'Seleziona tra test 24 ore, 1, 3, 6 o 12 mesi con prezzo fisso in EUR o USD.',
+        description: 'Seleziona tra test 24 ore, 1, 3, 6 o 12 mesi con prezzo fisso in EUR, USD, GBP o SEK.',
       },
       {
         number: '02',
@@ -672,8 +681,8 @@ export const it: Dictionary = {
     ],
   },
   faqSection: {
-    kicker: 'Domande Frequenti',
-    title: 'FAQ Abbonamento IPTV e Risposte sul Setup',
+    kicker: 'Domande frequenti',
+    title: 'FAQ abbonamento IPTV e risposte sulla configurazione',
     subtitle: 'Risposte chiare su piani IPTV, dispositivi compatibili, lettori supportati, configurazione, problemi tecnici e assistenza su WhatsApp.',
     ctaLabel: 'Leggi tutte le FAQ',
     items: [
@@ -695,7 +704,7 @@ export const it: Dictionary = {
       {
         question: 'Come funzionano piani e prezzi regionali?',
         answer:
-          'VELTRIX offre piani a durata fissa senza rinnovo automatico e prezzi fissi per paese, senza conversione valutaria: Test 24 Ore (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mese (15 € / 15 $ / 15 £ / 168,13 kr), 3 Mesi (35 € / 35 $ / 35 £ / 392,30 kr), 6 Mesi (55 € / 55 $ / 55 £ / 616,47 kr) e 12 Mesi (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Dove non è impostato un prezzo locale fisso (CAD o AUD), vengono mostrati i prezzi EUR esistenti.',
+          'VELTRIX offre piani a durata fissa senza rinnovo automatico e prezzi fissi per paese, senza conversione valutaria: Test 24 Ore (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mese (15 € / 15 $ / 15 £ / 168,13 kr), 3 Mesi (35 € / 35 $ / 35 £ / 392,30 kr), 6 Mesi (55 € / 55 $ / 55 £ / 616,47 kr) e 12 Mesi (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Per gli altri paesi si applicano i prezzi EUR esistenti.',
       },
       {
         question: 'Quali lettori IPTV sono supportati?',
@@ -744,7 +753,7 @@ export const it: Dictionary = {
     topicOptions: [
       'Consulenza sui piani di abbonamento',
       'Compatibilità dispositivo & lettore IPTV',
-      'Prezzi regionali EUR / USD',
+      'Prezzi regionali EUR / USD / GBP / SEK',
       'Supporto per abbonamento esistente',
     ],
     messageLabel: 'Il tuo messaggio',
@@ -822,6 +831,44 @@ export const it: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'Guide e compatibilità dispositivi',
+    title: 'Guide pratiche IPTV',
+    subtitle:
+      'Istruzioni chiare per dispositivi compatibili e app lettore IPTV, senza affermazioni esagerate o passaggi confusi.',
+    allCategoriesLabel: 'Tutte le guide',
+    categories: {
+      setup: 'Configurazione',
+      devices: 'Dispositivi compatibili',
+      basics: 'Basi IPTV',
+      players: 'App lettore',
+      troubleshooting: 'Risoluzione problemi',
+      plans: 'Piani',
+    },
+    readGuideCta: 'Leggi la guida',
+    minReadSuffix: 'min di lettura',
+    publishedLabel: 'Pubblicato',
+    updatedLabel: 'Aggiornato',
+    tocHeading: 'In questa guida',
+    keyTakeawaysHeading: 'Punti principali',
+    faqHeading: 'Domande frequenti',
+    helpfulLinksHeading: 'Pagine utili',
+    relatedGuidesHeading: 'Guide correlate',
+    backToGuidesLabel: 'Tutte le guide',
+    ctaHeading: 'Hai bisogno di aiuto con il dispositivo o il piano?',
+    ctaBody:
+      'Scopri i piani IPTV a durata fissa senza rinnovo automatico oppure contatta il supporto VELTRIX su WhatsApp.',
+    ctaButton: 'Vedi i piani',
+    emptyTitle: 'Le guide in italiano sono in preparazione',
+    emptyBody:
+      'Pubblichiamo ogni guida in lingua solo dopo una stesura e revisione completa. Nel frattempo puoi consultare le guide in inglese o visitare le pagine Dispositivi e FAQ.',
+    englishAvailableLabel: 'Apri le guide in inglese',
+    loadingLabel: 'Caricamento guida...',
+    notFoundTitle: 'Guida non trovata',
+    notFoundBody: 'La guida richiesta non è disponibile in questa lingua.',
+    playerDisclaimer:
+      'I lettori IPTV sono software indipendenti di terze parti. VELTRIX non vende app lettore e non è affiliato agli sviluppatori.',
   },
   footer: {
     navigationHeading: 'Navigazione',

@@ -16,6 +16,7 @@ export const en: Dictionary = {
     devices: 'Devices',
     howItWorks: 'How It Works',
     faq: 'FAQ',
+    guides: 'Guides',
     contact: 'Contact',
     getStarted: 'Get Started',
     languageLabel: 'Language',
@@ -34,7 +35,7 @@ export const en: Dictionary = {
     plans: {
       title: 'IPTV Subscription Plans & Pricing | VELTRIX',
       description:
-        'Compare VELTRIX IPTV subscription plans: 24-hour test, 1, 3, 6, and 12 months in EUR or USD. Fixed terms with no auto-renewal and WhatsApp support.',
+        'Compare VELTRIX IPTV subscription plans: 24-hour test, 1, 3, 6, and 12 months in EUR, USD, GBP, or SEK. Fixed terms with no auto-renewal.',
       keywords:
         'IPTV subscription plans, IPTV pricing, 24-hour IPTV test, 12-month IPTV plan, premium IPTV service, VELTRIX',
       breadcrumbLabel: 'IPTV Subscription Plans',
@@ -63,6 +64,14 @@ export const en: Dictionary = {
         'IPTV FAQ, what is an IPTV subscription, IPTV player compatibility, IPTV customer support, VELTRIX',
       breadcrumbLabel: 'FAQ',
     },
+    guides: {
+      title: 'IPTV Setup Guides & Device Compatibility | VELTRIX',
+      description:
+        'Step-by-step IPTV setup guides for Fire TV Stick, Samsung and LG Smart TVs, compatible devices, player apps, and practical troubleshooting.',
+      keywords:
+        'IPTV guides, IPTV setup guide, Fire TV Stick IPTV setup, Samsung Smart TV IPTV, LG webOS IPTV, IPTV compatible devices, VELTRIX',
+      breadcrumbLabel: 'Guides',
+    },
     contact: {
       title: 'IPTV Customer Support via WhatsApp | VELTRIX',
       description:
@@ -81,7 +90,7 @@ export const en: Dictionary = {
     terms: {
       title: 'Terms & Conditions — IPTV Subscriptions | VELTRIX',
       description:
-        'Review the terms governing VELTRIX fixed-term IPTV subscription requests, regional EUR and USD pricing, device responsibilities, and customer support.',
+        'Review terms governing VELTRIX fixed-term IPTV subscription requests, regional EUR, USD, GBP, and SEK pricing, device rules, and support.',
       keywords: 'VELTRIX terms and conditions, IPTV subscription terms',
       breadcrumbLabel: 'Terms and Conditions',
     },
@@ -142,7 +151,7 @@ export const en: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Fixed Terms',
-        detail: 'Fixed EUR / USD · No auto-renewal',
+        detail: 'Fixed EUR / USD / GBP / SEK · No auto-renewal',
       },
       {
         value: '09:00 – 22:00',
@@ -153,7 +162,7 @@ export const en: Dictionary = {
   },
   features: {
     kicker: 'Service Foundation',
-    title: 'Built for clarity, compatibility, and direct support',
+    title: 'An IPTV subscription built for clarity, compatibility, and support',
     subtitle:
       'Every aspect of our IPTV service is structured so you know what you pay, which devices work, and who assists you from start to finish.',
     items: [
@@ -161,7 +170,7 @@ export const en: Dictionary = {
         number: '01',
         title: 'Transparent Fixed-Term Plans',
         description:
-          'Choose a 24-hour test, 1, 3, 6, or 12-month IPTV subscription with upfront EUR or USD pricing and no automatic renewals.',
+          'Choose a 24-hour test, 1, 3, 6, or 12-month IPTV subscription with upfront EUR, USD, GBP, or SEK pricing and no automatic renewals.',
       },
       {
         number: '02',
@@ -317,7 +326,7 @@ export const en: Dictionary = {
         id: 'plans',
         title: 'Flexible IPTV Subscription Plans',
         description:
-          'Start with a 24-hour test or choose 1, 3, 6, or 12 months with fixed EUR or USD pricing and zero automatic billing.',
+          'Start with a 24-hour test or choose 1, 3, 6, or 12 months with fixed EUR, USD, GBP, or SEK pricing and zero automatic billing.',
       },
       {
         id: 'assistance',
@@ -591,7 +600,7 @@ export const en: Dictionary = {
       'Use your VELTRIX IPTV subscription with widely available third-party player apps on living-room TVs, streaming sticks, tablets, smartphones, and computers.',
     ctaLabel: 'Explore All Devices',
     howItWorksLinkLabel: 'See the 5-step IPTV setup guide',
-    imageAlt: 'Architectural dark basalt living room with wall-mounted OLED Smart TV illuminated by electric violet ambient lighting',
+    imageAlt: 'Wall-mounted OLED Smart TV displaying a compatible IPTV player interface in a dark living room',
     items: [
       {
         id: 'samsung',
@@ -647,7 +656,7 @@ export const en: Dictionary = {
       {
         number: '01',
         title: 'Choose an IPTV subscription plan',
-        description: 'Pick a 24-hour test, 1, 3, 6, or 12-month plan with fixed pricing in EUR or USD.',
+        description: 'Pick a 24-hour test, 1, 3, 6, or 12-month plan with fixed pricing in EUR, USD, GBP, or SEK.',
       },
       {
         number: '02',
@@ -695,7 +704,7 @@ export const en: Dictionary = {
       {
         question: 'How do subscription plans and regional pricing work?',
         answer:
-          'VELTRIX offers fixed-duration plans with no automatic renewal and fixed country-based pricing without exchange-rate conversion: 24-Hour Test (€3 / $3 / £3 / 33,63 kr), 1 Month (€15 / $15 / £15 / 168,13 kr), 3 Months (€35 / $35 / £35 / 392,30 kr), 6 Months (€55 / $55 / £55 / 616,47 kr), and 12 Months (€89 EUR / $89 USD / £89 GBP / 1 000 kr SEK). Where a fixed local price is not set (such as CAD or AUD), existing EUR prices are shown.',
+          'VELTRIX offers fixed-duration plans with no automatic renewal and fixed country-based pricing without exchange-rate conversion: 24-Hour Test (€3 / $3 / £3 / 33,63 kr), 1 Month (€15 / $15 / £15 / 168,13 kr), 3 Months (€35 / $35 / £35 / 392,30 kr), 6 Months (€55 / $55 / £55 / 616,47 kr), and 12 Months (€89 EUR / $89 USD / £89 GBP / 1 000 kr SEK). Other countries default to existing EUR pricing.',
       },
       {
         question: 'Which IPTV players are supported?',
@@ -744,7 +753,7 @@ export const en: Dictionary = {
     topicOptions: [
       'Subscription plan guidance',
       'Device & IPTV player compatibility',
-      'Regional EUR / USD pricing',
+      'Regional EUR / USD / GBP / SEK pricing',
       'Existing subscription assistance',
     ],
     messageLabel: 'Your message',
@@ -822,6 +831,44 @@ export const en: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'IPTV Setup & Device Guides',
+    title: 'Practical IPTV Guides for Setup & Compatibility',
+    subtitle:
+      'Step-by-step documentation for compatible devices, IPTV player applications, and everyday setup checks—written clearly with zero fluff.',
+    allCategoriesLabel: 'All Guides',
+    categories: {
+      setup: 'Device Setup',
+      devices: 'Compatible Devices',
+      basics: 'IPTV Basics',
+      players: 'Player Apps',
+      troubleshooting: 'Troubleshooting',
+      plans: 'Subscription Plans',
+    },
+    readGuideCta: 'Read guide',
+    minReadSuffix: 'min read',
+    publishedLabel: 'Published',
+    updatedLabel: 'Updated',
+    tocHeading: 'In this guide',
+    keyTakeawaysHeading: 'Key Takeaways',
+    faqHeading: 'Frequently Asked Questions',
+    helpfulLinksHeading: 'Helpful Pages',
+    relatedGuidesHeading: 'Related Guides',
+    backToGuidesLabel: 'All Guides',
+    ctaHeading: 'Need help choosing a plan or checking your device?',
+    ctaBody:
+      'Explore fixed-term IPTV subscriptions with no auto-renewal, or speak directly with VELTRIX support on WhatsApp.',
+    ctaButton: 'View Subscription Plans',
+    emptyTitle: 'Localized guides are being prepared',
+    emptyBody:
+      'We publish guides in each language only after the complete article is written and reviewed. In the meantime, you can read the full English guides or explore our localized device and FAQ pages.',
+    englishAvailableLabel: 'Browse English Guides',
+    loadingLabel: 'Loading guide...',
+    notFoundTitle: 'Guide not found',
+    notFoundBody: 'The requested guide could not be found in this language.',
+    playerDisclaimer:
+      'IPTV player apps are independent third-party software. VELTRIX does not sell player apps and is not affiliated with app developers.',
   },
   footer: {
     navigationHeading: 'Navigation',

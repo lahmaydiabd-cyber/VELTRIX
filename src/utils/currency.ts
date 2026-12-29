@@ -49,7 +49,7 @@ export function isSupportedCurrency(value: unknown): value is CurrencyCode {
 /**
  * Resolves a plan's exact fixed country-based price without any exchange-rate conversion.
  * Falls back cleanly to the plan's original EUR price when no fixed price is configured
- * for the requested currency (e.g. CAD, AUD).
+ * for the requested currency.
  */
 export function resolvePlanPrice(
   plan: SubscriptionPlanConfig,

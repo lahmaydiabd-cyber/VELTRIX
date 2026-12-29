@@ -18,6 +18,8 @@ import { getDictionary, isSupportedLocale } from './i18n';
 import { ContactPage } from './pages/ContactPage';
 import { DevicesPage } from './pages/DevicesPage';
 import { FaqPage } from './pages/FaqPage';
+import { GuideArticlePage } from './pages/GuideArticlePage';
+import { GuidesIndexPage } from './pages/GuidesIndexPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LegalPage } from './pages/LegalPage';
@@ -27,10 +29,19 @@ import { OrderDevicePlayerPage } from './pages/OrderDevicePlayerPage';
 import { OrderPaymentPage } from './pages/OrderPaymentPage';
 import { PlansPage } from './pages/PlansPage';
 import {
+  getGuideAlternatePaths,
+  getGuideById,
+  getGuideBySlug,
+  getGuidesIndexAlternatePaths,
+  getPublishedGuidesForLocale,
+} from './content/guides/registry';
+import type { FaqItem } from './i18n/types';
+import {
   detectVisitorCountry,
   isSupportedCurrency,
 } from './utils/currency';
 import { INITIAL_ORDER_DRAFT, type OrderDraft } from './utils/orderFormatting';
+import type { ArticleSeoInput } from './utils/seo';
 
 const ORDER_STORAGE_KEY = 'veltrix_order_state';
 const CURRENCY_PREF_STORAGE_KEY = 'veltrix_currency_pref_v1';
@@ -192,6 +203,10 @@ function LocalizedRouteShell({
 
   const locale: Locale = lang;
   const dict = getDictionary(locale);
+  const isEmptyGuidesIndex =
+    page === 'guides' && getPublishedGuidesForLocale(locale).length === 0;
+  const alternatePaths = page === 'guides' ? getGuidesIndexAlternatePaths() : undefined;
+  const robotsOverride = isEmptyGuidesIndex ? 'noindex, follow' : undefined;
 
   return (
     <Layout
@@ -200,6 +215,8 @@ function LocalizedRouteShell({
       dict={dict}
       currency={currency}
       onCurrencyChange={onCurrencyChange}
+      alternatePaths={alternatePaths}
+      robotsOverride={robotsOverride}
     >
       {page === 'home' && (
         <HomePage
@@ -270,9 +287,66 @@ function LocalizedRouteShell({
       {page === 'devices' && <DevicesPage locale={locale} dict={dict} />}
       {page === 'how-it-works' && <HowItWorksPage locale={locale} dict={dict} />}
       {page === 'faq' && <FaqPage locale={locale} dict={dict} />}
+      {page === 'guides' && <GuidesIndexPage locale={locale} dict={dict} />}
       {page === 'contact' && <ContactPage locale={locale} dict={dict} />}
       {page === 'privacy' && <LegalPage locale={locale} dict={dict} type="privacy" />}
       {page === 'terms' && <LegalPage locale={locale} dict={dict} type="terms" />}
+    </Layout>
+  );
+}
+
+interface GuideArticleRouteShellProps {
+  currency: CurrencyCode;
+  onCurrencyChange: (next: CurrencyCode) => void;
+}
+
+function GuideArticleRouteShell({ currency, onCurrencyChange }: GuideArticleRouteShellProps) {
+  const { lang, slug } = useParams<{ lang: string; slug: string }>();
+  const [visibleFaqs, setVisibleFaqs] = useState<FaqItem[]>([]);
+
+  if (!isSupportedLocale(lang)) {
+    return <Navigate to={`/${SITE_CONFIG.defaultLocale}/guides/`} replace />;
+  }
+
+  const locale: Locale = lang;
+  const dict = getDictionary(locale);
+  const summary = slug ? getGuideBySlug(locale, slug) : undefined;
+
+  if (!summary) {
+    return <Navigate to={`/${locale}/guides/`} replace />;
+  }
+
+  const entry = getGuideById(summary.id);
+  const alternatePaths = entry ? getGuideAlternatePaths(entry) : { [locale]: summary.path };
+
+  const articleSeo: ArticleSeoInput = {
+    title: summary.meta.seoTitle,
+    description: summary.meta.description,
+    keywords: summary.meta.keywords,
+    canonicalPath: summary.path,
+    breadcrumbLabel: summary.meta.breadcrumbLabel,
+    publishedAt: summary.publishedAt,
+    updatedAt: summary.updatedAt,
+    alternatePaths,
+    visibleFaqItems: visibleFaqs,
+  };
+
+  return (
+    <Layout
+      locale={locale}
+      currentPage="guides"
+      dict={dict}
+      currency={currency}
+      onCurrencyChange={onCurrencyChange}
+      articleSeo={articleSeo}
+      alternatePaths={alternatePaths}
+    >
+      <GuideArticlePage
+        locale={locale}
+        dict={dict}
+        summary={summary}
+        onFaqsLoaded={setVisibleFaqs}
+      />
     </Layout>
   );
 }
@@ -375,6 +449,17 @@ export default function App() {
         <Route path="/:lang/devices" element={renderShell('devices')} />
         <Route path="/:lang/how-it-works" element={renderShell('how-it-works')} />
         <Route path="/:lang/faq" element={renderShell('faq')} />
+        <Route path="/:lang/guides" element={renderShell('guides')} />
+        <Route path="/:lang/guides/" element={renderShell('guides')} />
+        <Route
+          path="/:lang/guides/:slug"
+          element={
+            <GuideArticleRouteShell
+              currency={currencyState.currency}
+              onCurrencyChange={handleCurrencyChange}
+            />
+          }
+        />
         <Route path="/:lang/contact" element={renderShell('contact')} />
         <Route path="/:lang/privacy" element={renderShell('privacy')} />
         <Route path="/:lang/terms" element={renderShell('terms')} />

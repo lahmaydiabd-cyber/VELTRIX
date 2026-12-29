@@ -60,6 +60,7 @@ export interface Dictionary {
     devices: string;
     howItWorks: string;
     faq: string;
+    guides: string;
     contact: string;
     getStarted: string;
     languageLabel: string;
@@ -355,6 +356,33 @@ export interface Dictionary {
       intro: string;
       sections: LegalSection[];
     };
+  };
+  guidesPage: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    allCategoriesLabel: string;
+    categories: Record<'setup' | 'devices' | 'basics' | 'players' | 'troubleshooting' | 'plans', string>;
+    readGuideCta: string;
+    minReadSuffix: string;
+    publishedLabel: string;
+    updatedLabel: string;
+    tocHeading: string;
+    keyTakeawaysHeading: string;
+    faqHeading: string;
+    helpfulLinksHeading: string;
+    relatedGuidesHeading: string;
+    backToGuidesLabel: string;
+    ctaHeading: string;
+    ctaBody: string;
+    ctaButton: string;
+    emptyTitle: string;
+    emptyBody: string;
+    englishAvailableLabel: string;
+    loadingLabel: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    playerDisclaimer: string;
   };
   footer: {
     navigationHeading: string;

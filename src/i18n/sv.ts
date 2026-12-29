@@ -16,6 +16,7 @@ export const sv: Dictionary = {
     devices: 'Enheter',
     howItWorks: 'Så fungerar det',
     faq: 'FAQ',
+    guides: 'Guider',
     contact: 'Kontakt',
     getStarted: 'Kom igång',
     languageLabel: 'Språk',
@@ -24,11 +25,11 @@ export const sv: Dictionary = {
   },
   seo: {
     home: {
-      title: 'VELTRIX — Premium IPTV Abonnemang, Paket & Support',
+      title: 'VELTRIX — Premium IPTV-abonnemang, paket & support',
       description:
         'Utforska VELTRIX IPTV-abonnemang från 24 timmars test till 12 månader. Kompatibelt med Smart TV, Firestick, Apple och Android med WhatsApp-support.',
       keywords:
-        'IPTV abonnemang, IPTV Sverige, bästa IPTV, premium IPTV, IPTV för Smart TV, IPTV för Firestick, kompatibla IPTV enheter, IPTV support, VELTRIX',
+        'IPTV-abonnemang, IPTV Sverige, bästa IPTV, premium IPTV, IPTV för Smart TV, IPTV för Firestick, kompatibla IPTV-enheter, IPTV-support, VELTRIX',
       breadcrumbLabel: 'Hem',
     },
     plans: {
@@ -56,12 +57,20 @@ export const sv: Dictionary = {
       breadcrumbLabel: 'Så fungerar det',
     },
     faq: {
-      title: 'IPTV FAQ — Vanliga Frågor & Guider | VELTRIX',
+      title: 'IPTV FAQ — Vanliga frågor & svar | VELTRIX',
       description:
         'Tydliga svar om vad ett IPTV-abonnemang är, kompatibla Smart TV- och Firestick-enheter, spelare, priser, felsökning och kundsupport.',
       keywords:
         'IPTV FAQ, vad är IPTV, IPTV spelare kompatibilitet, IPTV priser, IPTV support, VELTRIX',
       breadcrumbLabel: 'FAQ',
+    },
+    guides: {
+      title: 'IPTV-guider: Installation & Enheter | VELTRIX',
+      description:
+        'Tydliga IPTV-guider för att installera kompatibla spelare på Samsung Smart TV, LG webOS, Fire TV Stick och andra kompatibla enheter.',
+      keywords:
+        'IPTV-guider, installera IPTV Fire TV Stick, IPTV Samsung Smart TV, IPTV LG webOS, kompatibla IPTV-enheter, VELTRIX',
+      breadcrumbLabel: 'Guider',
     },
     contact: {
       title: 'IPTV Kundsupport via WhatsApp | VELTRIX',
@@ -142,7 +151,7 @@ export const sv: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Fasta löptider',
-        detail: 'Fast EUR / USD · Ingen autoförnyelse',
+        detail: 'Fast EUR / USD / GBP / SEK · Ingen autoförnyelse',
       },
       {
         value: '09:00 – 22:00',
@@ -153,7 +162,7 @@ export const sv: Dictionary = {
   },
   features: {
     kicker: 'Tjänstens Grund',
-    title: 'Byggd för tydlighet, kompatibilitet och direkt support',
+    title: 'Ett IPTV-abonnemang byggt för tydlighet, kompatibilitet och support',
     subtitle:
       'Varje del av vår IPTV-tjänst är utformad så att du vet exakt vad du betalar, vilka enheter som fungerar och vem som hjälper dig hela vägen.',
     items: [
@@ -591,7 +600,7 @@ export const sv: Dictionary = {
       'Använd ditt VELTRIX IPTV-abonnemang tillsammans med etablerade tredjepartsappar på TV-apparater, streamingstickor, surfplattor, mobiler och datorer.',
     ctaLabel: 'Utforska alla enheter',
     howItWorksLinkLabel: 'Se vår 5-stegsguide för IPTV-installation',
-    imageAlt: 'Mörkt modernt vardagsrum med väggmonterad OLED Smart TV i elektrisk violett belysning',
+    imageAlt: 'Väggmonterad OLED Smart TV som visar ett kompatibelt IPTV-spelargränssnitt i ett mörkt vardagsrum',
     items: [
       {
         id: 'samsung',
@@ -639,7 +648,7 @@ export const sv: Dictionary = {
   },
   howItWorksSection: {
     kicker: 'Aktiveringsprocess',
-    title: 'Så Fungerar IPTV-beställning & Setup i Fem Steg',
+    title: 'Så fungerar IPTV-beställning och installation i fem steg',
     subtitle:
       'Inga krångliga betalsidor eller automatiska debiteringar. Varje VELTRIX IPTV-förfrågan bekräftas direkt med kundsupport.',
     ctaLabel: 'Visa IPTV-paket & börja',
@@ -672,8 +681,8 @@ export const sv: Dictionary = {
     ],
   },
   faqSection: {
-    kicker: 'Vanliga Frågor',
-    title: 'IPTV FAQ & Svar om Installation',
+    kicker: 'Vanliga frågor',
+    title: 'Vanliga frågor om IPTV-abonnemang och installation',
     subtitle: 'Tydliga svar om IPTV-paket, kompatibla enheter, spelare, installation, felsökning och support via WhatsApp.',
     ctaLabel: 'Läs alla FAQ-svar',
     items: [
@@ -695,7 +704,7 @@ export const sv: Dictionary = {
       {
         question: 'Hur fungerar paket och regional prissättning?',
         answer:
-          'VELTRIX erbjuder fasta löptider utan automatisk förnyelse och fasta landsbaserade priser utan växelkursomräkning: 24-timmarstest (3 € / 3 $ / 3 £ / 33,63 kr), 1 månad (15 € / 15 $ / 15 £ / 168,13 kr), 3 månader (35 € / 35 $ / 35 £ / 392,30 kr), 6 månader (55 € / 55 $ / 55 £ / 616,47 kr) och 12 månader (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Om inget fast lokalt pris är angett (CAD eller AUD) visas befintliga EUR-priser.',
+          'VELTRIX erbjuder fasta löptider utan automatisk förnyelse och fasta landsbaserade priser utan växelkursomräkning: 24-timmarstest (3 € / 3 $ / 3 £ / 33,63 kr), 1 månad (15 € / 15 $ / 15 £ / 168,13 kr), 3 månader (35 € / 35 $ / 35 £ / 392,30 kr), 6 månader (55 € / 55 $ / 55 £ / 616,47 kr) och 12 månader (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). För övriga länder gäller befintliga EUR-priser.',
       },
       {
         question: 'Vilka IPTV-spelare stöds?',
@@ -744,7 +753,7 @@ export const sv: Dictionary = {
     topicOptions: [
       'Rådgivning om abonnemangspaket',
       'Kompatibilitet för enhet & IPTV-spelare',
-      'Regional prissättning EUR / USD',
+      'Regional prissättning EUR / USD / GBP / SEK',
       'Hjälp med befintligt abonnemang',
     ],
     messageLabel: 'Ditt meddelande',
@@ -822,6 +831,44 @@ export const sv: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'Installations- och enhetsguider',
+    title: 'Praktiska IPTV-guider',
+    subtitle:
+      'Tydliga steg-för-steg-guider för kompatibla enheter och IPTV-spelare utan onödigt krångel.',
+    allCategoriesLabel: 'Alla guider',
+    categories: {
+      setup: 'Installation',
+      devices: 'Kompatibla enheter',
+      basics: 'IPTV-grunder',
+      players: 'Spelarappar',
+      troubleshooting: 'Felsökning',
+      plans: 'Paket',
+    },
+    readGuideCta: 'Läs guide',
+    minReadSuffix: 'min läsning',
+    publishedLabel: 'Publicerad',
+    updatedLabel: 'Uppdaterad',
+    tocHeading: 'Innehåll',
+    keyTakeawaysHeading: 'Sammanfattning',
+    faqHeading: 'Vanliga frågor',
+    helpfulLinksHeading: 'Hjälpsamma sidor',
+    relatedGuidesHeading: 'Relaterade guider',
+    backToGuidesLabel: 'Alla guider',
+    ctaHeading: 'Behöver du hjälp att välja paket eller kontrollera din enhet?',
+    ctaBody:
+      'Utforska fasta IPTV-abonnemang utan automatisk förnyelse eller kontakta VELTRIX support direkt via WhatsApp.',
+    ctaButton: 'Visa abonnemang',
+    emptyTitle: 'Svenska guider förbereds',
+    emptyBody:
+      'Vi publicerar guider på varje språk först när hela artikeln är skriven och granskad. Under tiden kan du läsa de engelska guiderna eller besöka våra sidor för enheter och vanliga frågor.',
+    englishAvailableLabel: 'Visa engelska guider',
+    loadingLabel: 'Laddar guide...',
+    notFoundTitle: 'Guiden hittades inte',
+    notFoundBody: 'Den begärda guiden finns inte tillgänglig på detta språk.',
+    playerDisclaimer:
+      'IPTV-spelare är oberoende tredjepartsappar. VELTRIX säljer inga spelarappar och har ingen koppling till apputvecklarna.',
   },
   footer: {
     navigationHeading: 'Navigering',

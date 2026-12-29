@@ -16,6 +16,7 @@ export const fr: Dictionary = {
     devices: 'Appareils',
     howItWorks: 'Fonctionnement',
     faq: 'FAQ',
+    guides: 'Guides',
     contact: 'Contact',
     getStarted: 'Commencer',
     languageLabel: 'Langue',
@@ -34,7 +35,7 @@ export const fr: Dictionary = {
     plans: {
       title: 'Tarifs IPTV — Abonnement 24h, 1, 3, 6 et 12 Mois | VELTRIX',
       description:
-        'Comparez nos tarifs IPTV de 3 € (test 24h) à 89 € (12 mois) en EUR ou USD. Périodes fixes sans renouvellement automatique et support WhatsApp.',
+        'Comparez nos tarifs IPTV : test 24h, 1, 3, 6 et 12 mois en EUR, USD, GBP ou SEK. Durées fixes sans renouvellement automatique et support WhatsApp.',
       keywords:
         'tarifs IPTV, abonnement IPTV, abonnement IPTV premium, IPTV France, test IPTV 24h, VELTRIX',
       breadcrumbLabel: 'Tarifs IPTV',
@@ -63,6 +64,14 @@ export const fr: Dictionary = {
         'FAQ IPTV, abonnement IPTV questions, lecteur IPTV compatible, support IPTV France, VELTRIX',
       breadcrumbLabel: 'FAQ',
     },
+    guides: {
+      title: 'Guides IPTV : Installation & Appareils | VELTRIX',
+      description:
+        'Guides pratiques IPTV pour installer et configurer vos lecteurs compatibles sur Smart TV Samsung, LG, Fire TV Stick et autres appareils.',
+      keywords:
+        'guides IPTV, tutoriel IPTV, installation Fire TV Stick IPTV, IPTV Samsung Smart TV, IPTV LG webOS, VELTRIX',
+      breadcrumbLabel: 'Guides',
+    },
     contact: {
       title: 'Support Client IPTV sur WhatsApp | VELTRIX',
       description:
@@ -81,7 +90,7 @@ export const fr: Dictionary = {
     terms: {
       title: 'Conditions générales — Abonnements IPTV | VELTRIX',
       description:
-        'Consultez les conditions générales applicables aux demandes d’abonnement IPTV VELTRIX à durée fixe, aux tarifs EUR/USD et au support client.',
+        'Consultez les conditions applicables aux demandes d’abonnement IPTV VELTRIX à durée fixe, aux tarifs EUR, USD, GBP et SEK et au support client.',
       keywords: 'conditions générales VELTRIX, conditions abonnement IPTV',
       breadcrumbLabel: 'Conditions générales',
     },
@@ -142,7 +151,7 @@ export const fr: Dictionary = {
       {
         value: '24H – 12M',
         label: 'Durées fixes',
-        detail: 'EUR / USD fixes · Sans renouvellement auto',
+        detail: 'EUR / USD / GBP / SEK fixes · Sans renouvellement auto',
       },
       {
         value: '09:00 – 22:00',
@@ -153,7 +162,7 @@ export const fr: Dictionary = {
   },
   features: {
     kicker: 'Engagements de service',
-    title: 'Conçu pour la simplicité, la compatibilité et l’écoute',
+    title: 'Un abonnement IPTV pensé pour la clarté, la compatibilité et l’écoute',
     subtitle:
       'Chaque étape de notre abonnement IPTV France privilégie la transparence tarifaire, la compatibilité matérielle et l’échange direct avec un conseiller.',
     items: [
@@ -161,7 +170,7 @@ export const fr: Dictionary = {
         number: '01',
         title: 'Tarifs IPTV fixes sans surprise',
         description:
-          'Optez pour un test 24h, 1, 3, 6 ou 12 mois à tarif fixe en EUR ou USD, sans reconduction automatique.',
+          'Optez pour un test 24h, 1, 3, 6 ou 12 mois à tarif fixe en EUR, USD, GBP ou SEK, sans reconduction automatique.',
       },
       {
         number: '02',
@@ -317,7 +326,7 @@ export const fr: Dictionary = {
         id: 'plans',
         title: 'Tarifs IPTV transparents',
         description:
-          'Commencez par un test 24h ou choisissez 1, 3, 6 ou 12 mois à tarif fixe en EUR ou USD, sans prélèvement automatique.',
+          'Commencez par un test 24h ou choisissez 1, 3, 6 ou 12 mois à tarif fixe en EUR, USD, GBP ou SEK, sans prélèvement automatique.',
       },
       {
         id: 'assistance',
@@ -591,7 +600,7 @@ export const fr: Dictionary = {
       'Utilisez votre abonnement IPTV VELTRIX avec les applications de lecteur IPTV compatibles sur téléviseurs, boîtiers TV, tablettes, smartphones et ordinateurs.',
     ctaLabel: 'Voir tous les appareils',
     howItWorksLinkLabel: 'Voir le guide d’installation en 5 étapes',
-    imageAlt: 'Salon contemporain en basalte sombre avec Smart TV OLED murale et éclairage d’ambiance violet électrique',
+    imageAlt: 'Smart TV OLED murale affichant une interface de lecteur IPTV compatible dans un salon moderne sombre',
     items: [
       {
         id: 'samsung',
@@ -647,7 +656,7 @@ export const fr: Dictionary = {
       {
         number: '01',
         title: 'Choisissez un tarif IPTV',
-        description: 'Sélectionnez le test 24h, 1, 3, 6 ou 12 mois en EUR ou USD selon votre région.',
+        description: 'Sélectionnez le test 24h, 1, 3, 6 ou 12 mois à tarif fixe en EUR, USD, GBP ou SEK.',
       },
       {
         number: '02',
@@ -695,7 +704,7 @@ export const fr: Dictionary = {
       {
         question: 'Quels sont les tarifs IPTV et durées disponibles ?',
         answer:
-          'Nous proposons des durées fixes sans renouvellement automatique et des tarifs fixes par pays, sans conversion de taux de change : Test 24h (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mois (15 € / 15 $ / 15 £ / 168,13 kr), 3 Mois (35 € / 35 $ / 35 £ / 392,30 kr), 6 Mois (55 € / 55 $ / 55 £ / 616,47 kr) et 12 Mois (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Lorsqu’aucun tarif local fixe n’est défini (CAD ou AUD), les tarifs EUR existants sont affichés.',
+          'Nous proposons des durées fixes sans renouvellement automatique et des tarifs fixes par pays, sans conversion de taux de change : Test 24h (3 € / 3 $ / 3 £ / 33,63 kr), 1 Mois (15 € / 15 $ / 15 £ / 168,13 kr), 3 Mois (35 € / 35 $ / 35 £ / 392,30 kr), 6 Mois (55 € / 55 $ / 55 £ / 616,47 kr) et 12 Mois (89 € EUR / 89 $ USD / 89 £ GBP / 1 000 kr SEK). Pour les autres pays, les tarifs EUR existants s’appliquent.',
       },
       {
         question: 'Quels lecteurs IPTV sont compatibles ?',
@@ -744,7 +753,7 @@ export const fr: Dictionary = {
     topicOptions: [
       'Conseil sur les formules d’abonnement',
       'Compatibilité appareil & lecteur IPTV',
-      'Tarification régionale EUR / USD',
+      'Tarification régionale EUR / USD / GBP / SEK',
       'Assistance abonnement en cours',
     ],
     messageLabel: 'Votre message',
@@ -822,6 +831,44 @@ export const fr: Dictionary = {
         },
       ],
     },
+  },
+  guidesPage: {
+    kicker: 'Guides d’installation & compatibilité',
+    title: 'Guides pratiques IPTV',
+    subtitle:
+      'Documentation claire pour configurer vos appareils compatibles et lecteurs IPTV, sans promesses exagérées ni jargon inutile.',
+    allCategoriesLabel: 'Tous les guides',
+    categories: {
+      setup: 'Installation',
+      devices: 'Appareils compatibles',
+      basics: 'Bases IPTV',
+      players: 'Lecteurs IPTV',
+      troubleshooting: 'Dépannage',
+      plans: 'Tarifs',
+    },
+    readGuideCta: 'Lire le guide',
+    minReadSuffix: 'min de lecture',
+    publishedLabel: 'Publié le',
+    updatedLabel: 'Mis à jour le',
+    tocHeading: 'Dans ce guide',
+    keyTakeawaysHeading: 'Points clés',
+    faqHeading: 'Questions fréquentes',
+    helpfulLinksHeading: 'Pages utiles',
+    relatedGuidesHeading: 'Guides associés',
+    backToGuidesLabel: 'Tous les guides',
+    ctaHeading: 'Besoin d’aide pour vérifier votre appareil ?',
+    ctaBody:
+      'Consultez nos abonnements IPTV à durée fixe sans renouvellement automatique ou contactez le support VELTRIX sur WhatsApp.',
+    ctaButton: 'Voir les abonnements',
+    emptyTitle: 'Les guides en français sont en cours de préparation',
+    emptyBody:
+      'Chaque guide est publié dans sa langue uniquement une fois intégralement rédigé et vérifié. En attendant, vous pouvez consulter nos guides complets en anglais ou parcourir nos pages Appareils et FAQ.',
+    englishAvailableLabel: 'Voir les guides en anglais',
+    loadingLabel: 'Chargement du guide...',
+    notFoundTitle: 'Guide introuvable',
+    notFoundBody: 'Le guide demandé n’est pas disponible dans cette langue.',
+    playerDisclaimer:
+      'Les lecteurs IPTV sont des logiciels tiers indépendants. VELTRIX ne vend pas ces applications et n’est pas affilié à leurs éditeurs.',
   },
   footer: {
     navigationHeading: 'Navigation',
