@@ -160,6 +160,11 @@ export interface Dictionary {
     oneTimePeriodNote: string;
     selectPlanCta: string;
     selectedPlanCta: string;
+    relatedLinks?: {
+      devices: string;
+      howItWorks: string;
+      faq: string;
+    };
     planDetails: Record<
       PlanId,
       {
@@ -291,6 +296,7 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     ctaLabel: string;
+    howItWorksLinkLabel?: string;
     imageAlt: string;
     items: DeviceShowcaseItem[];
   };

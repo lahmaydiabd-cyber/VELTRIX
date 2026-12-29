@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /*/order/
 
-Sitemap: /sitemap.xml
+# Uncomment and insert your final public domain once purchased (or set VITE_SITE_URL at build time):
+# Sitemap: https://YOUR-FINAL-DOMAIN/sitemap.xml

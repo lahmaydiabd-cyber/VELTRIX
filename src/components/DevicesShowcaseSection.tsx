@@ -10,6 +10,7 @@ interface DevicesShowcaseSectionProps {
   dict: Dictionary;
   showCtaLink?: boolean;
   extendedLayout?: boolean;
+  headingTag?: 'h1' | 'h2';
 }
 
 function getCategoryIcon(id: string) {
@@ -35,7 +36,9 @@ export function DevicesShowcaseSection({
   dict,
   showCtaLink = true,
   extendedLayout = false,
+  headingTag = 'h2',
 }: DevicesShowcaseSectionProps) {
+  const HeadingTag = headingTag;
   const [livingRoomErr, setLivingRoomErr] = useState(false);
 
   return (
@@ -46,9 +49,9 @@ export function DevicesShowcaseSection({
             <p className="text-xs font-medium tracking-[0.06em] text-[#8B5CF6]">
               {dict.devicesSection.kicker}
             </p>
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <HeadingTag className="font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
               {dict.devicesSection.title}
-            </h2>
+            </HeadingTag>
             <p className="text-base leading-relaxed text-[#B8C0D4]">
               {dict.devicesSection.subtitle}
             </p>
@@ -123,6 +126,18 @@ export function DevicesShowcaseSection({
             );
           })}
         </div>
+
+        {extendedLayout && dict.devicesSection.howItWorksLinkLabel && (
+          <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-[#B8C0D4]">
+            <Link
+              to={buildLocalizedPath(locale, 'how-it-works')}
+              className="inline-flex items-center gap-2 text-[#C084FC] hover:text-[#F8FAFC] underline decoration-[#8B5CF6]/45 underline-offset-4 transition-colors"
+            >
+              <span>{dict.devicesSection.howItWorksLinkLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

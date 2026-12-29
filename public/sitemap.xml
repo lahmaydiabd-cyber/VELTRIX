@@ -1,64 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="/de/" />
-    <xhtml:link rel="alternate" hreflang="es" href="/es/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="/en/" />
-  </url>
-  <url>
-    <loc>/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="/de/" />
-    <xhtml:link rel="alternate" hreflang="es" href="/es/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="/en/" />
-  </url>
-  <url>
-    <loc>/de/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="/de/" />
-    <xhtml:link rel="alternate" hreflang="es" href="/es/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="/en/" />
-  </url>
-  <url>
-    <loc>/es/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="/de/" />
-    <xhtml:link rel="alternate" hreflang="es" href="/es/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="/en/" />
-  </url>
-  <url><loc>/en/plans</loc></url>
-  <url><loc>/fr/plans</loc></url>
-  <url><loc>/de/plans</loc></url>
-  <url><loc>/es/plans</loc></url>
-  <url><loc>/en/devices</loc></url>
-  <url><loc>/fr/devices</loc></url>
-  <url><loc>/de/devices</loc></url>
-  <url><loc>/es/devices</loc></url>
-  <url><loc>/en/how-it-works</loc></url>
-  <url><loc>/fr/how-it-works</loc></url>
-  <url><loc>/de/how-it-works</loc></url>
-  <url><loc>/es/how-it-works</loc></url>
-  <url><loc>/en/faq</loc></url>
-  <url><loc>/fr/faq</loc></url>
-  <url><loc>/de/faq</loc></url>
-  <url><loc>/es/faq</loc></url>
-  <url><loc>/en/contact</loc></url>
-  <url><loc>/fr/contact</loc></url>
-  <url><loc>/de/contact</loc></url>
-  <url><loc>/es/contact</loc></url>
-  <url><loc>/en/privacy</loc></url>
-  <url><loc>/fr/privacy</loc></url>
-  <url><loc>/de/privacy</loc></url>
-  <url><loc>/es/privacy</loc></url>
-  <url><loc>/en/terms</loc></url>
-  <url><loc>/fr/terms</loc></url>
-  <url><loc>/de/terms</loc></url>
-  <url><loc>/es/terms</loc></url>
+  <!-- No final public domain is configured yet.
+       Set VITE_SITE_URL (e.g. in .env or build environment) and run npm run build
+       so scripts/generate-seo.ts populates dist/sitemap.xml with absolute URLs
+       and reciprocal hreflang alternates for all indexable public pages. -->
 </urlset>

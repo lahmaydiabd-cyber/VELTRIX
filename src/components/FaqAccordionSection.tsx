@@ -10,6 +10,7 @@ interface FaqAccordionSectionProps {
   dict: Dictionary;
   limit?: number;
   showAllLink?: boolean;
+  headingTag?: 'h1' | 'h2';
 }
 
 export function FaqAccordionSection({
@@ -17,7 +18,10 @@ export function FaqAccordionSection({
   dict,
   limit,
   showAllLink = true,
+  headingTag = 'h2',
 }: FaqAccordionSectionProps) {
+  const HeadingTag = headingTag;
+  const QuestionHeadingTag = headingTag === 'h1' ? 'h2' : 'h3';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const items = limit ? dict.faqSection.items.slice(0, limit) : dict.faqSection.items;
 
@@ -28,9 +32,9 @@ export function FaqAccordionSection({
           <p className="text-xs font-medium tracking-[0.06em] text-[#8B5CF6]">
             {dict.faqSection.kicker}
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <HeadingTag className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
             {dict.faqSection.title}
-          </h2>
+          </HeadingTag>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#B8C0D4]">
             {dict.faqSection.subtitle}
           </p>
@@ -44,7 +48,7 @@ export function FaqAccordionSection({
 
             return (
               <div key={item.question}>
-                <h3>
+                <QuestionHeadingTag>
                   <button
                     id={buttonId}
                     type="button"
@@ -61,7 +65,7 @@ export function FaqAccordionSection({
                       aria-hidden="true"
                     />
                   </button>
-                </h3>
+                </QuestionHeadingTag>
 
                 <AnimatePresence initial={false}>
                   {isOpen && (

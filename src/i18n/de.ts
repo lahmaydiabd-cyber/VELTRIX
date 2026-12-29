@@ -8,7 +8,7 @@ export const de: Dictionary = {
     name: 'VELTRIX',
     tagline: 'Kino trifft auf Streaming.',
     copyright: 'VELTRIX Digital Entertainment. Alle Rechte vorbehalten.',
-    licensedNote: 'Lizenzierte IPTV- und digitale Entertainment-Abonnements.',
+    licensedNote: 'Flexible IPTV-Abonnements und persönlicher Kundenservice.',
   },
   nav: {
     home: 'Startseite',
@@ -24,84 +24,90 @@ export const de: Dictionary = {
   },
   seo: {
     home: {
-      title: 'VELTRIX — Kino trifft auf Streaming. | IPTV Premium Anbieter',
+      title: 'VELTRIX — IPTV Anbieter & Premium Abonnement',
       description:
-        'Entdecken Sie VELTRIX, Ihren lizenzierten IPTV Anbieter für Deutschland, Österreich und die Schweiz. Klare IPTV Abo Preise in EUR und direkter WhatsApp-Support.',
-      keywords: 'IPTV Deutschland, IPTV Anbieter, IPTV Abo, IPTV Premium, VELTRIX',
+        'Entdecken Sie VELTRIX IPTV Abonnements vom 24-Stunden-Test bis zu 12 Monaten. Kompatibel mit Smart TV, Fire TV Stick und mehr per WhatsApp-Support.',
+      keywords:
+        'IPTV Anbieter, IPTV Abonnement, IPTV Premium, IPTV für Smart TV, IPTV für Fire TV Stick, IPTV Geräte, VELTRIX',
       breadcrumbLabel: 'Startseite',
     },
     plans: {
-      title: 'VELTRIX IPTV Abo Tarife — 1, 3, 6 & 12 Monate Laufzeit',
+      title: 'IPTV Abonnement Tarife — 24h bis 12 Monate | VELTRIX',
       description:
-        'Vergleichen Sie unsere IPTV Abo Pakete von 1 bis 12 Monaten in EUR. Wählen Sie Ihr Wunschpaket, Ihr Gerät und schließen Sie direkt per WhatsApp ab.',
-      keywords: 'IPTV Abo, IPTV Deutschland, IPTV Premium, VELTRIX Preise',
+        'Vergleichen Sie IPTV Abonnement Tarife von 3 € (24h-Test) bis 89 € (12 Monate) in EUR oder USD. Feste Laufzeiten ohne Abo-Falle mit WhatsApp-Support.',
+      keywords:
+        'IPTV Abonnement, IPTV Tarife, IPTV Anbieter, 24h IPTV Test, IPTV Premium, VELTRIX',
       breadcrumbLabel: 'Tarife',
     },
     devices: {
-      title: 'Kompatible Geräte — VELTRIX IPTV Deutschland',
+      title: 'IPTV Geräte — Smart TV & Fire TV Stick | VELTRIX',
       description:
-        'Nutzen Sie VELTRIX auf Samsung Smart TV, LG Smart TV, Android TV, Amazon Fire TV, Apple TV, Smartphones, Tablets, Windows und Mac.',
-      keywords: 'IPTV Smart TV, kompatible IPTV Geräte, IPTV Anbieter, Fire TV IPTV',
-      breadcrumbLabel: 'Kompatible Geräte',
+        'Alle kompatiblen IPTV Geräte im Überblick: Samsung Smart TV, LG webOS, Android TV, Fire TV Stick, Apple TV, Smartphones, Windows und Mac.',
+      keywords:
+        'IPTV Geräte, IPTV für Smart TV, IPTV für Fire TV Stick, Samsung Smart TV IPTV, Android TV IPTV, VELTRIX',
+      breadcrumbLabel: 'IPTV Geräte',
     },
     'how-it-works': {
-      title: 'So funktioniert es — VELTRIX IPTV Abo Einrichtung',
+      title: 'IPTV Einrichtung — 5 Einfache Schritte | VELTRIX',
       description:
-        'In fünf klaren Schritten von der Auswahl Ihres IPTV Abos und Geräts bis zur direkten Bestätigung mit unserem Support per WhatsApp.',
-      keywords: 'IPTV Einrichtung, IPTV WhatsApp Bestellung, IPTV Anbieter Deutschland',
+        'Erfahren Sie, wie Sie Ihr VELTRIX IPTV Abonnement wählen, Gerät und Player angeben und die Einrichtung direkt mit dem WhatsApp-Support abschließen.',
+      keywords:
+        'IPTV Einrichtung, IPTV Abonnement Ablauf, IPTV WhatsApp Bestellung, IPTV Anbieter, VELTRIX',
       breadcrumbLabel: 'Ablauf',
     },
     faq: {
-      title: 'Häufige Fragen (FAQ) — VELTRIX IPTV Abo',
+      title: 'IPTV Abonnement FAQ — Fragen & Hilfe | VELTRIX',
       description:
-        'Antworten zu Laufzeiten, EUR-Preisen, kompatiblen IPTV-Playern, der WhatsApp-Bestellung und dem Schutz Ihrer Privatsphäre bei VELTRIX.',
-      keywords: 'IPTV FAQ, IPTV Abo Fragen, VELTRIX Support',
+        'Antworten auf häufige Fragen: Was ist ein IPTV Abonnement, kompatible Smart TV & Fire TV Stick Geräte, Player, Preise, Hilfe bei Störungen und Kontakt.',
+      keywords:
+        'IPTV FAQ, was ist ein IPTV Abonnement, IPTV Player, IPTV Support, VELTRIX',
       breadcrumbLabel: 'FAQ',
     },
     contact: {
-      title: 'Kontakt zu VELTRIX — Persönlicher Support per WhatsApp',
+      title: 'IPTV Kundenservice über WhatsApp | VELTRIX',
       description:
-        'Erreichen Sie den deutschsprachigen Kundenservice von VELTRIX direkt über WhatsApp oder E-Mail bei Fragen zu Tarifen und Geräten.',
-      keywords: 'VELTRIX Kontakt, IPTV Kundenservice, WhatsApp IPTV Support',
+        'Erreichen Sie den deutschsprachigen VELTRIX Support direkt per WhatsApp für Beratung zu IPTV Abonnements, Geräten und kompatiblen Playern.',
+      keywords:
+        'VELTRIX Kontakt, IPTV Kundenservice, WhatsApp IPTV Support, IPTV Anbieter Support',
       breadcrumbLabel: 'Kontakt',
     },
     privacy: {
-      title: 'Datenschutzerklärung — VELTRIX',
+      title: 'Datenschutzerklärung — Daten & WhatsApp | VELTRIX',
       description:
-        'Erfahren Sie, wie VELTRIX Ihre Bestellanfrage verarbeitet, wie die WhatsApp-Übermittlung funktioniert und warum wir keine Zahlungsdaten auf der Website erfassen.',
-      keywords: 'VELTRIX Datenschutz, DSGVO IPTV',
+        'Erfahren Sie, wie VELTRIX Daten sparsam verarbeitet, WhatsApp-Anfragen schützt und keine Kartendaten, Passwörter oder MAC-Adressen erfasst.',
+      keywords: 'VELTRIX Datenschutz, DSGVO IPTV, WhatsApp Datenschutz',
       breadcrumbLabel: 'Datenschutz',
     },
     terms: {
-      title: 'Allgemeine Geschäftsbedingungen — VELTRIX',
+      title: 'AGB — IPTV Abonnements | VELTRIX',
       description:
-        'Lesen Sie die Allgemeinen Geschäftsbedingungen für lizenzierte IPTV-Abonnements und den Kundenservice von VELTRIX.',
-      keywords: 'VELTRIX AGB, Nutzungsbedingungen IPTV',
+        'Lesen Sie die Allgemeinen Geschäftsbedingungen für VELTRIX IPTV Abonnements mit festen Laufzeiten, EUR/USD-Preisen und Kundenbetreuung.',
+      keywords: 'VELTRIX AGB, IPTV Nutzungsbedingungen',
       breadcrumbLabel: 'AGB',
     },
     'order/device-player': {
-      title: 'Schritt 2: Gerät & IPTV-Player — VELTRIX',
+      title: 'Schritt 2: Gerät & IPTV-Player | VELTRIX',
       description:
-        'Wählen Sie Ihr Wiedergabegerät und den passenden IPTV-Player für Ihr VELTRIX-Abonnement.',
+        'Wählen Sie Ihr Wiedergabegerät und einen kompatiblen IPTV-Player für Ihre VELTRIX-Anfrage.',
       keywords: 'IPTV Gerät wählen, kompatible IPTV Player, VELTRIX',
       breadcrumbLabel: 'Gerät & Player',
     },
     'order/details': {
-      title: 'Schritt 3: Ihre Kontaktdaten — VELTRIX',
+      title: 'Schritt 3: Ihre Kontaktdaten | VELTRIX',
       description:
-        'Geben Sie Ihre Kontaktdaten an, um Ihre VELTRIX-Bestellanfrage für den WhatsApp-Support vorzubereiten.',
-      keywords: 'VELTRIX Bestellung, Kontaktdaten IPTV Abo',
+        'Geben Sie Ihre Kontaktdaten ein, damit unser IPTV-Support auf Ihre WhatsApp-Anfrage antworten kann.',
+      keywords: 'VELTRIX Bestellung, Kontaktdaten IPTV Abonnement',
       breadcrumbLabel: 'Ihre Daten',
     },
     'order/payment': {
-      title: 'Schritt 4: Zahlungsmethode — VELTRIX',
+      title: 'Schritt 4: Zahlungsmethode wählen | VELTRIX',
       description:
-        'Wählen Sie Ihre bevorzugte Zahlungsmethode für Ihr VELTRIX-Abonnement vor dem Versand über WhatsApp.',
+        'Wählen Sie Ihre bevorzugte Zahlungsmethode für Ihr VELTRIX IPTV Abonnement vor dem Versand über WhatsApp.',
       keywords: 'VELTRIX Zahlungsmethode, PayPal, Kreditkarte, Kryptowährung',
       breadcrumbLabel: 'Zahlungsmethode',
     },
     'order/confirmation': {
-      title: 'Schritt 5: WhatsApp-Bestätigung — VELTRIX',
+      title: 'Schritt 5: WhatsApp-Übersicht | VELTRIX',
       description:
         'Prüfen Sie Ihre vollständige VELTRIX-Bestellübersicht und öffnen Sie WhatsApp zum Absenden.',
       keywords: 'VELTRIX WhatsApp Bestätigung, IPTV Bestellübersicht',
@@ -109,16 +115,16 @@ export const de: Dictionary = {
     },
   },
   hero: {
-    kicker: 'Lizenziertes IPTV & digitales Entertainment · Deutschland, Österreich, Schweiz',
-    headline: 'Ihre Welt. Ihr Entertainment.',
+    kicker: 'IPTV Premium Anbieter · Deutschland, Österreich, Schweiz',
+    headline: 'Ihre Welt. Ihr IPTV-Entertainment.',
     description:
-      'Entdecken Sie ein erstklassiges Entertainment-Erlebnis auf Ihren bevorzugten Geräten. Feste Laufzeiten, breite Smart-TV-Kompatibilität und persönlicher WhatsApp-Support.',
-    primaryCta: 'Tarife ansehen',
-    secondaryCta: 'Mehr entdecken',
-    visualAlt: 'VELTRIX-Oberfläche auf einem 4K-OLED-Smart-TV, Tablet und Smartphone',
+      'VELTRIX ist Ihr IPTV Anbieter für Smart TV, Fire TV Stick, Apple, Android und Desktop. Feste Laufzeiten vom 24-Stunden-Test bis zu 12 Monaten mit direktem WhatsApp-Support.',
+    primaryCta: 'IPTV Tarife ansehen',
+    secondaryCta: 'Genres entdecken',
+    visualAlt: 'VELTRIX IPTV-Oberfläche auf einem 4K-OLED-Smart-TV, Tablet und Smartphone',
     trustPoints: [
-      'Lizenzierter digitaler Dienst',
-      'Feste Laufzeiten von 1 bis 12 Monaten',
+      'IPTV für Smart TV & Fire TV Stick',
+      '24h-Test bis 12 Monate Laufzeit',
       'Direkte WhatsApp-Beratung',
       'Keine Online-Kartendaten',
     ],
@@ -155,13 +161,13 @@ export const de: Dictionary = {
         number: '01',
         title: 'Transparente Festlaufzeiten',
         description:
-          'Wählen Sie zwischen 1, 3, 6 oder 12 Monaten zum festen EUR-Preis – ganz ohne versteckte Abo-Fallen oder automatische Verlängerung.',
+          'Wählen Sie einen 24-Stunden-Test, 1, 3, 6 oder 12 Monate zum festen EUR- oder USD-Preis – ohne automatische Verlängerung.',
       },
       {
         number: '02',
-        title: 'Breite Gerätekompatibilität',
+        title: 'Breite IPTV Geräte-Unterstützung',
         description:
-          'Funktioniert auf Samsung und LG Smart TVs, Android TV Boxen, Amazon Fire TV, Apple TV, iOS, Android, Windows und Mac.',
+          'Funktioniert auf Samsung und LG Smart TVs, Android TV Boxen, Amazon Fire TV Stick, Apple TV, iOS, Android, Windows und Mac.',
       },
       {
         number: '03',
@@ -295,22 +301,23 @@ export const de: Dictionary = {
     ],
   },
   experience: {
-    kicker: 'Heimkino-Standard',
-    title: 'Entertainment über alle Erwartungen hinaus',
-    subtitle: 'Genießen Sie ein Entertainment-Erlebnis, das perfekt zu Ihrem Lebensstil passt.',
-    imageAlt: 'Modernes Heimkino-Wohnzimmer mit großem Smart-TV an der Wand',
+    kicker: 'Über VELTRIX IPTV',
+    title: 'IPTV Premium – klar strukturiert für Ihre Geräte',
+    subtitle:
+      'VELTRIX bietet feste IPTV-Abonnements mit einfacher Einrichtung auf Fernsehern, Streaming-Sticks, Smartphones und Computern.',
+    imageAlt: 'Modernes Heimkino-Wohnzimmer mit Smart-TV an der Wand und kompatiblem IPTV-Player',
     highlights: [
       {
         id: 'devices',
-        title: 'Entertainment auf allen Geräten',
+        title: 'IPTV für Smart TV, Fire TV Stick & Mobilgeräte',
         description:
-          'Nutzen Sie verifizierte IPTV-Player auf Samsung und LG Smart TVs, Android TV, Fire TV, Apple-Geräten, Windows und Mac.',
+          'Nutzen Sie kompatible IPTV-Player auf Samsung und LG Smart TVs, Android TV, Fire TV Stick, Apple-Geräten, Windows und Mac.',
       },
       {
         id: 'plans',
-        title: 'Flexible Abonnement-Pakete',
+        title: 'Flexible IPTV-Abonnement-Pakete',
         description:
-          'Wählen Sie 1, 3, 6 oder 12 Monate mit festen EUR- oder USD-Preisen ohne automatische Verlängerungsfallen.',
+          'Starten Sie mit einem 24h-Test oder wählen Sie 1, 3, 6 oder 12 Monate zu festen EUR- oder USD-Preisen ohne automatische Abbuchung.',
       },
       {
         id: 'assistance',
@@ -337,10 +344,10 @@ export const de: Dictionary = {
     languagesValue: 'DE · EN · FR · ES',
   },
   plans: {
-    kicker: 'Abonnement-Pakete',
-    title: 'Flexible IPTV Abo Tarife ohne versteckte Gebühren',
+    kicker: 'IPTV Abonnement Tarife',
+    title: 'Flexible IPTV Abonnement Tarife ohne versteckte Gebühren',
     subtitle:
-      'Wählen Sie unten Ihre gewünschte Laufzeit, um das geführte Geräte- und Player-Formular zu öffnen. Die Preise bleiben in Ihrer Markt-Währung fest.',
+      'Vergleichen Sie Laufzeiten vom 24-Stunden-Test bis zu 12 Monaten. Wählen Sie einen Tarif, geben Sie Gerät und Player an und bestellen Sie per WhatsApp.',
     currencyLabel: 'Marktwährung',
     eurOption: 'Europa · EUR (€)',
     usdOption: 'USA · USD ($)',
@@ -351,23 +358,28 @@ export const de: Dictionary = {
     oneTimePeriodNote: 'Feste Laufzeit · Keine Verlängerungsautomatik',
     selectPlanCta: 'Tarif wählen',
     selectedPlanCta: 'Ausgewählt',
+    relatedLinks: {
+      devices: 'Kompatible IPTV Geräte prüfen',
+      howItWorks: 'IPTV Einrichtung in 5 Schritten',
+      faq: 'IPTV Abonnement FAQ lesen',
+    },
     planDetails: {
       '1m': {
         name: '1 Monat',
         durationLabel: '30 Tage Zugang',
-        summary: 'Ideal zum Kennenlernen des VELTRIX IPTV Abos auf Ihrem Hauptgerät.',
+        summary: 'Flexibles 30-Tage IPTV Abonnement zum Kennenlernen auf Ihrem Hauptgerät.',
         highlights: [
-          'Lizenzierter digitaler Entertainment-Zugang',
-          'Für Smart TV, Smartphone & Desktop geeignet',
+          'Fester 30-Tage-Zugang',
+          'Für Smart TV, Fire TV Stick & Smartphone',
           'Direkte Unterstützung über WhatsApp',
         ],
       },
       '3m': {
         name: '3 Monate',
         durationLabel: '90 Tage Zugang',
-        summary: 'Flexibles Quartalspaket inklusive persönlicher Player-Beratung.',
+        summary: 'Flexibles Quartalspaket inklusive persönlicher IPTV-Player-Beratung.',
         highlights: [
-          'Lizenzierter digitaler Entertainment-Zugang',
+          'Fester 90-Tage-Zugang',
           'Günstigerer Monatspreis als im 1-Monats-Tarif',
           'Deutschsprachiger Support über WhatsApp',
         ],
@@ -377,9 +389,9 @@ export const de: Dictionary = {
         durationLabel: '180 Tage Zugang',
         summary: 'Ausgewogene Halbjahres-Laufzeit für entspanntes Heimkino.',
         highlights: [
-          'Lizenzierter digitaler Entertainment-Zugang',
+          'Fester 180-Tage-Zugang',
           'Abgestimmte Einrichtungshilfe für Ihr Gerät',
-          'Priorisierte Bearbeitung im Support',
+          'Direkter WhatsApp-Kundenservice',
         ],
       },
       '12m': {
@@ -387,17 +399,17 @@ export const de: Dictionary = {
         durationLabel: '365 Tage Zugang',
         summary: 'Unser attraktivster Jahrestarif mit dem niedrigsten Monatspreis.',
         highlights: [
-          'Ein volles Jahr lizenzierter Zugang',
-          'Maximale Ersparnis über alle Laufzeiten',
+          'Fester 365-Tage-Zugang',
+          'Niedrigster Monatspreis aller Laufzeiten',
           'Umfassende Multi-Geräte-Beratung',
         ],
       },
       '24h': {
         name: '24-Stunden-Test',
         durationLabel: '24 Stunden',
-        summary: 'Kurzer Testzugang zur Prüfung von Qualität und Player-Kompatibilität.',
+        summary: 'Kurzer Testzugang zur Prüfung der Kompatibilität mit Ihrem IPTV-Player.',
         highlights: [
-          'Volle 24 Stunden lizenzierter Zugang',
+          'Fester 24-Stunden-Testzugang',
           'Kompatibilität direkt am eigenen Gerät testen',
           'Persönliche WhatsApp-Einrichtungshilfe',
         ],
@@ -568,126 +580,142 @@ export const de: Dictionary = {
     },
   },
   devicesSection: {
-    kicker: 'Plattformübergreifend',
-    title: 'Auf Ihren vorhandenen Bildschirmen nutzbar',
+    kicker: 'IPTV Geräte',
+    title: 'IPTV für Smart TV, Fire TV Stick, Apple & Desktop',
     subtitle:
-      'Ob moderner Smart TV im Wohnzimmer oder Notebook unterwegs – VELTRIX harmoniert mit etablierten IPTV-Playern.',
+      'Nutzen Sie Ihr VELTRIX IPTV Abonnement mit kompatiblen IPTV-Playern auf Fernsehern, Streaming-Sticks, Tablets, Smartphones und Computern.',
     ctaLabel: 'Alle Geräte ansehen',
+    howItWorksLinkLabel: 'IPTV Einrichtung in 5 Schritten ansehen',
     imageAlt: 'Modernes dunkles Basalt-Wohnzimmer mit OLED-Smart-TV und elektrischer violetter Ambient-Beleuchtung',
     items: [
       {
         id: 'samsung',
         name: 'Samsung Smart TV',
         platforms: 'Tizen OS (ab Baujahr 2018)',
-        description: 'Kompatibel mit gängigen Smart-TV-Playern direkt aus dem Samsung App Store.',
+        description: 'Kompatibel mit gängigen Smart-TV-Playern aus dem Samsung App Store (Verfügbarkeit je nach Modell und Region).',
       },
       {
         id: 'lg',
         name: 'LG Smart TV',
         platforms: 'webOS Smart TVs',
-        description: 'Funktioniert zuverlässig mit geprüften webOS-Playern aus dem LG Content Store.',
+        description: 'Funktioniert mit kompatiblen webOS-Playern aus dem LG Content Store.',
       },
       {
         id: 'android-tv',
         name: 'Android TV / Android Box',
         platforms: 'Google TV · Nvidia Shield · TV-Boxen',
-        description: 'Volle Unterstützung bekannter Android-TV-Player inklusive komfortabler Fernbedienungs-Navigation.',
+        description: 'Unterstützt bekannte Android-TV-Apps wie TiviMate, IPTV Smarters Pro, XCIPTV und OTT Navigator.',
       },
       {
         id: 'fire-tv',
-        name: 'Amazon Fire TV',
+        name: 'Amazon Fire TV Stick',
         platforms: 'Fire TV Stick · Fire TV Cube',
-        description: 'Kompakte Einrichtung für Fire-OS-Sticks im Wohnzimmer oder auf Reisen.',
+        description: 'Kompakte Einrichtung für IPTV auf Fire TV Stick im Wohnzimmer oder unterwegs.',
       },
       {
         id: 'apple',
         name: 'Apple-Geräte',
         platforms: 'Apple TV (tvOS) · iPhone · iPad',
-        description: 'Nahtlose Nutzung mit App-Store-Playern auf tvOS, iOS und iPadOS.',
+        description: 'Kompatibel mit App-Store-Playern wie Smarters Player Lite, GSE Smart IPTV und IPTVX sofern verfügbar.',
       },
       {
         id: 'mobile',
         name: 'Smartphones und Tablets',
         platforms: 'Android & iOS Mobilgeräte',
-        description: 'Flexibler Zugriff über stabiles WLAN oder Mobilfunknetz auf Smartphone und Tablet.',
+        description: 'Zugriff auf Ihr IPTV Abonnement über stabiles WLAN oder Mobilfunknetz.',
       },
       {
         id: 'desktop',
         name: 'Windows und Mac',
         platforms: 'Windows 10/11 · macOS',
-        description: 'Direkte Wiedergabe am Desktop oder Laptop mit speziellen Windows- und macOS-Playern.',
+        description: 'Wiedergabe am Desktop oder Laptop mit VLC Media Player, Kodi oder IPTV Smarters Pro.',
       },
     ],
   },
   howItWorksSection: {
     kicker: 'Bestellablauf',
-    title: 'In fünf klaren Schritten zum aktiven Zugang',
+    title: 'So funktioniert die IPTV Einrichtung in fünf Schritten',
     subtitle:
-      'Kein unübersichtlicher Checkout und keine automatische Abbuchung. Jeder Schritt wird transparent mit unserem Team abgestimmt.',
-    ctaLabel: 'Tarife ansehen',
+      'Kein unübersichtlicher Checkout und keine automatische Abbuchung. Jeder Schritt wird persönlich mit unserem Support abgestimmt.',
+    ctaLabel: 'IPTV Tarife ansehen',
     steps: [
       {
         number: '01',
-        title: 'Abonnement auswählen',
-        description: 'Entscheiden Sie sich für 1, 3, 6 oder 12 Monate in EUR oder USD je nach Region.',
+        title: 'IPTV Abonnement auswählen',
+        description: 'Entscheiden Sie sich für den 24h-Test, 1, 3, 6 oder 12 Monate in EUR oder USD.',
       },
       {
         number: '02',
         title: 'Gerät angeben',
-        description: 'Teilen Sie uns mit, ob Sie über Smart TV, Streaming-Stick, Smartphone oder Computer schauen.',
+        description: 'Wählen Sie Smart TV, Amazon Fire TV Stick, Android TV, Apple-Gerät oder Computer.',
       },
       {
         number: '03',
-        title: 'Player-Information angeben',
-        description: 'Nennen Sie Ihren vorhandenen IPTV-Player oder lassen Sie sich von unserem Support beraten.',
+        title: 'IPTV-Player angeben',
+        description: 'Nennen Sie Ihren vorhandenen IPTV-Player oder lassen Sie sich vom Support beraten.',
       },
       {
         number: '04',
-        title: 'Anfrage über WhatsApp senden',
-        description: 'Prüfen Sie Ihre Übersicht, öffnen Sie den vorbereiteten Chat und tippen Sie in WhatsApp auf Senden.',
+        title: 'Zahlungsart wählen & WhatsApp öffnen',
+        description: 'PayPal, Karte oder Kryptowährung auswählen, Übersicht prüfen und in WhatsApp auf Senden tippen.',
       },
       {
         number: '05',
-        title: 'Zahlung direkt mit dem Kundenservice abschließen',
-        description: 'Unser Support bestätigt Ihre Anfrage, teilt die Zahlungswege mit und begleitet die Einrichtung.',
+        title: 'Zahlung & begleitete Einrichtung',
+        description: 'Unser Kundenservice bestätigt die nächsten Schritte, teilt Zahlungsdaten mit und unterstützt bei der Einrichtung.',
       },
     ],
   },
   faqSection: {
     kicker: 'Häufige Fragen',
-    title: 'Klare Antworten vor Ihrem Start',
-    subtitle: 'Wichtige Informationen rund um VELTRIX IPTV Deutschland, Tarife, Player und WhatsApp.',
+    title: 'IPTV Abonnement FAQ — Klare Antworten',
+    subtitle: 'Wichtige Informationen zu IPTV Abonnements, Geräten, Playern, Einrichtung, Störungshilfe und WhatsApp-Support.',
     ctaLabel: 'Alle Fragen ansehen',
     items: [
       {
-        question: 'Wie bezahle ich ein VELTRIX IPTV Abo?',
+        question: 'Was ist ein IPTV Abonnement?',
         answer:
-          'Auf dieser Website findet keine Online-Zahlung statt und es werden keine Kartendaten erhoben. Nachdem Sie Ihre Übersicht über WhatsApp gesendet haben, erhalten Sie alle Zahlungsdetails direkt von unserem Kundenservice.',
+          'Ein IPTV-Abonnement (Internet Protocol Television) überträgt digitales Fernsehen und On-Demand-Unterhaltung über Ihre Internetverbindung statt über Kabel oder Satellit. Der Zugriff erfolgt über einen kompatiblen IPTV-Player auf Smart TV, Fire TV Stick, Smartphone oder Computer.',
       },
       {
-        question: 'Ist meine Bestellung automatisch abgeschickt, wenn sich WhatsApp öffnet?',
+        question: 'Welche IPTV Geräte sind kompatibel?',
         answer:
-          'Nein. Der Button öffnet lediglich WhatsApp mit der ausgefüllten Nachricht. Erst wenn Sie dort manuell auf Senden tippen, erreicht uns Ihre Anfrage.',
+          'VELTRIX funktioniert mit gängigen IPTV Geräten wie Samsung Smart TV (Tizen), LG Smart TV (webOS), Android TV / TV-Boxen, Amazon Fire TV / Fire TV Stick, Apple TV, iPhone, iPad, Android-Smartphones und -Tablets sowie Windows und Mac. Die App-Verfügbarkeit variiert je nach Modell und Region.',
       },
       {
-        question: 'Muss ich über diese Website einen IPTV-Player kaufen?',
+        question: 'Wie funktioniert die IPTV Einrichtung und Bestellung?',
         answer:
-          'Nein. VELTRIX verkauft auf dieser Website keine Drittanbieter-Apps. Falls Sie noch keinen Player installiert haben, wählen Sie einfach die Beratungsoption aus.',
+          'Wählen Sie eine Laufzeit, Ihr Gerät und Ihren IPTV-Player, ergänzen Sie Kontaktdaten und bevorzugte Zahlungsmethode und senden Sie die vorformulierte Nachricht über WhatsApp. Der Klick öffnet nur den Chat – Sie müssen manuell auf Senden tippen.',
       },
       {
-        question: 'Warum gibt es keine automatische Währungsumrechnung zwischen EUR und USD?',
+        question: 'Wie funktionieren die Tarife und regionalen Preise?',
         answer:
-          'Wir arbeiten mit festen Marktpreisen: 15, 35, 55 und 89 € für Europa sowie 15, 35, 55 und 89 $ für die USA, damit Ihre Konditionen jederzeit eindeutig bleiben.',
+          'Alle Pakete haben feste Laufzeiten ohne automatische Verlängerung: 24-Stunden-Test (3 € / 3 $), 1 Monat (15 € / 15 $), 3 Monate (35 € / 35 $), 6 Monate (55 € / 55 $) und 12 Monate (89 € / 89 $), fest in EUR für Europa und USD für die USA.',
       },
       {
-        question: 'Welche Daten werden abgefragt – und welche nicht?',
+        question: 'Welche IPTV-Player werden unterstützt?',
         answer:
-          'Nur Name, Land, WhatsApp-Nummer, optionale E-Mail, Gerätetyp und Player-Name. Passwörter, Kreditkarten, MAC-Adressen oder private Playlist-Daten werden auf dieser Website niemals erfragt.',
+          'Je nach Gerät sind Drittanbieter-Apps wie IBO Player, HOT Player, Smart IPTV (SIPTV), SmartOne IPTV, SET IPTV, TiviMate, IPTV Smarters Pro, XCIPTV, OTT Navigator, Smarters Player Lite, GSE Smart IPTV, IPTVX, VLC Media Player und Kodi kompatibel. VELTRIX verkauft oder installiert keine Drittanbieter-Player.',
       },
       {
-        question: 'Verlängert sich das Abonnement automatisch?',
+        question: 'Wie bezahle ich ein VELTRIX IPTV Abonnement?',
         answer:
-          'Nein. Alle Pakete haben eine feste Laufzeit von 1, 3, 6 oder 12 Monaten ohne automatische Verlängerung.',
+          'Auf dieser Website findet keine Online-Zahlung statt. In Schritt 4 wählen Sie PayPal, Kredit-/Debitkarte oder Kryptowährung als Wunschmethode. Nach Eingang Ihrer WhatsApp-Nachricht erhalten Sie die Zahlungshinweise direkt im Chat.',
+      },
+      {
+        question: 'Wie erreiche ich den Kundenservice?',
+        answer:
+          'Klicken Sie auf den WhatsApp-Button auf der Startseite, im Footer oder auf der Kontaktseite. Unser Support ist täglich von 09:00 bis 22:00 CET / EST auf Deutsch, Englisch, Französisch und Spanisch erreichbar.',
+      },
+      {
+        question: 'Was soll ich bei einem technischen Problem tun?',
+        answer:
+          'Prüfen Sie zunächst Ihre Internetverbindung, starten Sie den IPTV-Player und das Endgerät neu und aktualisieren Sie die Player-App. Besteht das Problem weiterhin, schreiben Sie dem VELTRIX-Support auf WhatsApp mit Gerätemodell und Player-Namen.',
+      },
+      {
+        question: 'Verlängert sich das Abo automatisch und welche Daten werden erfragt?',
+        answer:
+          'Nein, jedes Paket endet automatisch nach der festen Laufzeit. Wir fragen auf der Website nur Name, Land, WhatsApp-Nummer, optionale E-Mail, Gerät und Player-Namen ab – niemals Kartennummern, CVV-Codes, Passwörter, MAC-Adressen oder private Playlist-Daten.',
       },
     ],
   },
@@ -751,7 +779,7 @@ export const de: Dictionary = {
         {
           heading: '4. Ihre Rechte nach DSGVO',
           paragraphs: [
-            'Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer im Rahmen des Supports verarbeiteten Kommunikationsdaten über support@veltrix.tv oder WhatsApp.',
+            'Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer im Rahmen des Supports verarbeiteten Kommunikationsdaten über unseren offiziellen WhatsApp-Support.',
           ],
         },
       ],
@@ -760,12 +788,12 @@ export const de: Dictionary = {
       kicker: 'Rechtliche Hinweise',
       title: 'Allgemeine Geschäftsbedingungen',
       intro:
-        'Diese Allgemeinen Geschäftsbedingungen regeln die Nutzung der VELTRIX-Website sowie die Vorbereitung lizenzierter IPTV-Abonnements.',
+        'Diese Allgemeinen Geschäftsbedingungen regeln die Nutzung der VELTRIX-Website sowie die Vorbereitung von IPTV-Abonnementanfragen.',
       sections: [
         {
           heading: '1. Leistungsgegenstand',
           paragraphs: [
-            'VELTRIX bietet lizenzierte IPTV- und digitale Entertainment-Abonnements mit festen Laufzeiten von 1, 3, 6 oder 12 Monaten an.',
+            'VELTRIX bietet IPTV-Abonnements mit festen Laufzeiten an: 24-Stunden-Test, 1, 3, 6 oder 12 Monate.',
           ],
         },
         {

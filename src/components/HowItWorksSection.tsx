@@ -7,9 +7,17 @@ interface HowItWorksSectionProps {
   locale: Locale;
   dict: Dictionary;
   showCta?: boolean;
+  headingTag?: 'h1' | 'h2';
 }
 
-export function HowItWorksSection({ locale, dict, showCta = true }: HowItWorksSectionProps) {
+export function HowItWorksSection({
+  locale,
+  dict,
+  showCta = true,
+  headingTag = 'h2',
+}: HowItWorksSectionProps) {
+  const HeadingTag = headingTag;
+
   return (
     <section className="border-b border-[#F8FAFC]/[0.08] bg-[#090916]">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -18,9 +26,9 @@ export function HowItWorksSection({ locale, dict, showCta = true }: HowItWorksSe
             <p className="text-xs font-medium tracking-[0.06em] text-[#8B5CF6]">
               {dict.howItWorksSection.kicker}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <HeadingTag className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
               {dict.howItWorksSection.title}
-            </h2>
+            </HeadingTag>
             <p className="mt-3 text-base leading-relaxed text-[#B8C0D4]">
               {dict.howItWorksSection.subtitle}
             </p>

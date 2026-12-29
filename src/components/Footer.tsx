@@ -115,7 +115,9 @@ export function Footer({ locale, currentPage, dict }: FooterProps) {
                 {dict.footer.contactHeading}
               </h3>
               <WhatsAppCtaButton size="sm" />
-              <p className="text-xs text-[#8B93AB]">{SITE_CONFIG.contact.supportEmail}</p>
+              {SITE_CONFIG.contact.supportEmail && (
+                <p className="text-xs text-[#8B93AB]">{SITE_CONFIG.contact.supportEmail}</p>
+              )}
             </div>
           </div>
         </div>

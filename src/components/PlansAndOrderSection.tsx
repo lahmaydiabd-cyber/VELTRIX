@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   buildLocalizedPath,
   formatPlanPrice,
@@ -22,6 +22,7 @@ interface PlansAndOrderSectionProps {
   selectedPlanId: PlanId | null;
   onSelectPlan: (id: PlanId) => void;
   showProgressIndicator?: boolean;
+  headingTag?: 'h1' | 'h2';
 }
 
 export function PlansAndOrderSection({
@@ -32,7 +33,9 @@ export function PlansAndOrderSection({
   selectedPlanId,
   onSelectPlan,
   showProgressIndicator = false,
+  headingTag = 'h2',
 }: PlansAndOrderSectionProps) {
+  const HeadingTag = headingTag;
   const navigate = useNavigate();
   const [backdropError, setBackdropError] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,9 +90,9 @@ export function PlansAndOrderSection({
             <p className="text-xs font-medium tracking-[0.06em] text-[#8B5CF6]">
               {dict.plans.kicker}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <HeadingTag className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
               {dict.plans.title}
-            </h2>
+            </HeadingTag>
             <p className="mt-3 text-base leading-relaxed text-[#B8C0D4]">{dict.plans.subtitle}</p>
           </div>
 
@@ -242,6 +245,32 @@ export function PlansAndOrderSection({
             );
           })}
         </div>
+
+        {dict.plans.relatedLinks && (
+          <nav
+            aria-label={dict.plans.kicker}
+            className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#F8FAFC]/[0.08] pt-6 text-xs text-[#B8C0D4]"
+          >
+            <Link
+              to={buildLocalizedPath(locale, 'devices')}
+              className="hover:text-[#C084FC] underline decoration-[#8B5CF6]/40 underline-offset-4 transition-colors"
+            >
+              {dict.plans.relatedLinks.devices}
+            </Link>
+            <Link
+              to={buildLocalizedPath(locale, 'how-it-works')}
+              className="hover:text-[#C084FC] underline decoration-[#8B5CF6]/40 underline-offset-4 transition-colors"
+            >
+              {dict.plans.relatedLinks.howItWorks}
+            </Link>
+            <Link
+              to={buildLocalizedPath(locale, 'faq')}
+              className="hover:text-[#C084FC] underline decoration-[#8B5CF6]/40 underline-offset-4 transition-colors"
+            >
+              {dict.plans.relatedLinks.faq}
+            </Link>
+          </nav>
+        )}
       </div>
     </section>
   );

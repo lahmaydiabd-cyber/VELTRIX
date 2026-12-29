@@ -15,7 +15,7 @@ export function HowItWorksPage({ locale, dict }: HowItWorksPageProps) {
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <Breadcrumbs locale={locale} page="how-it-works" dict={dict} />
       </div>
-      <HowItWorksSection locale={locale} dict={dict} showCta />
+      <HowItWorksSection locale={locale} dict={dict} showCta headingTag="h1" />
       <FaqAccordionSection locale={locale} dict={dict} limit={4} showAllLink />
     </>
   );

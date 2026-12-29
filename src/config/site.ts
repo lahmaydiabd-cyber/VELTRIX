@@ -1,5 +1,33 @@
 export type Locale = 'en' | 'fr' | 'de' | 'es';
 
+/**
+ * Planned locales reserved for future expansion.
+ * Do NOT add these to SUPPORTED_LOCALES, routes, sitemap, or hreflang
+ * until every page and dictionary key has been translated and verified.
+ */
+export type PlannedLocale = 'it' | 'sv';
+
+export interface LocaleMetadata {
+  code: Locale;
+  nativeName: string;
+  englishName: string;
+  shortCode: string;
+  hreflang: string;
+  ogLocale: string;
+  defaultCurrency: CurrencyCode;
+}
+
+export interface PlannedLocaleMetadata {
+  code: PlannedLocale;
+  nativeName: string;
+  englishName: string;
+  shortCode: string;
+  hreflang: string;
+  ogLocale: string;
+  defaultCurrency: CurrencyCode;
+  status: 'planned';
+}
+
 export type CurrencyCode = 'EUR' | 'USD';
 
 export type PlanId = '1m' | '3m' | '6m' | '12m' | '24h';
@@ -17,6 +45,49 @@ export type PageSlug =
   | 'contact'
   | 'privacy'
   | 'terms';
+
+export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'fr', 'de', 'es'] as const;
+
+export const PLANNED_LOCALES: Record<PlannedLocale, PlannedLocaleMetadata> = {
+  it: {
+    code: 'it',
+    nativeName: 'Italiano',
+    englishName: 'Italian',
+    shortCode: 'IT',
+    hreflang: 'it',
+    ogLocale: 'it_IT',
+    defaultCurrency: 'EUR',
+    status: 'planned',
+  },
+  sv: {
+    code: 'sv',
+    nativeName: 'Svenska',
+    englishName: 'Swedish',
+    shortCode: 'SV',
+    hreflang: 'sv',
+    ogLocale: 'sv_SE',
+    defaultCurrency: 'EUR',
+    status: 'planned',
+  },
+};
+
+export const PUBLIC_INDEXABLE_PAGES: readonly PageSlug[] = [
+  'home',
+  'plans',
+  'devices',
+  'how-it-works',
+  'faq',
+  'contact',
+  'privacy',
+  'terms',
+] as const;
+
+export const NO_INDEX_PAGES: readonly PageSlug[] = [
+  'order/device-player',
+  'order/details',
+  'order/payment',
+  'order/confirmation',
+] as const;
 
 export type DeviceOptionId =
   | 'samsung_tv'
@@ -81,22 +152,105 @@ export interface MarketConfig {
   names: Record<Locale, string>;
 }
 
+function readPublicEnv(key: string): string {
+  try {
+    const viteEnv = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env;
+    if (viteEnv && typeof viteEnv[key] === 'string') {
+      return viteEnv[key].trim();
+    }
+  } catch {
+    // Running outside Vite bundle (e.g. Node build script)
+  }
+  try {
+    const nodeProcess = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
+    if (nodeProcess?.env && typeof nodeProcess.env[key] === 'string') {
+      return nodeProcess.env[key].trim();
+    }
+  } catch {
+    // Ignore when process is unavailable in browser
+  }
+  return '';
+}
+
+export function normalizeSiteUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  if (!trimmed) {
+    return '';
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    return parsed.origin;
+  } catch {
+    return '';
+  }
+}
+
+const configuredSiteUrl = normalizeSiteUrl(readPublicEnv('VITE_SITE_URL'));
+const configuredSupportEmail = readPublicEnv('VITE_SUPPORT_EMAIL');
+
 export const SITE_CONFIG = {
   brandName: 'VELTRIX',
   defaultLocale: 'en' as Locale,
-  supportedLocales: ['en', 'fr', 'de', 'es'] as Locale[],
+  supportedLocales: [...SUPPORTED_LOCALES] as Locale[],
   localeMeta: {
-    en: { code: 'en', nativeName: 'English', shortCode: 'EN', hreflang: 'en', defaultCurrency: 'EUR' as CurrencyCode },
-    fr: { code: 'fr', nativeName: 'Français', shortCode: 'FR', hreflang: 'fr', defaultCurrency: 'EUR' as CurrencyCode },
-    de: { code: 'de', nativeName: 'Deutsch', shortCode: 'DE', hreflang: 'de', defaultCurrency: 'EUR' as CurrencyCode },
-    es: { code: 'es', nativeName: 'Español', shortCode: 'ES', hreflang: 'es', defaultCurrency: 'EUR' as CurrencyCode },
+    en: {
+      code: 'en',
+      nativeName: 'English',
+      englishName: 'English',
+      shortCode: 'EN',
+      hreflang: 'en',
+      ogLocale: 'en_US',
+      defaultCurrency: 'EUR',
+    },
+    fr: {
+      code: 'fr',
+      nativeName: 'Français',
+      englishName: 'French',
+      shortCode: 'FR',
+      hreflang: 'fr',
+      ogLocale: 'fr_FR',
+      defaultCurrency: 'EUR',
+    },
+    de: {
+      code: 'de',
+      nativeName: 'Deutsch',
+      englishName: 'German',
+      shortCode: 'DE',
+      hreflang: 'de',
+      ogLocale: 'de_DE',
+      defaultCurrency: 'EUR',
+    },
+    es: {
+      code: 'es',
+      nativeName: 'Español',
+      englishName: 'Spanish',
+      shortCode: 'ES',
+      hreflang: 'es',
+      ogLocale: 'es_ES',
+      defaultCurrency: 'EUR',
+    },
+  } as Record<Locale, LocaleMetadata>,
+  seo: {
+    /**
+     * Leave VITE_SITE_URL empty until the final public domain is purchased.
+     * When set, canonical URLs, hreflang links, og:url, sitemap.xml, and robots.txt
+     * all resolve automatically against this single origin.
+     */
+    siteUrl: configuredSiteUrl,
+    isConfiguredDomain: Boolean(configuredSiteUrl),
+    defaultOgImagePath: '/images/cinema-backdrop.jpg',
+    noIndexPages: NO_INDEX_PAGES,
+    publicIndexablePages: PUBLIC_INDEXABLE_PAGES,
   },
   whatsapp: {
     rawDigits: '447478065392',
     baseUrl: 'https://wa.me/447478065392',
   },
   contact: {
-    supportEmail: 'support@veltrix.tv',
+    supportEmail: configuredSupportEmail,
     businessHours: '09:00 – 22:00 CET / EST',
   },
   assets: {

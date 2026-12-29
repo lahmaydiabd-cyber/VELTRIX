@@ -103,13 +103,15 @@ export function ContactPage({ locale, dict }: ContactPageProps) {
                 <p className="mt-0.5 font-medium text-zinc-200">{SITE_CONFIG.contact.businessHours}</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-xs text-zinc-400">{dict.contactPage.emailLabel}</p>
-                <p className="mt-0.5 font-medium text-zinc-200">{SITE_CONFIG.contact.supportEmail}</p>
+            {SITE_CONFIG.contact.supportEmail && (
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-zinc-400">{dict.contactPage.emailLabel}</p>
+                  <p className="mt-0.5 font-medium text-zinc-200">{SITE_CONFIG.contact.supportEmail}</p>
+                </div>
               </div>
-            </div>
+            )}
             <div className="flex items-start gap-3">
               <Globe className="mt-0.5 h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
               <div>

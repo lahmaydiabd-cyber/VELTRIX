@@ -16,7 +16,7 @@ export function DevicesPage({ locale, dict }: DevicesPageProps) {
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <Breadcrumbs locale={locale} page="devices" dict={dict} />
       </div>
-      <DevicesShowcaseSection locale={locale} dict={dict} showCtaLink={false} extendedLayout />
+      <DevicesShowcaseSection locale={locale} dict={dict} showCtaLink={false} extendedLayout headingTag="h1" />
       <section className="border-t border-[#F8FAFC]/[0.08] bg-[#05050C] py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>

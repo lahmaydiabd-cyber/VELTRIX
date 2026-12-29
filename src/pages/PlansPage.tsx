@@ -34,6 +34,7 @@ export function PlansPage({
         selectedPlanId={selectedPlanId}
         onSelectPlan={onSelectPlan}
         showProgressIndicator
+        headingTag="h1"
       />
       <HowItWorksSection locale={locale} dict={dict} showCta={false} />
     </>

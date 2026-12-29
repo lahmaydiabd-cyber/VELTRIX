@@ -18,9 +18,22 @@ export function Layout({ locale, currentPage, dict, currency, children }: Layout
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [currentPage, locale]);
 
+  const visibleFaqCount =
+    currentPage === 'faq'
+      ? dict.faqSection.items.length
+      : currentPage === 'home' || currentPage === 'how-it-works'
+        ? 4
+        : 0;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#05050C] text-[#F8FAFC]">
-      <SeoHead locale={locale} page={currentPage} dict={dict} currency={currency} />
+      <SeoHead
+        locale={locale}
+        page={currentPage}
+        dict={dict}
+        currency={currency}
+        visibleFaqCount={visibleFaqCount}
+      />
       <Navbar locale={locale} currentPage={currentPage} dict={dict} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} currentPage={currentPage} dict={dict} />

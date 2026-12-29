@@ -2,18 +2,26 @@ import { useEffect } from 'react';
 import {
   buildLocalizedPath,
   SITE_CONFIG,
-  SUBSCRIPTION_PLANS,
   type CurrencyCode,
   type Locale,
   type PageSlug,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import {
+  buildAbsoluteUrl,
+  buildStructuredData,
+  getRobotsDirective,
+  isNoIndexPage,
+  resolveRuntimeOrigin,
+} from '../utils/seo';
 
 interface SeoHeadProps {
   locale: Locale;
   page: PageSlug;
   dict: Dictionary;
   currency: CurrencyCode;
+  /** Limit of FAQ items visibly rendered on this page (for accurate FAQPage JSON-LD). */
+  visibleFaqCount?: number;
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -24,6 +32,12 @@ function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: s
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+}
+
+function removeAllMeta(attrName: 'name' | 'property', attrValue: string) {
+  document.head
+    .querySelectorAll(`meta[${attrName}="${attrValue}"]`)
+    .forEach((node) => node.remove());
 }
 
 function upsertLink(rel: string, href: string, hreflang?: string) {
@@ -42,113 +56,101 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
   el.setAttribute('href', href);
 }
 
-export function SeoHead({ locale, page, dict, currency }: SeoHeadProps) {
+function removeManagedAlternateLinks() {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+}
+
+export function SeoHead({ locale, page, dict, currency, visibleFaqCount }: SeoHeadProps) {
   const pageSeo = dict.seo[page];
 
   useEffect(() => {
-    const origin = window.location.origin;
+    const origin = resolveRuntimeOrigin();
     const canonicalPath = buildLocalizedPath(locale, page);
-    const canonicalUrl = `${origin}${canonicalPath}`;
+    const canonicalUrl = buildAbsoluteUrl(origin, canonicalPath);
+    const ogImageUrl = buildAbsoluteUrl(origin, SITE_CONFIG.seo.defaultOgImagePath);
+    const noIndex = isNoIndexPage(page);
 
     document.documentElement.lang = locale;
     document.title = pageSeo.title;
 
     upsertMeta('name', 'description', pageSeo.description);
     upsertMeta('name', 'keywords', pageSeo.keywords);
+    upsertMeta('name', 'robots', getRobotsDirective(page));
 
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:title', pageSeo.title);
     upsertMeta('property', 'og:description', pageSeo.description);
-    upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:locale', locale);
     upsertMeta('property', 'og:site_name', SITE_CONFIG.brandName);
+    upsertMeta('property', 'og:locale', SITE_CONFIG.localeMeta[locale].ogLocale);
+
+    removeAllMeta('property', 'og:locale:alternate');
+    for (const loc of SITE_CONFIG.supportedLocales) {
+      if (loc === locale) continue;
+      const altMeta = document.createElement('meta');
+      altMeta.setAttribute('property', 'og:locale:alternate');
+      altMeta.setAttribute('content', SITE_CONFIG.localeMeta[loc].ogLocale);
+      document.head.appendChild(altMeta);
+    }
+
+    if (canonicalUrl) {
+      upsertMeta('property', 'og:url', canonicalUrl);
+    }
+    if (ogImageUrl) {
+      upsertMeta('property', 'og:image', ogImageUrl);
+      upsertMeta('property', 'og:image:alt', dict.hero.visualAlt);
+    }
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', pageSeo.title);
     upsertMeta('name', 'twitter:description', pageSeo.description);
-
-    upsertLink('canonical', canonicalUrl);
-
-    for (const loc of SITE_CONFIG.supportedLocales) {
-      const altUrl = `${origin}${buildLocalizedPath(loc, page)}`;
-      upsertLink('alternate', altUrl, SITE_CONFIG.localeMeta[loc].hreflang);
-    }
-    upsertLink('alternate', `${origin}${buildLocalizedPath(SITE_CONFIG.defaultLocale, page)}`, 'x-default');
-
-    // Structured data JSON-LD
-    const graph: Record<string, unknown>[] = [
-      {
-        '@type': 'Organization',
-        name: SITE_CONFIG.brandName,
-        url: origin,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'customer support',
-          availableLanguage: ['English', 'French', 'German', 'Spanish'],
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: dict.seo.home.breadcrumbLabel,
-            item: `${origin}${buildLocalizedPath(locale, 'home')}`,
-          },
-          ...(page !== 'home'
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: pageSeo.breadcrumbLabel,
-                  item: canonicalUrl,
-                },
-              ]
-            : []),
-        ],
-      },
-    ];
-
-    if (page === 'home' || page === 'plans') {
-      graph.push({
-        '@type': 'Product',
-        name: `${SITE_CONFIG.brandName} IPTV Subscription`,
-        description: pageSeo.description,
-        brand: {
-          '@type': 'Brand',
-          name: SITE_CONFIG.brandName,
-        },
-        offers: SUBSCRIPTION_PLANS.map((plan) => ({
-          '@type': 'Offer',
-          name: dict.plans.planDetails[plan.id].name,
-          price: String(plan.prices[currency]),
-          priceCurrency: currency,
-          availability: 'https://schema.org/InStock',
-        })),
-      });
+    if (ogImageUrl) {
+      upsertMeta('name', 'twitter:image', ogImageUrl);
+      upsertMeta('name', 'twitter:image:alt', dict.hero.visualAlt);
     }
 
-    if (page === 'faq' || page === 'home') {
-      graph.push({
-        '@type': 'FAQPage',
-        mainEntity: dict.faqSection.items.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      });
+    // Canonical & hreflang links (skip hreflang on noindex transactional checkout pages)
+    removeManagedAlternateLinks();
+    if (canonicalUrl && !noIndex) {
+      upsertLink('canonical', canonicalUrl);
+      for (const loc of SITE_CONFIG.supportedLocales) {
+        const altUrl = buildAbsoluteUrl(origin, buildLocalizedPath(loc, page));
+        if (altUrl) {
+          upsertLink('alternate', altUrl, SITE_CONFIG.localeMeta[loc].hreflang);
+        }
+      }
+      const xDefaultUrl = buildAbsoluteUrl(
+        origin,
+        buildLocalizedPath(SITE_CONFIG.defaultLocale, page)
+      );
+      if (xDefaultUrl) {
+        upsertLink('alternate', xDefaultUrl, 'x-default');
+      }
+    } else if (noIndex) {
+      const existingCanonical = document.head.querySelector('link[rel="canonical"]');
+      if (existingCanonical) {
+        existingCanonical.remove();
+      }
     }
 
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    };
+    const visibleFaqItems =
+      page === 'faq'
+        ? dict.faqSection.items
+        : visibleFaqCount && visibleFaqCount > 0
+          ? dict.faqSection.items.slice(0, visibleFaqCount)
+          : [];
 
-    let scriptEl = document.head.querySelector('script[data-veltrix-ld="true"]') as HTMLScriptElement | null;
+    const jsonLd = buildStructuredData({
+      locale,
+      page,
+      dict,
+      currency,
+      origin,
+      visibleFaqItems,
+    });
+
+    let scriptEl = document.head.querySelector(
+      'script[data-veltrix-ld="true"]'
+    ) as HTMLScriptElement | null;
     if (!scriptEl) {
       scriptEl = document.createElement('script');
       scriptEl.type = 'application/ld+json';
@@ -156,7 +158,7 @@ export function SeoHead({ locale, page, dict, currency }: SeoHeadProps) {
       document.head.appendChild(scriptEl);
     }
     scriptEl.textContent = JSON.stringify(jsonLd);
-  }, [locale, page, pageSeo, dict, currency]);
+  }, [locale, page, pageSeo, dict, currency, visibleFaqCount]);
 
   return null;
 }

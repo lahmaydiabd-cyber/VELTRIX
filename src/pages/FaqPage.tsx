@@ -16,7 +16,7 @@ export function FaqPage({ locale, dict }: FaqPageProps) {
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
         <Breadcrumbs locale={locale} page="faq" dict={dict} />
       </div>
-      <FaqAccordionSection locale={locale} dict={dict} showAllLink={false} />
+      <FaqAccordionSection locale={locale} dict={dict} showAllLink={false} headingTag="h1" />
       <section className="border-t border-white/[0.06] bg-[#05050C] py-16">
         <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
