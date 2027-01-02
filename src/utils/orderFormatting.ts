@@ -1,5 +1,4 @@
 import {
-  CURRENCIES,
   SITE_CONFIG,
   TARGET_MARKETS,
   type CurrencyCode,
@@ -84,6 +83,129 @@ export function getSelectedPaymentMethodDisplay(draft: OrderDraft, dict: Diction
   return dict.orderForm.payment.methods[draft.paymentMethod].label;
 }
 
+interface WhatsAppOrderLabels {
+  heading: string;
+  subscriptionHeading: string;
+  plan: string;
+  price: string;
+  country: string;
+  deviceHeading: string;
+  deviceType: string;
+  iptvPlayer: string;
+  customerHeading: string;
+  name: string;
+  whatsapp: string;
+  email: string;
+  paymentMethod: string;
+  statusHeading: string;
+  statusValue: string;
+}
+
+const WHATSAPP_ORDER_LABELS: Record<Locale, WhatsAppOrderLabels> = {
+  en: {
+    heading: 'VELTRIX — New Order',
+    subscriptionHeading: 'Subscription',
+    plan: 'Plan',
+    price: 'Price',
+    country: 'Country',
+    deviceHeading: 'Device',
+    deviceType: 'Device',
+    iptvPlayer: 'IPTV Player',
+    customerHeading: 'Customer',
+    name: 'Name',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    paymentMethod: 'Payment',
+    statusHeading: 'Status',
+    statusValue: 'Pending confirmation',
+  },
+  fr: {
+    heading: 'VELTRIX — Nouvelle commande',
+    subscriptionHeading: 'Abonnement',
+    plan: 'Formule',
+    price: 'Prix',
+    country: 'Pays',
+    deviceHeading: 'Appareil',
+    deviceType: 'Appareil',
+    iptvPlayer: 'Lecteur IPTV',
+    customerHeading: 'Client',
+    name: 'Nom',
+    whatsapp: 'WhatsApp',
+    email: 'E-mail',
+    paymentMethod: 'Paiement',
+    statusHeading: 'Statut',
+    statusValue: 'En attente de confirmation',
+  },
+  de: {
+    heading: 'VELTRIX — Neue Bestellung',
+    subscriptionHeading: 'Abonnement',
+    plan: 'Tarif',
+    price: 'Preis',
+    country: 'Land',
+    deviceHeading: 'Gerät',
+    deviceType: 'Gerätetyp',
+    iptvPlayer: 'IPTV-Player',
+    customerHeading: 'Kunde',
+    name: 'Name',
+    whatsapp: 'WhatsApp',
+    email: 'E-Mail',
+    paymentMethod: 'Zahlung',
+    statusHeading: 'Status',
+    statusValue: 'Wartet auf Bestätigung',
+  },
+  es: {
+    heading: 'VELTRIX — Nuevo pedido',
+    subscriptionHeading: 'Suscripción',
+    plan: 'Plan',
+    price: 'Precio',
+    country: 'País',
+    deviceHeading: 'Dispositivo',
+    deviceType: 'Dispositivo',
+    iptvPlayer: 'Reproductor IPTV',
+    customerHeading: 'Cliente',
+    name: 'Nombre',
+    whatsapp: 'WhatsApp',
+    email: 'Correo',
+    paymentMethod: 'Pago',
+    statusHeading: 'Estado',
+    statusValue: 'Pendiente de confirmación',
+  },
+  it: {
+    heading: 'VELTRIX — Nuovo ordine',
+    subscriptionHeading: 'Abbonamento',
+    plan: 'Piano',
+    price: 'Prezzo',
+    country: 'Paese',
+    deviceHeading: 'Dispositivo',
+    deviceType: 'Dispositivo',
+    iptvPlayer: 'Lettore IPTV',
+    customerHeading: 'Cliente',
+    name: 'Nome',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    paymentMethod: 'Pagamento',
+    statusHeading: 'Stato',
+    statusValue: 'In attesa di conferma',
+  },
+  sv: {
+    heading: 'VELTRIX — Ny beställning',
+    subscriptionHeading: 'Abonnemang',
+    plan: 'Paket',
+    price: 'Pris',
+    country: 'Land',
+    deviceHeading: 'Enhet',
+    deviceType: 'Enhetstyp',
+    iptvPlayer: 'IPTV-spelare',
+    customerHeading: 'Kund',
+    name: 'Namn',
+    whatsapp: 'WhatsApp',
+    email: 'E-post',
+    paymentMethod: 'Betalning',
+    statusHeading: 'Status',
+    statusValue: 'Väntar på bekräftelse',
+  },
+};
+
 export function generateWhatsAppOrderMessage(params: {
   draft: OrderDraft;
   plan: SubscriptionPlanConfig;
@@ -91,67 +213,49 @@ export function generateWhatsAppOrderMessage(params: {
   dict: Dictionary;
 }): string {
   const { draft, plan, currency, dict } = params;
+  const labels = WHATSAPP_ORDER_LABELS[dict.locale] ?? WHATSAPP_ORDER_LABELS.en;
 
   const customerName = sanitizeField(draft.fullName);
   const countryName = getCountryName(draft.countryId, dict.locale);
-  const languageName = dict.languageNameEnglish;
   const planName = dict.plans.planDetails[plan.id].name;
-  const planDuration = dict.plans.planDetails[plan.id].durationLabel;
-  const { resolved, formattedWithCode } = formatResolvedPlanPrice(
+  const { formatted: formattedPrice } = formatResolvedPlanPrice(
     plan,
     currency,
     dict.locale
   );
-  const currencyMeta = CURRENCIES[resolved.currency];
   const deviceLabel = draft.deviceId ? dict.orderForm.step1.devices[draft.deviceId] : '';
-  const deviceModel = sanitizeField(draft.deviceModel);
   const playerLabel = getSelectedPlayerDisplay(draft, dict);
   const paymentMethodLabel = getSelectedPaymentMethodDisplay(draft, dict);
   const whatsapp = sanitizeField(draft.whatsappNumber);
   const email = sanitizeField(draft.email);
 
-  const divider = '──────────────────';
-
   const lines: string[] = [
-    '*VELTRIX — NEW ORDER NOTIFICATION*',
-    divider,
+    `*${labels.heading}*`,
     '',
-    '📦 *SUBSCRIPTION DETAILS*',
-    `• *Plan:* ${planName}`,
-    `• *Price:* ${formattedWithCode}`,
-    `• *Currency:* ${currencyMeta.label}`,
-    `• *Country:* ${countryName}`,
-    `• *Duration:* ${planDuration}`,
+    `📦 *${labels.subscriptionHeading}*`,
+    `*${labels.plan}:* ${planName}`,
+    `*${labels.price}:* ${formattedPrice}`,
+    `*${labels.country}:* ${countryName}`,
     '',
-    '📺 *DEVICE INFORMATION*',
-    `• *Device Type:* ${deviceLabel}`,
+    `📺 *${labels.deviceHeading}*`,
+    `*${labels.deviceType}:* ${deviceLabel}`,
+    `*${labels.iptvPlayer}:* ${playerLabel}`,
+    '',
+    `👤 *${labels.customerHeading}*`,
+    `*${labels.name}:* ${customerName}`,
+    `*${labels.whatsapp}:* ${whatsapp}`,
   ];
 
-  if (deviceModel) {
-    lines.push(`• *Device Model:* ${deviceModel}`);
-  }
-
-  lines.push(`• *IPTV Player:* ${playerLabel}`);
-  lines.push('');
-  lines.push('👤 *CUSTOMER INFORMATION*');
-  lines.push(`• *Name:* ${customerName}`);
-  lines.push(`• *WhatsApp:* ${whatsapp}`);
-
   if (email) {
-    lines.push(`• *Email:* ${email}`);
+    lines.push(`*${labels.email}:* ${email}`);
   }
-
-  lines.push(`• *Language:* ${languageName}`);
 
   if (paymentMethodLabel) {
-    lines.push(`• *Payment Method:* ${paymentMethodLabel}`);
+    lines.push(`*${labels.paymentMethod}:* ${paymentMethodLabel}`);
   }
 
   lines.push('');
-  lines.push(divider);
-  lines.push('📌 *ORDER STATUS*');
-  lines.push('_New order request — awaiting confirmation._');
-  lines.push('Please contact the customer to confirm payment and complete activation.');
+  lines.push(`📌 *${labels.statusHeading}:* ${labels.statusValue}`);
 
   return lines.join('\n');
 }
