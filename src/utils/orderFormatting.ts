@@ -110,37 +110,48 @@ export function generateWhatsAppOrderMessage(params: {
   const whatsapp = sanitizeField(draft.whatsappNumber);
   const email = sanitizeField(draft.email);
 
+  const divider = '──────────────────';
+
   const lines: string[] = [
-    'NEW VELTRIX WEBSITE ORDER',
+    '*VELTRIX — NEW ORDER NOTIFICATION*',
+    divider,
     '',
-    `Customer: ${customerName}`,
-    `Country: ${countryName}`,
-    `Language: ${languageName}`,
+    '📦 *SUBSCRIPTION DETAILS*',
+    `• *Plan:* ${planName}`,
+    `• *Price:* ${formattedWithCode}`,
+    `• *Currency:* ${currencyMeta.label}`,
+    `• *Country:* ${countryName}`,
+    `• *Duration:* ${planDuration}`,
     '',
-    `Subscription: ${planName}`,
-    `Duration: ${planDuration}`,
-    `Currency: ${currencyMeta.label}`,
-    `Price: ${formattedWithCode}`,
-    '',
-    `Device: ${deviceLabel}`,
+    '📺 *DEVICE INFORMATION*',
+    `• *Device Type:* ${deviceLabel}`,
   ];
 
   if (deviceModel) {
-    lines.push(`Device Model: ${deviceModel}`);
+    lines.push(`• *Device Model:* ${deviceModel}`);
+  }
+
+  lines.push(`• *IPTV Player:* ${playerLabel}`);
+  lines.push('');
+  lines.push('👤 *CUSTOMER INFORMATION*');
+  lines.push(`• *Name:* ${customerName}`);
+  lines.push(`• *WhatsApp:* ${whatsapp}`);
+
+  if (email) {
+    lines.push(`• *Email:* ${email}`);
+  }
+
+  lines.push(`• *Language:* ${languageName}`);
+
+  if (paymentMethodLabel) {
+    lines.push(`• *Payment Method:* ${paymentMethodLabel}`);
   }
 
   lines.push('');
-  lines.push(`IPTV Player: ${playerLabel}`);
-  if (paymentMethodLabel) {
-    lines.push(`Payment Method: ${paymentMethodLabel}`);
-  }
-  lines.push('');
-  lines.push(`WhatsApp: ${whatsapp}`);
-  if (email) {
-    lines.push(`Email: ${email}`);
-  }
-  lines.push('');
-  lines.push('Please confirm the next steps for payment.');
+  lines.push(divider);
+  lines.push('📌 *ORDER STATUS*');
+  lines.push('_New order request — awaiting confirmation._');
+  lines.push('Please contact the customer to confirm payment and complete activation.');
 
   return lines.join('\n');
 }
