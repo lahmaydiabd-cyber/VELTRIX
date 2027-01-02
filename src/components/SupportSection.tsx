@@ -79,7 +79,11 @@ export function SupportSection({ locale, dict }: SupportSectionProps) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <WhatsAppCtaButton label={dict.supportSection.ctaButton} />
+                <WhatsAppCtaButton
+                  label={dict.supportSection.ctaButton}
+                  location="support_section"
+                  locale={locale}
+                />
 
                 <Link
                   to={buildLocalizedPath(locale, 'contact')}

@@ -1,4 +1,5 @@
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, type Locale } from '../config/site';
+import { pushDataLayerEvent, type WhatsAppLinkLocation } from '../utils/analytics';
 
 interface WhatsAppIconProps {
   className?: string;
@@ -21,23 +22,35 @@ interface WhatsAppCtaButtonProps {
   label?: string;
   size?: 'sm' | 'md';
   className?: string;
+  location?: WhatsAppLinkLocation;
+  locale?: Locale;
 }
 
 export function WhatsAppCtaButton({
   label = 'Contact Us on WhatsApp',
   size = 'md',
   className = '',
+  location = 'direct_whatsapp',
+  locale,
 }: WhatsAppCtaButtonProps) {
   const sizeClasses =
     size === 'sm'
       ? 'min-h-[42px] px-4 py-2 text-xs sm:text-sm'
       : 'min-h-[46px] px-6 py-3 text-sm';
 
+  const handleClick = () => {
+    pushDataLayerEvent('whatsapp_click', {
+      link_location: location,
+      locale,
+    });
+  };
+
   return (
     <a
       href={SITE_CONFIG.whatsapp.baseUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
       className={`inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#1FA855] to-[#168A45] font-semibold text-white shadow-lg shadow-emerald-950/35 ring-1 ring-emerald-400/35 transition-all duration-150 hover:from-[#25BE62] hover:to-[#19994D] hover:scale-[1.01] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${sizeClasses} ${className}`}
     >
       <WhatsAppIcon className="h-4 w-4 shrink-0" />

@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { WhatsAppCtaButton, WhatsAppIcon } from '../components/WhatsAppCtaButton';
 import { SITE_CONFIG, TARGET_MARKETS, type Locale } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { pushDataLayerEvent } from '../utils/analytics';
 import {
   buildWhatsAppUrl,
   getCountryName,
@@ -58,6 +59,12 @@ export function ContactPage({ locale, dict }: ContactPageProps) {
 
     const url = buildWhatsAppUrl(formatted);
     setOpenedUrl(url);
+    pushDataLayerEvent('whatsapp_contact_submit', {
+      lead_type: 'contact_inquiry',
+      country_id: countryId,
+      locale,
+      source_page: 'contact',
+    });
     openExternalWhatsAppLink(url);
   };
 
@@ -91,7 +98,11 @@ export function ContactPage({ locale, dict }: ContactPageProps) {
               {dict.contactPage.directWhatsappBody}
             </p>
             <div>
-              <WhatsAppCtaButton label={dict.contactPage.directWhatsappButton} />
+              <WhatsAppCtaButton
+                label={dict.contactPage.directWhatsappButton}
+                location="contact_page"
+                locale={locale}
+              />
             </div>
           </div>
 

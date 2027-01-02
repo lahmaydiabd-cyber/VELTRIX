@@ -21,6 +21,7 @@ import {
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { pushDataLayerEvent } from '../utils/analytics';
 import { formatResolvedPlanPrice } from '../utils/currency';
 import {
   getSelectedPlayerDisplay,
@@ -74,11 +75,10 @@ export function OrderPaymentPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const { formattedWithCode: formattedPrice } = formatResolvedPlanPrice(
-    selectedPlan,
-    currency,
-    locale
-  );
+  const {
+    resolved: resolvedPrice,
+    formattedWithCode: formattedPrice,
+  } = formatResolvedPlanPrice(selectedPlan, currency, locale);
   const deviceLabel = dict.orderForm.step1.devices[draft.deviceId];
   const playerLabel = getSelectedPlayerDisplay(draft, dict);
 
@@ -97,6 +97,14 @@ export function OrderPaymentPage({
     }
 
     setError(null);
+    pushDataLayerEvent('add_payment_info', {
+      plan_id: selectedPlan.id,
+      value: resolvedPrice.amount,
+      currency: resolvedPrice.currency,
+      payment_type: draft.paymentMethod,
+      locale,
+      source_page: 'order/payment',
+    });
     navigate(buildLocalizedPath(locale, 'order/confirmation'));
   };
 

@@ -22,6 +22,7 @@ import {
   type PlanId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { pushDataLayerEvent } from '../utils/analytics';
 import { formatResolvedPlanPrice } from '../utils/currency';
 import {
   buildWhatsAppUrl,
@@ -108,6 +109,18 @@ export function OrderConfirmationPage({
     });
     const url = buildWhatsAppUrl(message);
     setWhatsappOpenedUrl(url);
+    pushDataLayerEvent('generate_lead', {
+      lead_type: 'order_request',
+      plan_id: selectedPlan.id,
+      value: resolvedPrice.amount,
+      currency: resolvedPrice.currency,
+      payment_type: draft.paymentMethod ?? undefined,
+      device_id: draft.deviceId ?? undefined,
+      player_id: draft.playerOptionId ?? undefined,
+      country_id: draft.countryId,
+      locale,
+      source_page: 'order/confirmation',
+    });
     openExternalWhatsAppLink(url);
   };
 

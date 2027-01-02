@@ -16,6 +16,7 @@ import {
   formatResolvedPlanPrice,
   resolvePlanPrice,
 } from '../utils/currency';
+import { pushDataLayerEvent } from '../utils/analytics';
 import { CurrencySelector } from './CurrencySelector';
 import { OrderProgressIndicator } from './OrderProgressIndicator';
 
@@ -64,6 +65,17 @@ export function PlansAndOrderSection({
   );
 
   const handlePlanSelect = (id: PlanId) => {
+    const plan = SUBSCRIPTION_PLANS.find((p) => p.id === id);
+    if (plan) {
+      const resolved = resolvePlanPrice(plan, currency);
+      pushDataLayerEvent('select_item', {
+        plan_id: id,
+        value: resolved.amount,
+        currency: resolved.currency,
+        locale,
+        source_page: showProgressIndicator ? 'plans' : 'home',
+      });
+    }
     onSelectPlan(id);
     navigate(buildLocalizedPath(locale, 'order/device-player'));
   };

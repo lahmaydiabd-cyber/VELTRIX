@@ -26,6 +26,7 @@ import {
   type PlayerOptionId,
 } from '../config/site';
 import type { Dictionary } from '../i18n';
+import { pushDataLayerEvent } from '../utils/analytics';
 import { formatResolvedPlanPrice } from '../utils/currency';
 import type { OrderDraft } from '../utils/orderFormatting';
 
@@ -72,11 +73,10 @@ export function OrderDevicePlayerPage({
   }
 
   const planCopy = dict.plans.planDetails[selectedPlan.id];
-  const { formattedWithCode: formattedPrice } = formatResolvedPlanPrice(
-    selectedPlan,
-    currency,
-    locale
-  );
+  const {
+    resolved: resolvedPrice,
+    formattedWithCode: formattedPrice,
+  } = formatResolvedPlanPrice(selectedPlan, currency, locale);
   const devicePlayers = getPlayersForDevice(draft.deviceId);
   const selectedDeviceLabel = draft.deviceId ? dict.orderForm.step1.devices[draft.deviceId] : '';
 
@@ -141,6 +141,15 @@ export function OrderDevicePlayerPage({
     }
 
     setError(null);
+    pushDataLayerEvent('begin_checkout', {
+      plan_id: selectedPlan.id,
+      value: resolvedPrice.amount,
+      currency: resolvedPrice.currency,
+      device_id: draft.deviceId,
+      player_id: draft.playerOptionId,
+      locale,
+      source_page: 'order/device-player',
+    });
     navigate(buildLocalizedPath(locale, 'order/details'));
   };
 

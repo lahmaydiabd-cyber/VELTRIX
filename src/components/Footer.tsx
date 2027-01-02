@@ -132,7 +132,12 @@ export function Footer({
               <h3 className="text-xs font-semibold tracking-wide text-[#8B5CF6]">
                 {dict.footer.contactHeading}
               </h3>
-              <WhatsAppCtaButton label={dict.supportSection.ctaButton} size="sm" />
+              <WhatsAppCtaButton
+                label={dict.supportSection.ctaButton}
+                size="sm"
+                location="footer"
+                locale={locale}
+              />
               {SITE_CONFIG.contact.supportEmail && (
                 <p className="text-xs text-[#8B93AB]">{SITE_CONFIG.contact.supportEmail}</p>
               )}
